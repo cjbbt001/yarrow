@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { useT } from '../../i18n';
 import { useAppStore } from '../../store/useAppStore';
 import { Button } from './Button';
 import { Tag } from './Tag';
@@ -16,6 +17,7 @@ export function Paywall({
   onUnlockClick,
   className = '',
 }: PaywallProps) {
+  const { t } = useT();
   const simulateSubscribed = useAppStore((s) => s.settings.simulateSubscribed);
   const [previewUnlocked, setPreviewUnlocked] = useState(false);
 
@@ -34,7 +36,6 @@ export function Paywall({
         {children}
       </div>
 
-      {/* Subtle paper fade mask so underlying lines feel softly veiled */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -46,8 +47,8 @@ export function Paywall({
 
       <div className="relative z-10 flex flex-col items-start gap-3 border-t border-line bg-paper-2/95 p-5">
         <div className="flex items-center gap-2">
-          <Tag tone="cinnabar">Plus</Tag>
-          <span className="type-label text-ink-2">Deeper Layer</span>
+          <Tag tone="cinnabar">{t.paywall.plus}</Tag>
+          <span className="type-label text-ink-2">{t.paywall.deeperLayer}</span>
         </div>
         <p className="type-body text-ink">{valueNote}</p>
         <div className="flex w-full flex-wrap items-center gap-2 pt-1">
@@ -58,7 +59,7 @@ export function Paywall({
               if (onUnlockClick) onUnlockClick();
             }}
           >
-            Unlock with Plus
+            {t.paywall.unlockBtn}
           </Button>
           <Button
             variant="ghost"
@@ -66,7 +67,7 @@ export function Paywall({
             className="border border-line text-ink-2"
             onClick={() => setPreviewUnlocked(true)}
           >
-            Demo: Unlock preview
+            {t.paywall.demoUnlockBtn}
           </Button>
         </div>
       </div>

@@ -6,12 +6,15 @@ module.exports = {
       colors: {
         paper: 'var(--paper)',
         'paper-2': 'var(--paper-2)',
+        bamboo: 'var(--bamboo)',
         ink: 'var(--ink)',
         'ink-2': 'var(--ink-2)',
         'ink-3': 'var(--ink-3)',
         line: 'var(--line)',
         cinnabar: 'var(--cinnabar)',
+        crimson: 'var(--crimson)',
         bronze: 'var(--bronze)',
+        'bronze-edge': 'var(--bronze-edge)',
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],

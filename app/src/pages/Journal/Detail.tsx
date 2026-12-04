@@ -8,10 +8,12 @@ import {
 } from '../../components/reading';
 import { Button, Card, Tag } from '../../components/ui';
 import { getHexagramById } from '../../engine';
+import { localizeHexagram, localizeJournalRecord, useT } from '../../i18n';
 import { resolveEchoStatus, useAppStore } from '../../store/useAppStore';
 
 export function JournalDetailPage() {
   const { id } = useParams();
+  const { t, locale } = useT();
   const journal = useAppStore((s) => s.journal);
   const seedJournalIfNeeded = useAppStore((s) => s.seedJournalIfNeeded);
   const saveEchoReflection = useAppStore((s) => s.saveEchoReflection);
@@ -20,7 +22,8 @@ export function JournalDetailPage() {
     seedJournalIfNeeded();
   }, [seedJournalIfNeeded]);
 
-  const record = journal.find((r) => r.id === id);
+  const rawRecord = journal.find((r) => r.id === id);
+  const record = rawRecord ? localizeJournalRecord(rawRecord, locale) : undefined;
   const [decision, setDecision] = useState(record?.echo?.decision ?? '');
   const [outcome, setOutcome] = useState(record?.echo?.outcome ?? '');
   const [savedBanner, setSavedBanner] = useState(false);
@@ -30,25 +33,28 @@ export function JournalDetailPage() {
       setDecision(record.echo?.decision ?? '');
       setOutcome(record.echo?.outcome ?? '');
     }
-  }, [record?.id]);
+  }, [record?.id, locale]);
 
   if (!record) {
     return (
       <div className="space-y-4 py-8">
-        <p className="type-label text-ink-2">Entry Not Found</p>
-        <h1 className="type-h2">No matching journal entry.</h1>
+        <p className="type-label text-ink-2">{t.journal.entryNotFoundLabel}</p>
+        <h1 className="type-h2">{t.journal.entryNotFoundTitle}</h1>
         <Link to="/journal" className="inline-block">
-          <Button variant="secondary">Back to Journal</Button>
+          <Button variant="secondary">{t.journal.backToJournal}</Button>
         </Link>
       </div>
     );
   }
 
-  const primary = getHexagramById(record.primaryHexagramId);
-  const relating = record.relatingHexagramId
+  const rawPrimary = getHexagramById(record.primaryHexagramId);
+  const rawRelating = record.relatingHexagramId
     ? getHexagramById(record.relatingHexagramId)
     : undefined;
-  if (!primary) return null;
+  if (!rawPrimary) return null;
+
+  const primary = localizeHexagram(rawPrimary, locale);
+  const relating = rawRelating ? localizeHexagram(rawRelating, locale) : undefined;
 
   const echoStatus = resolveEchoStatus(record.echo);
   const lineValues = record.lines.map((l) => l.value);
@@ -68,23 +74,22 @@ export function JournalDetailPage() {
         question={record.question}
       />
 
-      {/* Echo Check-in Card */}
       <section className="space-y-3 border-t border-line pt-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="type-label text-cinnabar">Echo Check-in</p>
-            <h2 className="type-h2 mt-1">Revisit What Shifted</h2>
+            <p className="type-label text-cinnabar">{t.journal.echoCheckInLabel}</p>
+            <h2 className="type-h2 mt-1">{t.journal.echoCheckInTitle}</h2>
           </div>
-          {echoStatus === 'due' && <Tag tone="cinnabar">Due</Tag>}
-          {echoStatus === 'done' && <Tag tone="ink">Logged</Tag>}
-          {echoStatus === 'pending' && <Tag>Scheduled</Tag>}
+          {echoStatus === 'due' && <Tag tone="cinnabar">{t.journal.statusDue}</Tag>}
+          {echoStatus === 'done' && <Tag tone="ink">{t.journal.statusDone}</Tag>}
+          {echoStatus === 'pending' && <Tag>{t.journal.statusPending}</Tag>}
         </div>
 
         <Card surface="paper-2">
           <form onSubmit={handleSaveEcho} className="space-y-4">
             <div className="space-y-1.5">
               <label htmlFor="echo-decision" className="type-label text-ink-2">
-                What did you decide?
+                {t.journal.decisionLabel}
               </label>
               <textarea
                 id="echo-decision"
@@ -94,14 +99,14 @@ export function JournalDetailPage() {
                   setDecision(e.target.value);
                   setSavedBanner(false);
                 }}
-                placeholder="Note the choice or small boundary you acted on..."
+                placeholder={t.journal.decisionPlaceholder}
                 className="w-full resize-none border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none rounded-card"
               />
             </div>
 
             <div className="space-y-1.5">
               <label htmlFor="echo-outcome" className="type-label text-ink-2">
-                How did it unfold?
+                {t.journal.outcomeLabel}
               </label>
               <textarea
                 id="echo-outcome"
@@ -111,7 +116,7 @@ export function JournalDetailPage() {
                   setOutcome(e.target.value);
                   setSavedBanner(false);
                 }}
-                placeholder="Capture what surprised you or stayed steady..."
+                placeholder={t.journal.outcomePlaceholder}
                 className="w-full resize-none border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none rounded-card"
               />
             </div>
@@ -123,10 +128,10 @@ export function JournalDetailPage() {
                 size="md"
                 disabled={!decision.trim() && !outcome.trim()}
               >
-                Save Check-in
+                {t.journal.saveCheckIn}
               </Button>
               {savedBanner && (
-                <span className="type-label text-cinnabar">Saved locally</span>
+                <span className="type-label text-cinnabar">{t.journal.savedLocally}</span>
               )}
             </div>
           </form>

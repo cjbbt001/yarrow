@@ -9,11 +9,13 @@ import {
 } from '../components/reading';
 import { Button, Card, Sheet, Tag } from '../components/ui';
 import { getHexagramById } from '../engine';
+import { localizeHexagram, useT } from '../i18n';
 import { useAppStore } from '../store/useAppStore';
 
 export function ReadingPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { t, locale } = useT();
 
   const journal = useAppStore((s) => s.journal);
   const tempReadings = useAppStore((s) => s.tempReadings);
@@ -29,24 +31,24 @@ export function ReadingPage() {
   if (!record) {
     return (
       <div className="space-y-4 py-8">
-        <p className="type-label text-ink-2">Reading Not Found</p>
-        <h1 className="type-h2">This session has expired or was cleared.</h1>
+        <p className="type-label text-ink-2">{t.reading.notFoundLabel}</p>
+        <h1 className="type-h2">{t.reading.notFoundTitle}</h1>
         <Link to="/cast" className="inline-block">
-          <Button variant="primary">Cast a New Hexagram</Button>
+          <Button variant="primary">{t.reading.castNew}</Button>
         </Link>
       </div>
     );
   }
 
-  const primary = getHexagramById(record.primaryHexagramId);
-  const relating = record.relatingHexagramId
+  const rawPrimary = getHexagramById(record.primaryHexagramId);
+  const rawRelating = record.relatingHexagramId
     ? getHexagramById(record.relatingHexagramId)
     : undefined;
 
-  if (!primary) {
-    return null;
-  }
+  if (!rawPrimary) return null;
 
+  const primary = localizeHexagram(rawPrimary, locale);
+  const relating = rawRelating ? localizeHexagram(rawRelating, locale) : undefined;
   const lineValues = record.lines.map((l) => l.value);
 
   const handleSave = (echoDays?: 7 | 30) => {
@@ -76,59 +78,56 @@ export function ReadingPage() {
         />
       ) : (
         <Card surface="paper" className="space-y-1.5 border-t border-line">
-          <span className="type-label text-ink-2">No Moving Lines · Static Hexagram</span>
-          <p className="font-serif text-lg text-ink">
-            Stable situation — deepen where you stand.
-          </p>
+          <span className="type-label text-ink-2">{t.reading.staticLabel}</span>
+          <p className="font-serif text-lg text-ink">{t.reading.staticTitle}</p>
           <p className="text-xs text-ink-2">
-            No lines are turning into a second hexagram. Focus on mastering the posture of {primary.base.id} {primary.base.pinyin}.
+            {t.reading.staticDesc} {primary.base.id}{' '}
+            {locale === 'zh' ? primary.base.chineseName : primary.base.pinyin}.
           </p>
         </Card>
       )}
 
-      <EasternRoots
-        hexagram={primary}
-        changingLines={record.changingLines}
-      />
+      <EasternRoots hexagram={primary} changingLines={record.changingLines} />
 
-      {/* Follow-up & Save Actions */}
       <section className="space-y-3 border-t border-line pt-5">
         <Button
-          variant="secondary"
+          variant="primary"
           size="lg"
           onClick={() => setFollowUpOpen(true)}
         >
-          Ask a Follow-up
+          {t.reading.askFollowUp}
         </Button>
 
         <div className="grid grid-cols-2 gap-2.5">
           <Button
-            variant={alreadySaved ? 'secondary' : 'primary'}
+            variant="secondary"
             size="md"
+            className="bg-paper"
             onClick={() => handleSave()}
           >
-            {alreadySaved ? 'Saved in Journal' : 'Save to Journal'}
+            {alreadySaved ? t.reading.savedInJournal : t.reading.saveToJournal}
           </Button>
           <Button
             variant="secondary"
             size="md"
+            className="border-cinnabar/40 bg-paper text-cinnabar hover:border-cinnabar"
             onClick={() => setEchoSheetOpen(true)}
           >
-            Set an Echo
+            {t.reading.setAnEcho}
           </Button>
         </div>
 
         {(savedNotice || alreadySaved) && (
           <div className="flex items-center justify-between pt-1">
             <Tag tone="cinnabar">
-              {record.echo ? 'Saved · Echo scheduled' : 'Saved locally'}
+              {record.echo ? t.reading.savedEchoScheduled : t.reading.savedLocally}
             </Tag>
             <button
               type="button"
               onClick={() => navigate(`/journal/${record.id}`)}
               className="type-label text-ink underline underline-offset-4"
             >
-              Open in Journal
+              {t.reading.openInJournal}
             </button>
           </div>
         )}
@@ -138,24 +137,24 @@ export function ReadingPage() {
         open={followUpOpen}
         onClose={() => setFollowUpOpen(false)}
         hexagramId={primary.base.id}
-        hexagramName={`${primary.base.id} ${primary.base.pinyin}`}
+        hexagramName={`${primary.base.id} ${
+          locale === 'zh' ? primary.base.chineseName : primary.base.pinyin
+        }`}
       />
 
       <Sheet
         open={echoSheetOpen}
         onClose={() => setEchoSheetOpen(false)}
-        title="Schedule an Echo Check-in"
+        title={t.reading.echoSheetTitle}
       >
         <div className="space-y-4">
-          <p className="type-body text-ink-2">
-            Save this reading to your Journal and set a calm reminder to log what you decided and how it unfolded.
-          </p>
+          <p className="type-body text-ink-2">{t.reading.echoSheetDesc}</p>
           <div className="grid grid-cols-2 gap-3">
             <Button variant="primary" onClick={() => handleSave(7)}>
-              Echo in 7 Days
+              {t.reading.echo7Days}
             </Button>
             <Button variant="secondary" onClick={() => handleSave(30)}>
-              Echo in 30 Days
+              {t.reading.echo30Days}
             </Button>
           </div>
         </div>

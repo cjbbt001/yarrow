@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Button, Card, Paywall, Tag } from '../components/ui';
 import { computeBazi, computeZiWei } from '../engine';
+import { localizeBazi, localizeElementName, localizeZiWei, useT } from '../i18n';
 import { useAppStore } from '../store/useAppStore';
 
 const ELEMENT_ORDER: Array<'Wood' | 'Fire' | 'Earth' | 'Metal' | 'Water'> = [
@@ -12,6 +13,7 @@ const ELEMENT_ORDER: Array<'Wood' | 'Fire' | 'Earth' | 'Metal' | 'Water'> = [
 ];
 
 export function ChartPage() {
+  const { t, locale } = useT();
   const birthProfile = useAppStore((s) => s.birthProfile);
   const setBirthProfile = useAppStore((s) => s.setBirthProfile);
 
@@ -36,19 +38,20 @@ export function ChartPage() {
 
   const bazi = useMemo(() => {
     try {
-      return computeBazi(activeProfile);
+      return localizeBazi(computeBazi(activeProfile), locale);
     } catch {
       return null;
     }
-  }, [activeProfile]);
+  }, [activeProfile, locale]);
 
   const ziwei = useMemo(() => {
     try {
-      return computeZiWei(activeProfile);
+      const raw = computeZiWei(activeProfile);
+      return raw ? localizeZiWei(raw, locale) : null;
     } catch {
       return null;
     }
-  }, [activeProfile]);
+  }, [activeProfile, locale]);
 
   const handleApply = (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,8 +67,8 @@ export function ChartPage() {
     <div className="space-y-7 pb-6">
       <div className="flex items-center justify-between gap-4">
         <div className="space-y-1">
-          <p className="type-label text-ink-2">BaZi · Zi Wei</p>
-          <h1 className="type-display">Natal Blueprint</h1>
+          <p className="type-label text-ink-2">{t.chart.subtitle}</p>
+          <h1 className="type-display">{t.chart.title}</h1>
         </div>
         <img
           src="./assets/chart-celestial.jpg"
@@ -74,12 +77,11 @@ export function ChartPage() {
         />
       </div>
 
-      {/* Birth Profile Form */}
       <Card surface="paper-2">
         <form onSubmit={handleApply} className="space-y-3.5">
           <div className="grid grid-cols-2 gap-3">
             <label className="space-y-1">
-              <span className="type-label text-ink-2">Birth Date</span>
+              <span className="type-label text-ink-2">{t.chart.birthDate}</span>
               <input
                 type="date"
                 value={date}
@@ -89,7 +91,7 @@ export function ChartPage() {
             </label>
 
             <label className="space-y-1">
-              <span className="type-label text-ink-2">Birth Time</span>
+              <span className="type-label text-ink-2">{t.chart.birthTime}</span>
               <input
                 type="time"
                 disabled={unknownTime}
@@ -116,7 +118,7 @@ export function ChartPage() {
                 }}
                 className="h-4 w-4 accent-ink"
               />
-              <span>I don’t know my birth time</span>
+              <span>{t.chart.unknownTime}</span>
             </label>
 
             <div className="flex items-center gap-1.5">
@@ -138,30 +140,29 @@ export function ChartPage() {
                       : 'border-line bg-paper text-ink-2'
                   }`}
                 >
-                  {g}
+                  {g === 'female' ? t.chart.female : t.chart.male}
                 </button>
               ))}
             </div>
           </div>
 
           <Button type="submit" variant="primary" size="md" className="w-full">
-            Calculate Blueprint
+            {t.chart.calculateBtn}
           </Button>
         </form>
       </Card>
 
-      {/* BaZi Four / Three Pillars Card */}
       {bazi && (
         <section className="space-y-3 border-t border-line pt-5">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="type-label text-ink-2">BaZi · tyme4ts</p>
+              <p className="type-label text-ink-2">{t.chart.baziLabel}</p>
               <h2 className="type-h2 mt-0.5">
-                Day Master: {bazi.dayMasterZh} · {bazi.dayMasterLabel}
+                {t.chart.dayMasterPrefix}: {bazi.dayMasterZh} · {bazi.dayMasterLabel}
               </h2>
             </div>
             <Tag tone="cinnabar">
-              {bazi.pillars.length === 4 ? '4 Pillars' : '3 Pillars'}
+              {bazi.pillars.length === 4 ? t.chart.fourPillars : t.chart.threePillars}
             </Tag>
           </div>
 
@@ -178,13 +179,23 @@ export function ChartPage() {
                   p.label === 'Day' ? 'border-cinnabar/50' : ''
                 }`}
               >
-                <span className="type-label text-ink-3">{p.label}</span>
+                <span className="type-label text-ink-3">
+                  {t.chart.pillarLabels[p.label]}
+                </span>
                 <p className="type-zh text-xl text-ink">{p.zh}</p>
                 <p className="whitespace-nowrap text-[10.5px] text-ink-2">
                   {p.stemPinyin} {p.branchPinyin}
                 </p>
                 <p className="text-[10px] text-ink-3">
-                  {p.stemElement} / {p.branchElement}
+                  {localizeElementName(
+                    p.stemElement as 'Wood' | 'Fire' | 'Earth' | 'Metal' | 'Water',
+                    locale,
+                  )}{' '}
+                  /{' '}
+                  {localizeElementName(
+                    p.branchElement as 'Wood' | 'Fire' | 'Earth' | 'Metal' | 'Water',
+                    locale,
+                  )}
                 </p>
               </Card>
             ))}
@@ -195,7 +206,7 @@ export function ChartPage() {
             <div className="flex flex-wrap gap-2 border-t border-line pt-2.5">
               {ELEMENT_ORDER.map((el) => (
                 <span key={el} className="type-label text-ink-2">
-                  {el} {bazi.elementCounts[el]}
+                  {localizeElementName(el, locale)} {bazi.elementCounts[el]}
                 </span>
               ))}
             </div>
@@ -203,21 +214,22 @@ export function ChartPage() {
         </section>
       )}
 
-      {/* Zi Wei Soul Palace Card (hidden when birth time unknown) */}
       {ziwei && (
         <section className="space-y-3 border-t border-line pt-5">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <p className="type-label text-ink-2">Zi Wei Dou Shu · iztro</p>
-              <h2 className="type-h2 mt-0.5">Life Palace Archetype</h2>
+              <p className="type-label text-ink-2">{t.chart.ziweiLabel}</p>
+              <h2 className="type-h2 mt-0.5">{t.chart.lifePalaceTitle}</h2>
             </div>
             <Tag>{ziwei.fiveElementsClass}</Tag>
           </div>
 
           <Card surface="paper" className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="type-label text-cinnabar">Major Stars</span>
-              <span className="type-label text-ink-3">Body: {ziwei.bodyPalace}</span>
+              <span className="type-label text-cinnabar">{t.chart.majorStars}</span>
+              <span className="type-label text-ink-3">
+                {t.chart.bodyLabel}: {ziwei.bodyPalace}
+              </span>
             </div>
             <p className="font-serif text-xl text-ink">{ziwei.soulStarsDisplay}</p>
             <p className="type-body text-ink-2">{ziwei.archetypeNote}</p>
@@ -225,45 +237,35 @@ export function ChartPage() {
         </section>
       )}
 
-      {/* Full Blueprint Report Paywall */}
       <section className="space-y-3 border-t border-line pt-5">
-        <span className="type-label text-ink-2">Annual &amp; Decadal Rhythm</span>
-        <Paywall valueNote="Unlock your full Five-Element balance, 10-year Luck Pillars, and annual focus map.">
+        <span className="type-label text-ink-2">{t.chart.blueprintSection}</span>
+        <Paywall valueNote={t.chart.blueprintPaywallNote}>
           <div className="space-y-2">
-            <p className="type-label text-cinnabar">Full Blueprint Report</p>
-            <p className="type-body text-ink">
-              Your Wood-centered Day Master benefits from intentional pacing in Metal-heavy seasons: clarify boundaries early and let durable allies carry long-horizon weight.
-            </p>
+            <p className="type-label text-cinnabar">{t.chart.blueprintTitle}</p>
+            <p className="type-body text-ink">{t.chart.blueprintPreviewText}</p>
           </div>
         </Paywall>
       </section>
 
-      {/* Membership Plans Overview */}
       <section className="space-y-3 border-t border-line pt-5">
-        <span className="type-label text-ink-2">Membership Tiers (Preview)</span>
+        <span className="type-label text-ink-2">{t.chart.tiersLabel}</span>
         <div className="grid grid-cols-3 gap-2">
           <Card surface="paper" className="space-y-1 p-3">
-            <p className="type-label text-ink">Free</p>
+            <p className="type-label text-ink">{t.chart.freeTier}</p>
             <p className="font-serif text-lg text-ink">$0</p>
-            <p className="text-[11px] leading-snug text-ink-2">
-              Daily Qi, full casting &amp; primary reading
-            </p>
+            <p className="text-[11px] leading-snug text-ink-2">{t.chart.freeDesc}</p>
           </Card>
 
           <Card surface="paper-2" className="space-y-1 border-cinnabar/50 p-3">
-            <p className="type-label text-cinnabar">Plus</p>
+            <p className="type-label text-cinnabar">{t.chart.plusTier}</p>
             <p className="font-serif text-lg text-ink">$9/mo</p>
-            <p className="text-[11px] leading-snug text-ink-2">
-              Moving lines, AI follow-ups &amp; 30-day Echo cycles
-            </p>
+            <p className="text-[11px] leading-snug text-ink-2">{t.chart.plusDesc}</p>
           </Card>
 
           <Card surface="paper" className="space-y-1 p-3">
-            <p className="type-label text-ink">Blueprint</p>
+            <p className="type-label text-ink">{t.chart.blueprintTier}</p>
             <p className="font-serif text-lg text-ink">$19</p>
-            <p className="text-[11px] leading-snug text-ink-2">
-              One-time full BaZi + Zi Wei natal report
-            </p>
+            <p className="text-[11px] leading-snug text-ink-2">{t.chart.blueprintDesc}</p>
           </Card>
         </div>
       </section>

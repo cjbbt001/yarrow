@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Button, Card, Tag } from '../../components/ui';
 import { getScenarios } from '../../engine';
+import { localizeScenario, useT } from '../../i18n';
 import { useAppStore } from '../../store/useAppStore';
 import type { Scenario } from '../../types';
 
@@ -15,6 +16,7 @@ export interface AskStepProps {
 }
 
 export function AskStep({ onBegin, onResume }: AskStepProps) {
+  const { t, locale } = useT();
   const settings = useAppStore((s) => s.settings);
   const activeCast = useAppStore((s) => s.activeCast);
   const clearActiveCast = useAppStore((s) => s.clearActiveCast);
@@ -23,13 +25,13 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
   const [selectedScenario, setSelectedScenario] = useState<Scenario | null>(null);
 
   const scenarios = useMemo(() => {
-    const all = getScenarios();
+    const all = getScenarios().map((s) => localizeScenario(s, locale));
     if (!settings.focusTopic) return all;
     return [
       ...all.filter((s) => s.category === settings.focusTopic),
       ...all.filter((s) => s.category !== settings.focusTopic),
     ];
-  }, [settings.focusTopic]);
+  }, [locale, settings.focusTopic]);
 
   const handleSelectScenario = (scenario: Scenario) => {
     setSelectedScenario(scenario);
@@ -46,7 +48,7 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
       trimmed === selectedScenario.question;
 
     onBegin({
-      question: trimmed || 'Open reflection — what needs my attention now?',
+      question: trimmed || t.cast.defaultOpenQuestion,
       category: selectedScenario?.category,
       scenarioId: selectedScenario?.id,
       seededValues: useDemo ? selectedScenario?.demoCast : undefined,
@@ -59,20 +61,23 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
         <Card surface="paper-2" className="flex items-center justify-between gap-3 py-3.5">
           <div className="min-w-0">
             <p className="type-label text-cinnabar">
-              In Progress · Line {activeCast.lines.length} of 6
+              {t.cast.inProgress} ·{' '}
+              {locale === 'zh'
+                ? `第 ${activeCast.lines.length} / 6 爻`
+                : `Line ${activeCast.lines.length} of 6`}
             </p>
             <p className="mt-0.5 truncate text-xs text-ink-2">{activeCast.question}</p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
             <Button variant="primary" size="sm" onClick={onResume}>
-              Resume
+              {t.cast.resume}
             </Button>
             <button
               type="button"
               onClick={clearActiveCast}
               className="text-[11px] uppercase tracking-[0.06em] text-ink-2 hover:text-ink"
             >
-              Discard
+              {t.cast.discard}
             </button>
           </div>
         </Card>
@@ -81,14 +86,12 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <span className="type-label text-ink-2">
-            Method · {settings.castMethod === 'yarrow' ? 'Yarrow Stalks' : 'Three Coins'}
+            {settings.castMethod === 'yarrow' ? t.cast.methodYarrow : t.cast.methodCoins}
           </span>
-          {settings.demoMode && <Tag tone="cinnabar">Demo Mode</Tag>}
+          {settings.demoMode && <Tag tone="cinnabar">{t.cast.demoMode}</Tag>}
         </div>
-        <h1 className="type-display">Frame Your Question</h1>
-        <p className="type-body text-ink-2">
-          Phrase what is actually on your mind—about timing, friction, or where to place your energy.
-        </p>
+        <h1 className="type-display">{t.cast.askHeading}</h1>
+        <p className="type-body text-ink-2">{t.cast.askSubtitle}</p>
       </div>
 
       <div className="space-y-3">
@@ -101,7 +104,7 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
               setSelectedScenario(null);
             }
           }}
-          placeholder="Ask an open question — about change, choice, direction"
+          placeholder={t.cast.placeholder}
           className="w-full resize-none border border-line bg-paper-2 px-4 py-3.5 text-[15px] leading-relaxed text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none rounded-card"
         />
 
@@ -112,23 +115,23 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
             disabled={!question.trim()}
             onClick={() => handleStart(false)}
           >
-            Enter the Ritual
+            {t.cast.enterRitual}
           </Button>
           <button
             type="button"
             onClick={() => handleStart(true)}
             className="py-1.5 text-center text-xs tracking-[0.04em] text-ink-2 underline underline-offset-4 hover:text-ink"
           >
-            Cast without a question
+            {t.cast.castWithoutQuestion}
           </button>
         </div>
       </div>
 
       <section className="space-y-3 border-t border-line pt-5">
         <div className="flex items-baseline justify-between">
-          <h2 className="type-label text-ink-2">Or Pick a Moment</h2>
+          <h2 className="type-label text-ink-2">{t.cast.orPickMoment}</h2>
           {settings.demoMode && (
-            <span className="text-[11px] text-ink-3">Demo scenarios yield curated readings</span>
+            <span className="text-[11px] text-ink-3">{t.cast.demoHint}</span>
           )}
         </div>
 
@@ -156,7 +159,7 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
                         : 'border border-cinnabar/40 text-cinnabar'
                     }`}
                   >
-                    Demo
+                    {t.cast.demoTag}
                   </span>
                 )}
               </button>

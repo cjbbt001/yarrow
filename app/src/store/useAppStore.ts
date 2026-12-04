@@ -12,6 +12,7 @@ import type {
 } from '../types';
 
 export const DEFAULT_SETTINGS: Settings = {
+  locale: 'en',
   castMethod: 'coins',
   demoMode: true,
   simulateSubscribed: false,
@@ -238,4 +239,15 @@ export function useEffectiveReducedMotion(): boolean {
   if (mode === 'on') return true;
   if (mode === 'off') return false;
   return systemPrefers;
+}
+
+export function useLocale() {
+  const locale = useAppStore((s) => s.settings.locale ?? 'en');
+  const updateSettings = useAppStore((s) => s.updateSettings);
+  return {
+    locale,
+    isZh: locale === 'zh',
+    setLocale: (next: Settings['locale']) => updateSettings({ locale: next }),
+    toggleLocale: () => updateSettings({ locale: locale === 'en' ? 'zh' : 'en' }),
+  };
 }

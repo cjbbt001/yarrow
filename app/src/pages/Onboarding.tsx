@@ -2,40 +2,16 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Button, Card } from '../components/ui';
-import { useAppStore, useEffectiveReducedMotion } from '../store/useAppStore';
+import { useT } from '../i18n';
+import { useAppStore, useEffectiveReducedMotion, useLocale } from '../store/useAppStore';
 import type { Scenario } from '../types';
-
-const TOPICS: Array<{
-  value: Scenario['category'];
-  title: string;
-  note: string;
-}> = [
-  {
-    value: 'study_ai',
-    title: 'Study & AI Shifts',
-    note: 'Job freezes, learning paths, navigating fast-moving change',
-  },
-  {
-    value: 'career',
-    title: 'Career & Transitions',
-    note: 'Leaving a role, mid-career pivots, timing tough conversations',
-  },
-  {
-    value: 'relationship',
-    title: 'Relationships & Boundaries',
-    note: 'Distance, closeness, deciding when to speak or step back',
-  },
-  {
-    value: 'inner_calm',
-    title: 'Inner Calm & Sleep',
-    note: 'Overthinking at night, emotional grounding, slowing down',
-  },
-];
 
 const EASE_QUINT = [0.22, 1, 0.36, 1] as const;
 
 export function OnboardingPage() {
   const navigate = useNavigate();
+  const { t } = useT();
+  const { locale, toggleLocale } = useLocale();
   const reducedMotion = useEffectiveReducedMotion();
   const updateSettings = useAppStore((s) => s.updateSettings);
   const setBirthProfile = useAppStore((s) => s.setBirthProfile);
@@ -74,13 +50,22 @@ export function OnboardingPage() {
             />
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => finish(false)}
-          className="type-label text-ink-2 hover:text-ink"
-        >
-          Skip
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleLocale}
+            className="rounded-pill border border-line bg-paper-2 px-2.5 py-1 text-[10px] font-medium tracking-[0.06em] text-ink-2 hover:border-ink hover:text-ink"
+          >
+            {locale === 'en' ? '中文' : 'EN'}
+          </button>
+          <button
+            type="button"
+            onClick={() => finish(false)}
+            className="type-label text-ink-2 hover:text-ink"
+          >
+            {t.onboarding.skip}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence mode="wait">
@@ -102,11 +87,9 @@ export function OnboardingPage() {
             </div>
 
             <div className="space-y-3 text-center">
-              <p className="type-label text-cinnabar">Yarrow · Modern I Ching</p>
-              <h1 className="type-display">A calm mirror for uncertain times.</h1>
-              <p className="type-body text-ink-2">
-                No fatalistic predictions. Cast with bronze coins or yarrow stalks, see how your situation shifts, and revisit choices with clear hindsight.
-              </p>
+              <p className="type-label text-cinnabar">{t.onboarding.brandBadge}</p>
+              <h1 className="type-display">{t.onboarding.step1Title}</h1>
+              <p className="type-body text-ink-2">{t.onboarding.step1Desc}</p>
             </div>
           </motion.div>
         )}
@@ -121,21 +104,19 @@ export function OnboardingPage() {
             className="my-auto space-y-5 py-6"
           >
             <div className="space-y-2">
-              <p className="type-label text-ink-2">Step 2 of 3</p>
-              <h1 className="type-display">What weighs on your mind most?</h1>
-              <p className="type-body text-ink-2">
-                We will prioritize matching prompts when you open Cast.
-              </p>
+              <p className="type-label text-ink-2">{t.onboarding.step2Label}</p>
+              <h1 className="type-display">{t.onboarding.step2Title}</h1>
+              <p className="type-body text-ink-2">{t.onboarding.step2Desc}</p>
             </div>
 
             <div className="space-y-2.5">
-              {TOPICS.map((t) => {
-                const active = topic === t.value;
+              {t.onboarding.topics.map((item) => {
+                const active = topic === item.value;
                 return (
                   <button
-                    key={t.value}
+                    key={item.value}
                     type="button"
-                    onClick={() => setTopic(t.value)}
+                    onClick={() => setTopic(item.value)}
                     className={`w-full border p-4 text-left transition-colors rounded-card ${
                       active
                         ? 'border-ink bg-paper-2'
@@ -143,14 +124,14 @@ export function OnboardingPage() {
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-ink">{t.title}</span>
+                      <span className="text-sm font-medium text-ink">{item.title}</span>
                       <span
                         className={`h-2 w-2 rounded-full ${
                           active ? 'bg-cinnabar' : 'border border-ink-3'
                         }`}
                       />
                     </div>
-                    <p className="mt-1 text-xs text-ink-2">{t.note}</p>
+                    <p className="mt-1 text-xs text-ink-2">{item.note}</p>
                   </button>
                 );
               })}
@@ -168,16 +149,14 @@ export function OnboardingPage() {
             className="my-auto space-y-5 py-6"
           >
             <div className="space-y-2">
-              <p className="type-label text-ink-2">Optional · Step 3 of 3</p>
-              <h1 className="type-display">Your Elemental Baseline</h1>
-              <p className="type-body text-ink-2">
-                Stored only on your device for Four Pillars (BaZi) &amp; Zi Wei natal context in Chart.
-              </p>
+              <p className="type-label text-ink-2">{t.onboarding.step3Label}</p>
+              <h1 className="type-display">{t.onboarding.step3Title}</h1>
+              <p className="type-body text-ink-2">{t.onboarding.step3Desc}</p>
             </div>
 
             <Card surface="paper-2" className="space-y-4">
               <label className="block space-y-1.5">
-                <span className="type-label text-ink-2">Birth Date</span>
+                <span className="type-label text-ink-2">{t.onboarding.birthDate}</span>
                 <input
                   type="date"
                   value={birthDate}
@@ -187,7 +166,7 @@ export function OnboardingPage() {
               </label>
 
               <label className="block space-y-1.5">
-                <span className="type-label text-ink-2">Birth Time</span>
+                <span className="type-label text-ink-2">{t.onboarding.birthTime}</span>
                 <input
                   type="time"
                   disabled={unknownTime}
@@ -204,7 +183,7 @@ export function OnboardingPage() {
                   onChange={(e) => setUnknownTime(e.target.checked)}
                   className="h-4 w-4 accent-ink"
                 />
-                <span>I don’t know my birth time</span>
+                <span>{t.onboarding.unknownTime}</span>
               </label>
             </Card>
           </motion.div>
@@ -218,7 +197,7 @@ export function OnboardingPage() {
             size="lg"
             onClick={() => setStep((s) => (s + 1) as 0 | 1 | 2)}
           >
-            Continue
+            {t.onboarding.continueBtn}
           </Button>
         ) : (
           <Button
@@ -226,7 +205,7 @@ export function OnboardingPage() {
             size="lg"
             onClick={() => finish(true)}
           >
-            {birthDate ? 'Save & Enter Today' : 'Enter Today'}
+            {birthDate ? t.onboarding.saveEnterBtn : t.onboarding.enterBtn}
           </Button>
         )}
       </div>

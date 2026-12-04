@@ -1,4 +1,5 @@
 import type { FullHexagram } from '../../engine';
+import { useT } from '../../i18n';
 import type { Trigram } from '../../types';
 import { Card, Collapsible } from '../ui';
 
@@ -9,7 +10,6 @@ export interface EasternRootsProps {
 }
 
 function TrigramMark({ binary }: { binary: string }) {
-  // binary is bottom-to-top; render top-to-bottom vertically
   const bits = binary.split('').reverse();
   return (
     <svg width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true">
@@ -59,39 +59,42 @@ export function EasternRoots({
   changingLines = [],
   defaultOpen = false,
 }: EasternRootsProps) {
+  const { t, locale } = useT();
   const { base, upperTrigram, lowerTrigram } = hexagram;
   const activeClassicalLines = base.lines.filter((l) => changingLines.includes(l.position));
 
   return (
     <Collapsible
-      title="Eastern Roots"
+      title={t.reading.easternRootsTitle}
       subtitle={`${base.id} · ${base.chineseName} ${base.pinyin}`}
       defaultOpen={defaultOpen}
     >
       <div className="space-y-5">
         <div className="grid grid-cols-2 gap-2.5">
-          <TrigramTile label="Upper Trigram" trigram={upperTrigram} />
-          <TrigramTile label="Lower Trigram" trigram={lowerTrigram} />
+          <TrigramTile label={t.reading.upperTrigram} trigram={upperTrigram} />
+          <TrigramTile label={t.reading.lowerTrigram} trigram={lowerTrigram} />
         </div>
 
         <div className="space-y-1.5">
-          <span className="type-label text-ink-2">Judgment · 卦辭</span>
+          <span className="type-label text-ink-2">{t.reading.judgmentLabel}</span>
           <p className="type-zh text-ink">{base.judgment.zh}</p>
           <p className="type-body text-ink-2">{base.judgment.legge}</p>
         </div>
 
         <div className="space-y-1.5 border-t border-line pt-4">
-          <span className="type-label text-ink-2">Great Image · 大象</span>
+          <span className="type-label text-ink-2">{t.reading.imageLabel}</span>
           <p className="type-zh text-ink">{base.image.zh}</p>
           <p className="type-body text-ink-2">{base.image.legge}</p>
         </div>
 
         {activeClassicalLines.length > 0 && (
           <div className="space-y-3 border-t border-line pt-4">
-            <span className="type-label text-cinnabar">Moving Line Classical Text</span>
+            <span className="type-label text-cinnabar">{t.reading.movingClassicalLabel}</span>
             {activeClassicalLines.map((line) => (
               <div key={line.position} className="space-y-1">
-                <span className="type-label text-ink-2">Line {line.position}</span>
+                <span className="type-label text-ink-2">
+                  {locale === 'zh' ? `第 ${line.position} 爻` : `Line ${line.position}`}
+                </span>
                 <p className="type-zh text-ink">{line.zh}</p>
                 <p className="type-body text-ink-2">{line.legge}</p>
               </div>
@@ -99,9 +102,7 @@ export function EasternRoots({
           </div>
         )}
 
-        <p className="text-[11px] text-ink-3">
-          Classical English text: James Legge (1882), Sacred Books of the East Vol. 16 (Public Domain).
-        </p>
+        <p className="text-[11px] text-ink-3">{t.reading.leggeNote}</p>
       </div>
     </Collapsible>
   );

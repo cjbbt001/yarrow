@@ -78,7 +78,10 @@ export interface DivinationRecord {
   isDemoSeed?: boolean;
 }
 
+export type Locale = 'en' | 'zh';
+
 export interface Settings {
+  locale: Locale;
   castMethod: CastMethod;
   demoMode: boolean;
   simulateSubscribed: boolean;

@@ -1,0 +1,806 @@
+export interface UiCopy {
+  nav: {
+    today: string;
+    journal: string;
+    cast: string;
+    library: string;
+    chart: string;
+  };
+  header: {
+    journal: string;
+    journalEntry: string;
+    cast: string;
+    reading: string;
+    library: string;
+    hexagram: string;
+    chart: string;
+    settings: string;
+    lab: string;
+    brand: string;
+    goBack: string;
+  };
+  paywall: {
+    plus: string;
+    deeperLayer: string;
+    unlockBtn: string;
+    demoUnlockBtn: string;
+  };
+  today: {
+    todaysQi: string;
+    leanInto: string;
+    holdBack: string;
+    echoDue: string;
+    checkInReady: string;
+    reflectCta: string;
+    askOracle: string;
+    footerNote: string;
+  };
+  cast: {
+    inProgress: string;
+    resume: string;
+    discard: string;
+    methodCoins: string;
+    methodYarrow: string;
+    demoMode: string;
+    askHeading: string;
+    askSubtitle: string;
+    placeholder: string;
+    enterRitual: string;
+    castWithoutQuestion: string;
+    orPickMoment: string;
+    demoHint: string;
+    demoTag: string;
+    lineOf6: string;
+    startOver: string;
+    shortHint: string;
+    holdArmed: string;
+    keepHolding: string;
+    holdYarrow: string;
+    holdCoins: string;
+    emergingHexagram: string;
+    firstLineHint: string;
+    linePrefix: string;
+    hexagramLabel: string;
+    tapToContinue: string;
+    defaultOpenQuestion: string;
+  };
+  reading: {
+    notFoundLabel: string;
+    notFoundTitle: string;
+    castNew: string;
+    comingSoonBadge: string;
+    comingSoonNote: string;
+    actionAnchors: string;
+    leanInto: string;
+    stepBackFrom: string;
+    reflect: string;
+    shiftingLabel: string;
+    replayShift: string;
+    present: string;
+    shiftingTo: string;
+    trajectory: string;
+    movingLine: string;
+    movingLineNuance: string;
+    whereLeads: string;
+    shiftingPaywallNote: string;
+    staticLabel: string;
+    staticTitle: string;
+    staticDesc: string;
+    easternRootsTitle: string;
+    upperTrigram: string;
+    lowerTrigram: string;
+    judgmentLabel: string;
+    imageLabel: string;
+    movingClassicalLabel: string;
+    lineWord: string;
+    leggeNote: string;
+    askFollowUp: string;
+    savedInJournal: string;
+    saveToJournal: string;
+    setAnEcho: string;
+    savedEchoScheduled: string;
+    savedLocally: string;
+    openInJournal: string;
+    echoSheetTitle: string;
+    echoSheetDesc: string;
+    echo7Days: string;
+    echo30Days: string;
+    followUpTitlePrefix: string;
+    followUpPaywallNote: string;
+    followUpIntro: string;
+    you: string;
+    mirror: string;
+    followUpPlaceholder: string;
+    askBtn: string;
+  };
+  journal: {
+    archiveLabel: string;
+    title: string;
+    patternLabel: string;
+    patternSummary: (topCount: number, total: number, tag: string) => string;
+    patternPaywallNote: string;
+    patternLockedBody: (tag: string) => string;
+    echoDue: string;
+    echoScheduled: string;
+    echoLogged: string;
+    staticTag: string;
+    entryNotFoundLabel: string;
+    entryNotFoundTitle: string;
+    backToJournal: string;
+    echoCheckInLabel: string;
+    echoCheckInTitle: string;
+    statusDue: string;
+    statusDone: string;
+    statusPending: string;
+    decisionLabel: string;
+    decisionPlaceholder: string;
+    outcomeLabel: string;
+    outcomePlaceholder: string;
+    saveCheckIn: string;
+    savedLocally: string;
+  };
+  library: {
+    referenceLabel: string;
+    title: string;
+    trigramLookup: string;
+    upperLabel: string;
+    lowerLabel: string;
+    overConnector: (upper: string, lower: string) => string;
+    openBtn: string;
+    searchPlaceholder: string;
+    notFoundLabel: string;
+    notFoundTitle: string;
+    backToLibrary: string;
+    askOracle: string;
+  };
+  chart: {
+    subtitle: string;
+    title: string;
+    birthDate: string;
+    birthTime: string;
+    unknownTime: string;
+    female: string;
+    male: string;
+    calculateBtn: string;
+    baziLabel: string;
+    dayMasterPrefix: string;
+    fourPillars: string;
+    threePillars: string;
+    pillarLabels: Record<'Year' | 'Month' | 'Day' | 'Hour', string>;
+    ziweiLabel: string;
+    lifePalaceTitle: string;
+    majorStars: string;
+    bodyLabel: string;
+    blueprintSection: string;
+    blueprintPaywallNote: string;
+    blueprintTitle: string;
+    blueprintPreviewText: string;
+    tiersLabel: string;
+    freeTier: string;
+    freeDesc: string;
+    plusTier: string;
+    plusDesc: string;
+    blueprintTier: string;
+    blueprintDesc: string;
+  };
+  onboarding: {
+    skip: string;
+    brandBadge: string;
+    step1Title: string;
+    step1Desc: string;
+    step2Label: string;
+    step2Title: string;
+    step2Desc: string;
+    step3Label: string;
+    step3Title: string;
+    step3Desc: string;
+    birthDate: string;
+    birthTime: string;
+    unknownTime: string;
+    continueBtn: string;
+    saveEnterBtn: string;
+    enterBtn: string;
+    topics: Array<{
+      value: 'study_ai' | 'career' | 'relationship' | 'inner_calm';
+      title: string;
+      note: string;
+    }>;
+  };
+  settings: {
+    subtitle: string;
+    title: string;
+    languageLabel: string;
+    langEn: string;
+    langZh: string;
+    castingMethodLabel: string;
+    coinsLabel: string;
+    coinsDetail: string;
+    yarrowLabel: string;
+    yarrowDetail: string;
+    manualLabel: string;
+    manualDetail: string;
+    comingSoon: string;
+    reviewLabel: string;
+    demoModeTitle: string;
+    demoModeDesc: string;
+    simSubTitle: string;
+    simSubDesc: string;
+    reducedMotionLabel: string;
+    motionSystem: string;
+    motionOn: string;
+    motionOff: string;
+    replayOnboarding: string;
+    openLab: string;
+    resetData: string;
+  };
+  showcase: {
+    overline: string;
+    titleLine1: string;
+    titleLine2: string;
+    subtitle: string;
+    beginCast: string;
+    browseLibrary: string;
+    beginNav: string;
+    stageCaption: string;
+    strip: Array<{ key: string; val: string }>;
+  };
+}
+
+export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
+  en: {
+    nav: {
+      today: 'Today',
+      journal: 'Journal',
+      cast: 'Cast',
+      library: 'Library',
+      chart: 'Chart',
+    },
+    header: {
+      journal: 'Journal',
+      journalEntry: 'Journal Entry',
+      cast: 'Cast',
+      reading: 'Reading',
+      library: 'Library',
+      hexagram: 'Hexagram',
+      chart: 'Chart',
+      settings: 'Settings',
+      lab: 'Design Specimen',
+      brand: 'Yarrow',
+      goBack: 'Go back',
+    },
+    paywall: {
+      plus: 'Plus',
+      deeperLayer: 'Deeper Layer',
+      unlockBtn: 'Unlock with Plus',
+      demoUnlockBtn: 'Demo: Unlock preview',
+    },
+    today: {
+      todaysQi: 'Today’s Qi',
+      leanInto: 'Lean into',
+      holdBack: 'Hold back',
+      echoDue: 'Echo Due',
+      checkInReady: 'Check-in ready',
+      reflectCta: 'Reflect →',
+      askOracle: 'Ask the Oracle',
+      footerNote: 'Deterministic casting · Private on this device',
+    },
+    cast: {
+      inProgress: 'In Progress',
+      resume: 'Resume',
+      discard: 'Discard',
+      methodCoins: 'Method · Three Coins',
+      methodYarrow: 'Method · Yarrow Stalks',
+      demoMode: 'Demo Mode',
+      askHeading: 'Frame Your Question',
+      askSubtitle: 'Phrase what is actually on your mind—about timing, friction, or where to place your energy.',
+      placeholder: 'Ask an open question — about change, choice, direction',
+      enterRitual: 'Enter the Ritual',
+      castWithoutQuestion: 'Cast without a question',
+      orPickMoment: 'Or Pick a Moment',
+      demoHint: 'Demo scenarios yield curated readings',
+      demoTag: 'Demo',
+      lineOf6: 'Line',
+      startOver: 'Start over',
+      shortHint: 'Hold to shake (at least 600ms)',
+      holdArmed: 'Release to cast',
+      keepHolding: 'Keep holding…',
+      holdYarrow: 'Hold stalks to divide',
+      holdCoins: 'Hold to shake',
+      emergingHexagram: 'Emerging Hexagram',
+      firstLineHint: 'First line rests at the base',
+      linePrefix: 'Line',
+      hexagramLabel: 'Hexagram',
+      tapToContinue: 'Tap anywhere to continue',
+      defaultOpenQuestion: 'Open reflection — what needs my attention now?',
+    },
+    reading: {
+      notFoundLabel: 'Reading Not Found',
+      notFoundTitle: 'This session has expired or was cleared.',
+      castNew: 'Cast a New Hexagram',
+      comingSoonBadge: 'Full modern reading coming soon',
+      comingSoonNote: 'Full modern reading coming soon. Open Eastern Roots below for the classical text and Legge translation.',
+      actionAnchors: 'Action Anchors',
+      leanInto: 'Lean into',
+      stepBackFrom: 'Step back from',
+      reflect: 'Reflect',
+      shiftingLabel: 'Present → Shifting To',
+      replayShift: 'Replay shift',
+      present: 'Present',
+      shiftingTo: 'Shifting To',
+      trajectory: 'Trajectory: ',
+      movingLine: 'Moving Line',
+      movingLineNuance: 'Nuance',
+      whereLeads: 'Leads',
+      shiftingPaywallNote: 'Unlock full moving-line counsel and how this transition unfolds.',
+      staticLabel: 'No Moving Lines · Static Hexagram',
+      staticTitle: 'Stable situation — deepen where you stand.',
+      staticDesc: 'No lines are turning into a second hexagram. Focus on mastering the posture of',
+      easternRootsTitle: 'Eastern Roots',
+      upperTrigram: 'Upper Trigram',
+      lowerTrigram: 'Lower Trigram',
+      judgmentLabel: 'Judgment · 卦辭',
+      imageLabel: 'Great Image · 大象',
+      movingClassicalLabel: 'Moving Line Classical Text',
+      lineWord: 'Line',
+      leggeNote: 'Classical English text: James Legge (1882), Sacred Books of the East Vol. 16 (Public Domain).',
+      askFollowUp: 'Ask a Follow-up',
+      savedInJournal: 'Saved in Journal',
+      saveToJournal: 'Save to Journal',
+      setAnEcho: 'Set an Echo',
+      savedEchoScheduled: 'Saved · Echo scheduled',
+      savedLocally: 'Saved locally',
+      openInJournal: 'Open in Journal',
+      echoSheetTitle: 'Schedule an Echo Check-in',
+      echoSheetDesc: 'Save this reading to your Journal and set a calm reminder to log what you decided and how it unfolded.',
+      echo7Days: 'Echo in 7 Days',
+      echo30Days: 'Echo in 30 Days',
+      followUpTitlePrefix: 'Follow-up',
+      followUpPaywallNote: 'Ask situational follow-ups tailored to your hexagram and moving lines.',
+      followUpIntro: 'Select a question below or type your own to unpack how this hexagram applies to your week.',
+      you: 'You',
+      mirror: 'Mirror',
+      followUpPlaceholder: 'Ask a follow-up...',
+      askBtn: 'Ask',
+    },
+    journal: {
+      archiveLabel: 'Reflection Archive',
+      title: 'Journal',
+      patternLabel: '30-Day Pattern',
+      patternSummary: (topCount, total, tag) =>
+        `Your last 30 days: ${topCount} of ${total} casts leaned “${tag}”.`,
+      patternPaywallNote: 'See how your decision posture shifts across career, study, and calm over 30 days.',
+      patternLockedBody: (tag) =>
+        `Repeated “${tag}” readings tend to appear right before you consolidate scattered commitments. Look back at your due Echo entries before starting a new push.`,
+      echoDue: 'Echo Due',
+      echoScheduled: 'Echo Scheduled',
+      echoLogged: 'Echo Logged',
+      staticTag: 'Static',
+      entryNotFoundLabel: 'Entry Not Found',
+      entryNotFoundTitle: 'No matching journal entry.',
+      backToJournal: 'Back to Journal',
+      echoCheckInLabel: 'Echo Check-in',
+      echoCheckInTitle: 'Revisit What Shifted',
+      statusDue: 'Due',
+      statusDone: 'Logged',
+      statusPending: 'Scheduled',
+      decisionLabel: 'What did you decide?',
+      decisionPlaceholder: 'Note the choice or small boundary you acted on...',
+      outcomeLabel: 'How did it unfold?',
+      outcomePlaceholder: 'Capture what surprised you or stayed steady...',
+      saveCheckIn: 'Save Check-in',
+      savedLocally: 'Saved locally',
+    },
+    library: {
+      referenceLabel: 'Reference',
+      title: '64 Hexagrams',
+      trigramLookup: 'Trigram Lookup',
+      upperLabel: 'Upper (Above)',
+      lowerLabel: 'Lower (Below)',
+      overConnector: (upper, lower) => `${upper} over ${lower}`,
+      openBtn: 'Open',
+      searchPlaceholder: 'Filter by #number, pinyin, title, or 卦名...',
+      notFoundLabel: 'Hexagram Not Found',
+      notFoundTitle: 'Select a hexagram from 1 to 64.',
+      backToLibrary: 'Back to Library',
+      askOracle: 'Ask the Oracle',
+    },
+    chart: {
+      subtitle: 'BaZi · Zi Wei',
+      title: 'Natal Blueprint',
+      birthDate: 'Birth Date',
+      birthTime: 'Birth Time',
+      unknownTime: 'I don’t know my birth time',
+      female: 'female',
+      male: 'male',
+      calculateBtn: 'Calculate Blueprint',
+      baziLabel: 'BaZi · tyme4ts',
+      dayMasterPrefix: 'Day Master',
+      fourPillars: '4 Pillars',
+      threePillars: '3 Pillars',
+      pillarLabels: {
+        Year: 'Year',
+        Month: 'Month',
+        Day: 'Day',
+        Hour: 'Hour',
+      },
+      ziweiLabel: 'Zi Wei Dou Shu · iztro',
+      lifePalaceTitle: 'Life Palace Archetype',
+      majorStars: 'Major Stars',
+      bodyLabel: 'Body',
+      blueprintSection: 'Annual & Decadal Rhythm',
+      blueprintPaywallNote: 'Unlock your full Five-Element balance, 10-year Luck Pillars, and annual focus map.',
+      blueprintTitle: 'Full Blueprint Report',
+      blueprintPreviewText:
+        'Your Day Master thrives through intentional pacing in high-pressure seasons: clarify boundaries early and let durable allies carry long-horizon weight.',
+      tiersLabel: 'Membership Tiers (Preview)',
+      freeTier: 'Free',
+      freeDesc: 'Daily Qi, full casting & primary reading',
+      plusTier: 'Plus',
+      plusDesc: 'Moving lines, AI follow-ups & 30-day Echo cycles',
+      blueprintTier: 'Blueprint',
+      blueprintDesc: 'One-time full BaZi + Zi Wei natal report',
+    },
+    onboarding: {
+      skip: 'Skip',
+      brandBadge: 'Yarrow · Modern I Ching',
+      step1Title: 'A calm mirror for uncertain times.',
+      step1Desc:
+        'No fatalistic predictions. Cast with bronze coins or yarrow stalks, see how your situation shifts, and revisit choices with clear hindsight.',
+      step2Label: 'Step 2 of 3',
+      step2Title: 'What weighs on your mind most?',
+      step2Desc: 'We will prioritize matching prompts when you open Cast.',
+      step3Label: 'Optional · Step 3 of 3',
+      step3Title: 'Your Elemental Baseline',
+      step3Desc: 'Stored only on your device for Four Pillars (BaZi) & Zi Wei natal context in Chart.',
+      birthDate: 'Birth Date',
+      birthTime: 'Birth Time',
+      unknownTime: 'I don’t know my birth time',
+      continueBtn: 'Continue',
+      saveEnterBtn: 'Save & Enter Today',
+      enterBtn: 'Enter Today',
+      topics: [
+        {
+          value: 'study_ai',
+          title: 'Study & AI Shifts',
+          note: 'Job freezes, learning paths, navigating fast-moving change',
+        },
+        {
+          value: 'career',
+          title: 'Career & Transitions',
+          note: 'Leaving a role, mid-career pivots, timing tough conversations',
+        },
+        {
+          value: 'relationship',
+          title: 'Relationships & Boundaries',
+          note: 'Distance, closeness, deciding when to speak or step back',
+        },
+        {
+          value: 'inner_calm',
+          title: 'Inner Calm & Sleep',
+          note: 'Overthinking at night, emotional grounding, slowing down',
+        },
+      ],
+    },
+    settings: {
+      subtitle: 'Preferences',
+      title: 'Settings',
+      languageLabel: 'Language / 语言',
+      langEn: 'English',
+      langZh: '简体中文',
+      castingMethodLabel: 'Casting Method',
+      coinsLabel: 'Three Coins (Default)',
+      coinsDetail: '6: 1/8 · 7: 3/8 · 8: 3/8 · 9: 1/8',
+      yarrowLabel: 'Yarrow Stalks (Dayan)',
+      yarrowDetail: '6: 1/16 · 7: 5/16 · 8: 7/16 · 9: 3/16',
+      manualLabel: 'Manual Entry',
+      manualDetail: 'Enter physical coin or stalk lines',
+      comingSoon: 'Coming soon',
+      reviewLabel: 'Review & Simulation',
+      demoModeTitle: 'Demo Mode',
+      demoModeDesc: 'Seeded scenarios yield curated script hexagrams',
+      simSubTitle: 'Simulate Plus Subscription',
+      simSubDesc: 'Unlock all paywalled readings, follow-ups & reports',
+      reducedMotionLabel: 'Reduced Motion',
+      motionSystem: 'System',
+      motionOn: 'On',
+      motionOff: 'Off',
+      replayOnboarding: 'Replay Onboarding',
+      openLab: 'Open Design Specimen (/lab)',
+      resetData: 'Reset Local Data',
+    },
+    showcase: {
+      overline: 'BOOK OF CHANGES · MODERN MIRROR',
+      titleLine1: 'A calm mirror',
+      titleLine2: 'for uncertain times.',
+      subtitle:
+        'Cast three bronze coins, trace a single moving line, and return when time has answered.',
+      beginCast: 'Begin a Cast',
+      browseLibrary: 'Browse 64 Hexagrams',
+      beginNav: 'Begin',
+      stageCaption: '49 革 · Deliberate Transformation · Line 3',
+      strip: [
+        { key: '01 · RITUAL', val: 'Three bronze coins' },
+        { key: '02 · MIRROR', val: '64 hexagrams · EN / 中文' },
+        { key: '03 · ECHO', val: 'Return in 7 or 30 days' },
+      ],
+    },
+  },
+
+  zh: {
+    nav: {
+      today: '今日',
+      journal: '手记',
+      cast: '起卦',
+      library: '卦典',
+      chart: '命盘',
+    },
+    header: {
+      journal: '手记',
+      journalEntry: '手记详情',
+      cast: '起卦',
+      reading: '解卦',
+      library: '卦典',
+      hexagram: '卦象详情',
+      chart: '命盘',
+      settings: '设置',
+      lab: '设计样张',
+      brand: 'Yarrow',
+      goBack: '返回',
+    },
+    paywall: {
+      plus: 'Plus',
+      deeperLayer: '深度解析层',
+      unlockBtn: '开通 Plus 解锁',
+      demoUnlockBtn: 'Demo：一键预览解锁',
+    },
+    today: {
+      todaysQi: '今日势能',
+      leanInto: '今日宜进',
+      holdBack: '今日宜守',
+      echoDue: 'Echo 到期',
+      checkInReady: '可回访记录',
+      reflectCta: '去复盘 →',
+      askOracle: '遇事起一卦',
+      footerNote: '确定性算法起卦 · 仅保存于本地设备',
+    },
+    cast: {
+      inProgress: '进行中',
+      resume: '继续起卦',
+      discard: '放弃',
+      methodCoins: '铜钱摇卦（默认）',
+      methodYarrow: '大衍筮法（蓍草）',
+      demoMode: 'Demo 模式',
+      askHeading: '定念提问',
+      askSubtitle: '写下真正困扰你的具体抉择、卡点或方向，不用追求宏大。',
+      placeholder: '输入一个开放式问题——关于变化、取舍或节奏',
+      enterRitual: '进入起卦仪式',
+      castWithoutQuestion: '不写问题，静心直接起卦',
+      orPickMoment: '或选择常见困扰场景',
+      demoHint: 'Demo 模式下带标胶囊走固定剧本卦',
+      demoTag: '剧本',
+      lineOf6: '第',
+      startOver: '重新开始',
+      shortHint: '请长按至少 600ms 摇动',
+      holdArmed: '松手落卦',
+      keepHolding: '继续按住…',
+      holdYarrow: '按住蓍草分堆',
+      holdCoins: '按住竹筒摇动',
+      emergingHexagram: '逐爻成卦',
+      firstLineHint: '初爻自最下方画起',
+      linePrefix: '第',
+      hexagramLabel: '第',
+      tapToContinue: '轻点任意处直接查看解读',
+      defaultOpenQuestion: '静心一问——当下最值得我留意的是什么？',
+    },
+    reading: {
+      notFoundLabel: '未找到记录',
+      notFoundTitle: '该次起卦会话已过期或已被清空。',
+      castNew: '重新起一卦',
+      comingSoonBadge: '完整现代精解敬请期待',
+      comingSoonNote: '该卦暂提供一句话导读；下方可展开「东方源流」查看《周易》原文与 James Legge 经典英译。',
+      actionAnchors: '行动锚点',
+      leanInto: '宜顺势推进',
+      stepBackFrom: '宜暂缓抽身',
+      reflect: '自省一问',
+      shiftingLabel: '本卦 → 变卦趋势',
+      replayShift: '重播变卦',
+      present: '当下局势',
+      shiftingTo: '正在转向',
+      trajectory: '演化方向：',
+      movingLine: '动爻 · 第',
+      movingLineNuance: '深层拆解',
+      whereLeads: '变卦去向',
+      shiftingPaywallNote: '解锁动爻完整建议与后续局势推演。',
+      staticLabel: '无动爻 · 静卦',
+      staticTitle: '局势暂稳——在你所在的位置深耕。',
+      staticDesc: '本卦没有动爻变化，无需急于转向，专注修好当下这一卦的功课：',
+      easternRootsTitle: '东方源流（原文与典籍）',
+      upperTrigram: '上卦（外象）',
+      lowerTrigram: '下卦（内象）',
+      judgmentLabel: '卦辭 · Judgment',
+      imageLabel: '大象 · Great Image',
+      movingClassicalLabel: '动爻爻辞原文',
+      lineWord: '第',
+      leggeNote: '古典英文参考：James Legge (1882), Sacred Books of the East Vol. 16（公有领域）。',
+      askFollowUp: '结合处境 AI 追问',
+      savedInJournal: '已存入复盘手记',
+      saveToJournal: '保存到手记',
+      setAnEcho: '设定 Echo 回访',
+      savedEchoScheduled: '已保存 · 回访提醒已排期',
+      savedLocally: '已保存于本地',
+      openInJournal: '在手记中查看',
+      echoSheetTitle: '设定 Echo 复盘回访',
+      echoSheetDesc: '将本次卦象存入「手记」，并在 7 天或 30 天后提醒自己回来记录“当时怎么选、后来怎么样”。',
+      echo7Days: '7 天后回访',
+      echo30Days: '30 天后回访',
+      followUpTitlePrefix: '情境追问',
+      followUpPaywallNote: '围绕当前卦象与动爻，进行针对性多轮追问拆解。',
+      followUpIntro: '点击下方推荐追问胶囊，或自由输入你最纠结的细节。',
+      you: '你',
+      mirror: 'Mirror',
+      followUpPlaceholder: '输入你的追问...',
+      askBtn: '提问',
+    },
+    journal: {
+      archiveLabel: '决策与情绪档案',
+      title: '复盘手记',
+      patternLabel: '近 30 天节奏统计',
+      patternSummary: (topCount, total, tag) =>
+        `近 30 天共起卦 ${total} 次，其中 ${topCount} 次倾向「${tag}」。`,
+      patternPaywallNote: '查看你在学业、职场与情绪议题上的 30 天决策倾向规律。',
+      patternLockedBody: (tag) =>
+        `当你频繁抽到「${tag}」时，往往处于外在节奏换挡前夕。开启新一轮冲刺前，先回看几条到期的 Echo 记录往往能看清盲区。`,
+      echoDue: 'Echo 到期',
+      echoScheduled: '已设回访',
+      echoLogged: '已复盘',
+      staticTag: '静卦',
+      entryNotFoundLabel: '未找到记录',
+      entryNotFoundTitle: '没有找到对应的手记条目。',
+      backToJournal: '返回手记列表',
+      echoCheckInLabel: 'Echo 回访打卡',
+      echoCheckInTitle: '回看事情后来的走向',
+      statusDue: '待回访',
+      statusDone: '已完成',
+      statusPending: '待到期',
+      decisionLabel: '当时你做了什么决定？',
+      decisionPlaceholder: '记录你实际采取的选择、沟通或设下的边界...',
+      outcomeLabel: '后来事情怎么发展？',
+      outcomePlaceholder: '写下超出预期的部分，或保持稳定的部分...',
+      saveCheckIn: '保存回访记录',
+      savedLocally: '已保存至本地',
+    },
+    library: {
+      referenceLabel: '典籍索引',
+      title: '六十四卦',
+      trigramLookup: '按上下卦查询',
+      upperLabel: '上卦（天/外）',
+      lowerLabel: '下卦（地/内）',
+      overConnector: (upper, lower) => `上${upper}下${lower}`,
+      openBtn: '查看此卦',
+      searchPlaceholder: '输入卦序、拼音、英文或汉字卦名筛选...',
+      notFoundLabel: '未找到该卦',
+      notFoundTitle: '请选择 1 至 64 号卦象。',
+      backToLibrary: '返回 64 卦',
+      askOracle: '带问题去起卦',
+    },
+    chart: {
+      subtitle: '八字 · 紫微扩展',
+      title: '本命五行图谱',
+      birthDate: '出生日期',
+      birthTime: '出生时间',
+      unknownTime: '我不知道具体出生时辰',
+      female: '女',
+      male: '男',
+      calculateBtn: '排盘计算',
+      baziLabel: '八字四柱 · tyme4ts',
+      dayMasterPrefix: '日主',
+      fourPillars: '四柱完整',
+      threePillars: '三柱（无时辰）',
+      pillarLabels: {
+        Year: '年柱',
+        Month: '月柱',
+        Day: '日柱',
+        Hour: '时柱',
+      },
+      ziweiLabel: '紫微斗数 · iztro',
+      lifePalaceTitle: '命宫主星原型',
+      majorStars: '主星',
+      bodyLabel: '身宫',
+      blueprintSection: '流年与大运节奏',
+      blueprintPaywallNote: '解锁完整五行旺衰分析、十年大运及年度重心建议。',
+      blueprintTitle: '完整本命蓝图报告',
+      blueprintPreviewText:
+        '你的日主在节奏偏紧的年份尤其需要主动留白：尽早对齐边界，把长周期的重担交给可靠的同盟一起承担。',
+      tiersLabel: '会员方案预览（静态展示）',
+      freeTier: 'Free',
+      freeDesc: '每日势能、完整起卦与本卦基础解读',
+      plusTier: 'Plus',
+      plusDesc: '动爻变卦精解、AI 追问与 30 天周期复盘',
+      blueprintTier: '单次报告',
+      blueprintDesc: '一次解锁完整八字 + 紫微本命报告',
+    },
+    onboarding: {
+      skip: '跳过',
+      brandBadge: 'Yarrow · 现代易经镜子',
+      step1Title: '给不确定时代的一面理性镜子。',
+      step1Desc:
+        '不讲宿命恐吓。用铜钱或蓍草静心起一卦，看清局势如何流变，再用 Echo 回访沉淀自己的判断力。',
+      step2Label: '第 2 / 3 步',
+      step2Title: '近期最牵动你心绪的是哪件事？',
+      step2Desc: '进入起卦页时，我们会把对应场景优先排在前面。',
+      step3Label: '可选 · 第 3 / 3 步',
+      step3Title: '设置你的出生历法基线',
+      step3Desc: '仅存在本地设备，用于「命盘」页计算八字日主与紫微命宫。',
+      birthDate: '出生日期',
+      birthTime: '出生时间',
+      unknownTime: '不知道出生时辰',
+      continueBtn: '继续',
+      saveEnterBtn: '保存并进入今日势能',
+      enterBtn: '进入今日势能',
+      topics: [
+        {
+          value: 'study_ai',
+          title: '学业与 AI 浪潮转型',
+          note: '求职寒冬、专业/技能取舍、应对快速变化',
+        },
+        {
+          value: 'career',
+          title: '职场与跳槽拐点',
+          note: '去留抉择、平台期突破、把握谈话时机',
+        },
+        {
+          value: 'relationship',
+          title: '关系与边界拉扯',
+          note: '亲密关系疏离、沟通分寸、进退拿捏',
+        },
+        {
+          value: 'inner_calm',
+          title: '情绪内耗与夜间安眠',
+          note: '深夜反复思虑、失控焦虑、找回身心定力',
+        },
+      ],
+    },
+    settings: {
+      subtitle: '偏好配置',
+      title: '设置',
+      languageLabel: '界面语言 / Language',
+      langEn: 'English',
+      langZh: '简体中文',
+      castingMethodLabel: '起卦方式',
+      coinsLabel: '三枚铜钱法（默认）',
+      coinsDetail: '概率 6: 1/8 · 7: 3/8 · 8: 3/8 · 9: 1/8',
+      yarrowLabel: '大衍筮法（蓍草分堆）',
+      yarrowDetail: '概率 6: 1/16 · 7: 5/16 · 8: 7/16 · 9: 3/16',
+      manualLabel: '手动输入爻象',
+      manualDetail: '录入线下实物起卦结果',
+      comingSoon: '敬请期待',
+      reviewLabel: '评审与体验开关',
+      demoModeTitle: 'Demo 模式',
+      demoModeDesc: '点击剧本胶囊时输出精写对照卦象',
+      simSubTitle: '模拟已订阅（Plus）',
+      simSubDesc: '一键解锁全站付费墙解读、追问与复盘报告',
+      reducedMotionLabel: '减弱动效',
+      motionSystem: '跟随系统',
+      motionOn: '开启',
+      motionOff: '关闭',
+      replayOnboarding: '重看引导页',
+      openLab: '打开设计样张（/lab）',
+      resetData: '重置全部本地数据',
+    },
+    showcase: {
+      overline: '周易 · 现代心镜',
+      titleLine1: '在不确定中，',
+      titleLine2: '一面安静的镜子。',
+      subtitle: '抛落三枚古铜钱，看清唯一在动的爻，待时间给出回响。',
+      beginCast: '开始起卦',
+      browseLibrary: '浏览六十四卦',
+      beginNav: '进入',
+      stageCaption: '49 革 · 审慎变革 · 九三动爻',
+      strip: [
+        { key: '01 · 起卦', val: '三枚方孔古铜钱' },
+        { key: '02 · 照见', val: '六十四卦 · 双语对照' },
+        { key: '03 · 回响', val: '七日或三十日复盘' },
+      ],
+    },
+  },
+};

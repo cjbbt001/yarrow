@@ -1,5 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useT } from '../../i18n';
+import { useLocale } from '../../store/useAppStore';
 import { PageTransition } from '../ui/PageTransition';
 import { PaperTexture } from '../ui/PaperTexture';
 import { TabBar } from '../ui/TabBar';
@@ -22,40 +24,79 @@ function BackArrowIcon() {
   );
 }
 
-function resolveHeaderMeta(pathname: string): { title: string; showBack: boolean } {
-  if (pathname.startsWith('/today')) {
-    const formatted = new Intl.DateTimeFormat('en-US', {
-      month: 'short',
-      day: 'numeric',
-      year: 'numeric',
-    }).format(new Date());
-    return { title: formatted, showBack: false };
-  }
-  if (pathname === '/journal') return { title: 'Journal', showBack: false };
-  if (pathname.startsWith('/journal/')) return { title: 'Journal Entry', showBack: true };
-  if (pathname.startsWith('/cast')) return { title: 'Cast', showBack: false };
-  if (pathname.startsWith('/reading/')) return { title: 'Reading', showBack: true };
-  if (pathname === '/library') return { title: 'Library', showBack: false };
-  if (pathname.startsWith('/library/')) return { title: 'Hexagram', showBack: true };
-  if (pathname.startsWith('/chart')) return { title: 'Chart', showBack: false };
-  if (pathname.startsWith('/settings')) return { title: 'Settings', showBack: true };
-  if (pathname.startsWith('/lab')) return { title: 'Design Specimen', showBack: false };
-  return { title: 'Yarrow', showBack: false };
-}
-
 export function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { t, locale } = useT();
+  const { toggleLocale } = useLocale();
   const isOnboarding = pathname.startsWith('/onboarding');
-  const { title, showBack } = resolveHeaderMeta(pathname);
+  const isShowcase = pathname.startsWith('/showcase');
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname]);
 
+  if (isShowcase) {
+    return (
+      <div className="relative min-h-[100dvh] w-full bg-paper text-ink">
+        <PaperTexture />
+        {children}
+      </div>
+    );
+  }
+
+  const resolveHeaderMeta = (): { title: string; showBack: boolean } => {
+    if (pathname.startsWith('/today')) {
+      const formatted = new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      }).format(new Date());
+      return { title: formatted, showBack: false };
+    }
+    if (pathname === '/journal') return { title: t.header.journal, showBack: false };
+    if (pathname.startsWith('/journal/')) return { title: t.header.journalEntry, showBack: true };
+    if (pathname.startsWith('/cast')) return { title: t.header.cast, showBack: false };
+    if (pathname.startsWith('/reading/')) return { title: t.header.reading, showBack: true };
+    if (pathname === '/library') return { title: t.header.library, showBack: false };
+    if (pathname.startsWith('/library/')) return { title: t.header.hexagram, showBack: true };
+    if (pathname.startsWith('/chart')) return { title: t.header.chart, showBack: false };
+    if (pathname.startsWith('/settings')) return { title: t.header.settings, showBack: true };
+    if (pathname.startsWith('/lab')) return { title: t.header.lab, showBack: false };
+    return { title: t.header.brand, showBack: false };
+  };
+
+  const { title, showBack } = resolveHeaderMeta();
+
   return (
-    <div className="min-h-[100dvh] w-full bg-[#ECE8E0]">
-      <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-[430px] flex-col bg-paper text-ink sm:border-x sm:border-line sm:shadow-[0_0_48px_rgba(28,27,25,0.06)]">
+    <div className="surface-bamboo min-h-[100dvh] w-full">
+      <div className="hidden border-b border-line bg-paper/80 backdrop-blur-sm lg:block">
+        <div className="mx-auto flex h-11 max-w-[1200px] items-center justify-between px-8 text-xs text-ink-2">
+          <Link to="/showcase" className="inline-flex items-center gap-2 font-medium text-ink">
+            <span>Yarrow</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-cinnabar" />
+          </Link>
+          <div className="flex items-center gap-6">
+            <Link to="/showcase" className="hover:text-ink">
+              Overview
+            </Link>
+            <Link to="/today" className="hover:text-ink">
+              {t.nav.today}
+            </Link>
+            <Link to="/cast" className="hover:text-ink">
+              {t.nav.cast}
+            </Link>
+            <Link to="/library" className="hover:text-ink">
+              {t.nav.library}
+            </Link>
+            <Link to="/chart" className="hover:text-ink">
+              {t.nav.chart}
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-[430px] flex-col bg-paper text-ink sm:border-x sm:border-line sm:shadow-[0_0_40px_rgba(20,20,19,0.05)] lg:my-6 lg:min-h-[calc(100dvh-5.75rem)] lg:rounded-[4px] lg:border-y">
         <PaperTexture />
 
         {!isOnboarding && (
@@ -65,7 +106,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <button
                   type="button"
                   onClick={() => navigate(-1)}
-                  aria-label="Go back"
+                  aria-label={t.header.goBack}
                   className="-ml-1.5 flex h-8 w-8 items-center justify-center text-ink-2 transition-colors hover:text-ink"
                 >
                   <BackArrowIcon />
@@ -74,17 +115,28 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span className="type-label text-ink-2">{title}</span>
             </div>
 
-            <Link
-              to="/settings"
-              aria-label="Settings"
-              className={`-mr-1.5 flex h-8 w-8 items-center justify-center transition-colors ${
-                pathname.startsWith('/settings')
-                  ? 'text-cinnabar'
-                  : 'text-ink-2 hover:text-ink'
-              }`}
-            >
-              <GearIcon />
-            </Link>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleLocale}
+                aria-label="Switch language"
+                className="rounded-pill border border-line bg-paper-2 px-2.5 py-1 text-[10px] font-medium tracking-[0.06em] text-ink-2 transition-colors hover:border-ink hover:text-ink"
+              >
+                {locale === 'en' ? '中文' : 'EN'}
+              </button>
+
+              <Link
+                to="/settings"
+                aria-label={t.header.settings}
+                className={`-mr-1.5 flex h-8 w-8 items-center justify-center transition-colors ${
+                  pathname.startsWith('/settings')
+                    ? 'text-cinnabar'
+                    : 'text-ink-2 hover:text-ink'
+                }`}
+              >
+                <GearIcon />
+              </Link>
+            </div>
           </header>
         )}
 

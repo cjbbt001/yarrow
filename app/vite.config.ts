@@ -11,6 +11,7 @@ export default defineConfig({
           'vendor-react': ['react', 'react-dom', 'react-router-dom', 'zustand'],
           'vendor-motion': ['framer-motion'],
           'vendor-calendar': ['tyme4ts', 'iztro'],
+          'vendor-three': ['three', '@react-three/fiber'],
         },
       },
     },

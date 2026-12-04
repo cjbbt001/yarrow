@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import { useT } from '../../i18n';
 
 function TodayIcon() {
   return (
@@ -66,18 +67,19 @@ interface NavItem {
   icon: () => JSX.Element;
 }
 
-const LEFT_ITEMS: NavItem[] = [
-  { to: '/today', label: 'Today', matchPrefix: '/today', icon: TodayIcon },
-  { to: '/journal', label: 'Journal', matchPrefix: '/journal', icon: JournalIcon },
-];
-
-const RIGHT_ITEMS: NavItem[] = [
-  { to: '/library', label: 'Library', matchPrefix: '/library', icon: LibraryIcon },
-  { to: '/chart', label: 'Chart', matchPrefix: '/chart', icon: ChartIcon },
-];
-
 export function TabBar() {
   const { pathname } = useLocation();
+  const { t } = useT();
+
+  const leftItems: NavItem[] = [
+    { to: '/today', label: t.nav.today, matchPrefix: '/today', icon: TodayIcon },
+    { to: '/journal', label: t.nav.journal, matchPrefix: '/journal', icon: JournalIcon },
+  ];
+
+  const rightItems: NavItem[] = [
+    { to: '/library', label: t.nav.library, matchPrefix: '/library', icon: LibraryIcon },
+    { to: '/chart', label: t.nav.chart, matchPrefix: '/chart', icon: ChartIcon },
+  ];
 
   const renderTab = (item: NavItem) => {
     const active = pathname === item.to || pathname.startsWith(`${item.matchPrefix}/`);
@@ -103,25 +105,25 @@ export function TabBar() {
   return (
     <nav
       aria-label="Primary navigation"
-      className="sticky bottom-0 z-30 w-full border-t border-line bg-paper/95 backdrop-blur-sm"
+      className="sticky bottom-0 z-30 w-full overflow-visible border-t border-line bg-paper/95 backdrop-blur-sm"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
-      <div className="grid h-16 grid-cols-5 items-center px-2">
-        {LEFT_ITEMS.map(renderTab)}
+      <div className="grid h-16 grid-cols-5 items-center overflow-visible px-2">
+        {leftItems.map(renderTab)}
 
-        <div className="flex flex-col items-center justify-center">
+        <div className="flex flex-col items-center justify-center overflow-visible">
           <Link
             to="/cast"
-            aria-label="Cast"
-            className={`-mt-3 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-ink text-paper transition-transform active:scale-95 ${
-              castActive ? 'ring-1 ring-cinnabar ring-offset-2 ring-offset-paper' : ''
+            aria-label={t.nav.cast}
+            className={`-mt-3 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-ink text-paper shadow-[0_2px_10px_rgba(20,20,19,0.12)] transition-transform active:scale-95 ${
+              castActive ? 'ring-2 ring-cinnabar ring-offset-2 ring-offset-paper' : ''
             }`}
           >
             <TrigramIcon />
           </Link>
         </div>
 
-        {RIGHT_ITEMS.map(renderTab)}
+        {rightItems.map(renderTab)}
       </div>
     </nav>
   );

@@ -1,10 +1,12 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui';
+import { useT } from '../i18n';
 import { useAppStore } from '../store/useAppStore';
-import type { CastMethod, Settings } from '../types';
+import type { CastMethod, Locale, Settings } from '../types';
 
 export function SettingsPage() {
   const navigate = useNavigate();
+  const { t, locale } = useT();
   const settings = useAppStore((s) => s.settings);
   const updateSettings = useAppStore((s) => s.updateSettings);
   const resetAll = useAppStore((s) => s.resetAll);
@@ -18,27 +20,32 @@ export function SettingsPage() {
   }> = [
     {
       value: 'coins',
-      label: 'Three Coins (Default)',
-      detail: '6: 1/8 · 7: 3/8 · 8: 3/8 · 9: 1/8',
+      label: t.settings.coinsLabel,
+      detail: t.settings.coinsDetail,
     },
     {
       value: 'yarrow',
-      label: 'Yarrow Stalks (Dayan)',
-      detail: '6: 1/16 · 7: 5/16 · 8: 7/16 · 9: 3/16',
+      label: t.settings.yarrowLabel,
+      detail: t.settings.yarrowDetail,
     },
     {
       value: 'manual',
-      label: 'Manual Entry',
-      detail: 'Enter physical coin or stalk lines',
+      label: t.settings.manualLabel,
+      detail: t.settings.manualDetail,
       disabled: true,
-      note: 'Coming soon',
+      note: t.settings.comingSoon,
     },
   ];
 
   const motionModes: Array<{ value: Settings['reducedMotion']; label: string }> = [
-    { value: 'system', label: 'System' },
-    { value: 'on', label: 'On' },
-    { value: 'off', label: 'Off' },
+    { value: 'system', label: t.settings.motionSystem },
+    { value: 'on', label: t.settings.motionOn },
+    { value: 'off', label: t.settings.motionOff },
+  ];
+
+  const languages: Array<{ value: Locale; label: string }> = [
+    { value: 'en', label: t.settings.langEn },
+    { value: 'zh', label: t.settings.langZh },
   ];
 
   const handleReset = () => {
@@ -49,12 +56,33 @@ export function SettingsPage() {
   return (
     <div className="space-y-8 pb-6">
       <div>
-        <p className="type-label text-ink-2">Preferences</p>
-        <h1 className="type-display mt-1">Settings</h1>
+        <p className="type-label text-ink-2">{t.settings.subtitle}</p>
+        <h1 className="type-display mt-1">{t.settings.title}</h1>
       </div>
 
       <section className="space-y-3 border-t border-line pt-5">
-        <h2 className="type-label text-ink-2">Casting Method</h2>
+        <h2 className="type-label text-ink-2">{t.settings.languageLabel}</h2>
+        <div className="grid grid-cols-2 gap-2">
+          {languages.map((lang) => {
+            const active = locale === lang.value;
+            return (
+              <button
+                key={lang.value}
+                type="button"
+                onClick={() => updateSettings({ locale: lang.value })}
+                className={`border py-2.5 text-xs font-medium tracking-[0.06em] rounded-card ${
+                  active ? 'border-ink bg-ink text-paper' : 'border-line text-ink-2'
+                }`}
+              >
+                {lang.label}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="space-y-3 border-t border-line pt-5">
+        <h2 className="type-label text-ink-2">{t.settings.castingMethodLabel}</h2>
         <div className="space-y-2">
           {methods.map((m) => {
             const active = settings.castMethod === m.value;
@@ -92,12 +120,12 @@ export function SettingsPage() {
       </section>
 
       <section className="space-y-3 border-t border-line pt-5">
-        <h2 className="type-label text-ink-2">Review &amp; Simulation</h2>
+        <h2 className="type-label text-ink-2">{t.settings.reviewLabel}</h2>
 
         <label className="flex cursor-pointer items-center justify-between border border-line bg-paper-2 px-4 py-3 rounded-card">
           <div>
-            <div className="text-sm font-medium text-ink">Demo Mode</div>
-            <div className="text-xs text-ink-2">Seeded scenarios yield curated script hexagrams</div>
+            <div className="text-sm font-medium text-ink">{t.settings.demoModeTitle}</div>
+            <div className="text-xs text-ink-2">{t.settings.demoModeDesc}</div>
           </div>
           <input
             type="checkbox"
@@ -109,8 +137,8 @@ export function SettingsPage() {
 
         <label className="flex cursor-pointer items-center justify-between border border-line bg-paper-2 px-4 py-3 rounded-card">
           <div>
-            <div className="text-sm font-medium text-ink">Simulate Plus Subscription</div>
-            <div className="text-xs text-ink-2">Unlock all paywalled readings, follow-ups &amp; reports</div>
+            <div className="text-sm font-medium text-ink">{t.settings.simSubTitle}</div>
+            <div className="text-xs text-ink-2">{t.settings.simSubDesc}</div>
           </div>
           <input
             type="checkbox"
@@ -122,7 +150,7 @@ export function SettingsPage() {
       </section>
 
       <section className="space-y-3 border-t border-line pt-5">
-        <h2 className="type-label text-ink-2">Reduced Motion</h2>
+        <h2 className="type-label text-ink-2">{t.settings.reducedMotionLabel}</h2>
         <div className="grid grid-cols-3 gap-2">
           {motionModes.map((mode) => {
             const active = settings.reducedMotion === mode.value;
@@ -145,12 +173,12 @@ export function SettingsPage() {
       <section className="space-y-2.5 border-t border-line pt-5">
         <Link to="/onboarding" className="block">
           <Button variant="secondary" size="md" className="w-full">
-            Replay Onboarding
+            {t.settings.replayOnboarding}
           </Button>
         </Link>
         <Link to="/lab" className="block">
           <Button variant="ghost" size="md" className="w-full border border-line">
-            Open Design Specimen (/lab)
+            {t.settings.openLab}
           </Button>
         </Link>
         <button
@@ -158,7 +186,7 @@ export function SettingsPage() {
           onClick={handleReset}
           className="w-full border border-cinnabar/50 px-4 py-3 text-xs font-medium uppercase tracking-[0.08em] text-cinnabar rounded-card hover:bg-cinnabar/5"
         >
-          Reset Local Data
+          {t.settings.resetData}
         </button>
       </section>
     </div>

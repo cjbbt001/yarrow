@@ -6,24 +6,28 @@ import {
 } from '../../components/reading';
 import { Button } from '../../components/ui';
 import { getHexagramById, kingWenToBinary } from '../../engine';
+import { localizeHexagram, useT } from '../../i18n';
 import type { YaoValue } from '../../types';
 
 export function LibraryDetailPage() {
   const { id } = useParams();
+  const { t, locale } = useT();
   const numId = Number(id);
-  const hexagram = Number.isInteger(numId) ? getHexagramById(numId) : undefined;
+  const rawHexagram = Number.isInteger(numId) ? getHexagramById(numId) : undefined;
 
-  if (!hexagram) {
+  if (!rawHexagram) {
     return (
       <div className="space-y-4 py-8">
-        <p className="type-label text-ink-2">Hexagram Not Found</p>
-        <h1 className="type-h2">Select a hexagram from 1 to 64.</h1>
+        <p className="type-label text-ink-2">{t.library.notFoundLabel}</p>
+        <h1 className="type-h2">{t.library.notFoundTitle}</h1>
         <Link to="/library" className="inline-block">
-          <Button variant="secondary">Back to Library</Button>
+          <Button variant="secondary">{t.library.backToLibrary}</Button>
         </Link>
       </div>
     );
   }
+
+  const hexagram = localizeHexagram(rawHexagram, locale);
 
   const lines: YaoValue[] = kingWenToBinary(hexagram.base.id)
     .split('')
@@ -42,7 +46,7 @@ export function LibraryDetailPage() {
       <div className="border-t border-line pt-4">
         <Link to="/cast" className="block">
           <Button variant="primary" size="lg">
-            Ask the Oracle
+            {t.library.askOracle}
           </Button>
         </Link>
       </div>

@@ -18,7 +18,11 @@ export function PageTransition({
       key={routeKey}
       initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
       animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
-      transition={{ duration: reducedMotion ? 0.18 : 0.22, ease: EASE_QUINT }}
+      transition={
+        reducedMotion
+          ? { duration: 0.16, ease: EASE_QUINT }
+          : { type: 'spring', stiffness: 360, damping: 36, mass: 0.8 }
+      }
     >
       {children}
     </motion.div>

@@ -10,6 +10,7 @@ import { LibraryDetailPage } from './pages/Library/Detail';
 import { OnboardingPage } from './pages/Onboarding';
 import { ReadingPage } from './pages/Reading';
 import { SettingsPage } from './pages/Settings';
+import { ShowcasePage } from './pages/Showcase';
 import { TodayPage } from './pages/Today';
 import { useAppStore } from './store/useAppStore';
 
@@ -34,6 +35,7 @@ export function App() {
           <Route path="/chart" element={<ChartPage />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/settings" element={<SettingsPage />} />
+          <Route path="/showcase" element={<ShowcasePage />} />
           <Route path="/lab" element={<LabPage />} />
           <Route path="*" element={<Navigate to="/today" replace />} />
         </Routes>

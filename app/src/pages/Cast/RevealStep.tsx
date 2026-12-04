@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { HexagramGlyph } from '../../components/hexagram';
 import { getHexagramById } from '../../engine';
+import { localizeHexagram, useT } from '../../i18n';
 import { useEffectiveReducedMotion } from '../../store/useAppStore';
 import type { YaoValue } from '../../types';
 
@@ -14,8 +15,10 @@ export interface RevealStepProps {
 const EASE_QUINT = [0.22, 1, 0.36, 1] as const;
 
 export function RevealStep({ lines, hexagramId, onFinish }: RevealStepProps) {
+  const { t, locale } = useT();
   const reducedMotion = useEffectiveReducedMotion();
-  const hex = getHexagramById(hexagramId);
+  const rawHex = getHexagramById(hexagramId);
+  const hex = rawHex ? localizeHexagram(rawHex, locale) : undefined;
   const [showTitle, setShowTitle] = useState(reducedMotion);
 
   useEffect(() => {
@@ -67,7 +70,9 @@ export function RevealStep({ lines, hexagramId, onFinish }: RevealStepProps) {
             className="space-y-2.5"
           >
             <div className="flex items-center justify-center gap-2.5">
-              <span className="type-label text-ink-2">Hexagram {hex.base.id}</span>
+              <span className="type-label text-ink-2">
+                {locale === 'zh' ? `第 ${hex.base.id} 卦` : `Hexagram ${hex.base.id}`}
+              </span>
               <span className="inline-flex items-center border border-cinnabar/60 px-1.5 py-0.5 type-zh text-sm leading-none text-cinnabar">
                 {hex.base.chineseName}
               </span>
@@ -95,7 +100,7 @@ export function RevealStep({ lines, hexagramId, onFinish }: RevealStepProps) {
         )}
       </div>
 
-      <span className="type-label text-ink-3">Tap anywhere to continue</span>
+      <span className="type-label text-ink-3">{t.cast.tapToContinue}</span>
     </div>
   );
 }

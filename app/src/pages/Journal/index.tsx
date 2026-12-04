@@ -3,16 +3,18 @@ import { Link } from 'react-router-dom';
 import { HexagramGlyph } from '../../components/hexagram';
 import { Card, Paywall, Tag } from '../../components/ui';
 import { getHexagramById } from '../../engine';
+import { localizeEnergyTag, localizeJournalRecord, useT } from '../../i18n';
 import { resolveEchoStatus, useAppStore } from '../../store/useAppStore';
 
-function formatShortDate(iso: string): string {
-  return new Intl.DateTimeFormat('en-US', {
+function formatShortDate(iso: string, locale: 'en' | 'zh'): string {
+  return new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
     month: 'short',
     day: 'numeric',
   }).format(new Date(iso));
 }
 
 export function JournalPage() {
+  const { t, locale } = useT();
   const journal = useAppStore((s) => s.journal);
   const seedJournalIfNeeded = useAppStore((s) => s.seedJournalIfNeeded);
 
@@ -35,32 +37,36 @@ export function JournalPage() {
     const [topTag, topCount] = sorted[0];
     return {
       total: recent.length,
-      topTag,
+      topTag: topTag as 'Expand' | 'Hold' | 'Pivot' | 'Rest',
       topCount,
     };
   }, [journal]);
 
+  const localizedTag = cycleSummary
+    ? localizeEnergyTag(cycleSummary.topTag, locale)
+    : '';
+
   return (
     <div className="space-y-6 pb-4">
       <div className="space-y-1">
-        <p className="type-label text-ink-2">Reflection Archive</p>
-        <h1 className="type-display">Journal</h1>
+        <p className="type-label text-ink-2">{t.journal.archiveLabel}</p>
+        <h1 className="type-display">{t.journal.title}</h1>
       </div>
 
       {cycleSummary && (
         <Card surface="paper-2" className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="type-label text-ink-2">30-Day Pattern</span>
-            <Tag>{cycleSummary.topTag}</Tag>
+            <span className="type-label text-ink-2">{t.journal.patternLabel}</span>
+            <Tag>{localizedTag}</Tag>
           </div>
           <p className="font-serif text-lg leading-snug text-ink">
-            Your last 30 days: {cycleSummary.topCount} of {cycleSummary.total} casts leaned “{cycleSummary.topTag}”.
+            {t.journal.patternSummary(cycleSummary.topCount, cycleSummary.total, localizedTag)}
           </p>
 
-          <Paywall valueNote="See how your decision posture shifts across career, study, and calm over 30 days.">
+          <Paywall valueNote={t.journal.patternPaywallNote}>
             <div className="space-y-2">
               <p className="type-body text-ink-2">
-                Repeated “{cycleSummary.topTag}” readings tend to appear right before you consolidate scattered commitments. Look back at your due Echo entries before starting a new push.
+                {t.journal.patternLockedBody(localizedTag)}
               </p>
             </div>
           </Paywall>
@@ -68,7 +74,8 @@ export function JournalPage() {
       )}
 
       <div className="space-y-3">
-        {journal.map((record) => {
+        {journal.map((rawRecord) => {
+          const record = localizeJournalRecord(rawRecord, locale);
           const primary = getHexagramById(record.primaryHexagramId);
           const relating = record.relatingHexagramId
             ? getHexagramById(record.relatingHexagramId)
@@ -84,11 +91,11 @@ export function JournalPage() {
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="type-label text-ink-3">
-                      {formatShortDate(record.createdAt)}
+                      {formatShortDate(record.createdAt, locale)}
                     </span>
-                    {echoStatus === 'due' && <Tag tone="cinnabar">Echo Due</Tag>}
-                    {echoStatus === 'pending' && <Tag>Echo Scheduled</Tag>}
-                    {echoStatus === 'done' && <Tag tone="ink">Echo Logged</Tag>}
+                    {echoStatus === 'due' && <Tag tone="cinnabar">{t.journal.echoDue}</Tag>}
+                    {echoStatus === 'pending' && <Tag>{t.journal.echoScheduled}</Tag>}
+                    {echoStatus === 'done' && <Tag tone="ink">{t.journal.echoLogged}</Tag>}
                   </div>
 
                   <p className="line-clamp-2 text-sm font-medium leading-snug text-ink">
@@ -97,10 +104,12 @@ export function JournalPage() {
 
                   {primary && (
                     <p className="text-xs text-ink-2">
-                      {primary.base.id} {primary.base.pinyin}
+                      {primary.base.id} {locale === 'zh' ? primary.base.chineseName : primary.base.pinyin}
                       {relating
-                        ? ` → ${relating.base.id} ${relating.base.pinyin}`
-                        : ' · Static'}
+                        ? ` → ${relating.base.id} ${
+                            locale === 'zh' ? relating.base.chineseName : relating.base.pinyin
+                          }`
+                        : ` · ${t.journal.staticTag}`}
                     </p>
                   )}
                 </div>

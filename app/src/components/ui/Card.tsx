@@ -11,7 +11,7 @@ export function Card({
   children,
   ...rest
 }: CardProps) {
-  const bg = surface === 'paper' ? 'bg-paper' : 'bg-paper-2';
+  const bg = surface === 'paper' ? 'bg-paper' : 'surface-silk';
   return (
     <div
       className={`border border-line rounded-card p-5 ${bg} ${className}`}

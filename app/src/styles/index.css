@@ -7,7 +7,7 @@
 @layer base {
   html,
   body {
-    background-color: #ECE8E0;
+    background-color: var(--bamboo);
     color: var(--ink);
     font-family: Inter, system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
@@ -26,8 +26,8 @@
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 500;
   font-size: 36px;
-  line-height: 40px;
-  letter-spacing: -0.005em;
+  line-height: 42px;
+  letter-spacing: -0.015em;
 }
 
 .type-h2 {
@@ -35,6 +35,7 @@
   font-weight: 500;
   font-size: 24px;
   line-height: 30px;
+  letter-spacing: -0.005em;
 }
 
 .type-body {
@@ -57,4 +58,26 @@
   font-family: 'Songti SC', 'STSong', 'SimSun', serif;
   font-size: 16px;
   line-height: 28px;
+}
+
+.surface-silk {
+  background-color: var(--paper-2);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(20, 20, 19, 0.014) 0px,
+    rgba(20, 20, 19, 0.014) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.surface-bamboo {
+  background-color: var(--bamboo);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(20, 20, 19, 0.016) 0px,
+    rgba(20, 20, 19, 0.016) 1px,
+    transparent 1px,
+    transparent 14px
+  );
 }

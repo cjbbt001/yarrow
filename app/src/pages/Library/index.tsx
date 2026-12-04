@@ -9,6 +9,8 @@ import {
   getTrigrams,
   kingWenToBinary,
 } from '../../engine';
+import { localizeEnergyTag, localizeHexagram, useT } from '../../i18n';
+import { TRIGRAM_IMAGE_ZH } from '../../i18n/contentZh';
 import type { YaoValue } from '../../types';
 
 function binaryToYao(binary: string): YaoValue[] {
@@ -17,15 +19,20 @@ function binaryToYao(binary: string): YaoValue[] {
 
 export function LibraryPage() {
   const navigate = useNavigate();
+  const { t, locale } = useT();
   const trigrams = useMemo(() => getTrigrams(), []);
-  const allHexagrams = useMemo(() => getAllHexagrams(), []);
+  const allHexagrams = useMemo(
+    () => getAllHexagrams().map((h) => localizeHexagram(h, locale)),
+    [locale],
+  );
 
   const [upper, setUpper] = useState('111');
   const [lower, setLower] = useState('111');
   const [query, setQuery] = useState('');
 
   const matchedId = binaryToKingWen(`${lower}${upper}`);
-  const matchedHex = getHexagramById(matchedId);
+  const rawMatchedHex = getHexagramById(matchedId);
+  const matchedHex = rawMatchedHex ? localizeHexagram(rawMatchedHex, locale) : undefined;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -42,14 +49,13 @@ export function LibraryPage() {
   return (
     <div className="space-y-6 pb-4">
       <div className="space-y-1">
-        <p className="type-label text-ink-2">Reference</p>
-        <h1 className="type-display">64 Hexagrams</h1>
+        <p className="type-label text-ink-2">{t.library.referenceLabel}</p>
+        <h1 className="type-display">{t.library.title}</h1>
       </div>
 
-      {/* Upper & Lower Trigram Lookup */}
       <Card surface="paper-2" className="space-y-4">
         <div className="flex items-center justify-between">
-          <span className="type-label text-ink-2">Trigram Lookup</span>
+          <span className="type-label text-ink-2">{t.library.trigramLookup}</span>
           {matchedHex && (
             <span className="type-label text-cinnabar">
               #{matchedHex.base.id} {matchedHex.base.chineseName} {matchedHex.base.pinyin}
@@ -59,32 +65,34 @@ export function LibraryPage() {
 
         <div className="grid grid-cols-2 gap-3">
           <label className="space-y-1">
-            <span className="type-label text-ink-3">Upper (Above)</span>
+            <span className="type-label text-ink-3">{t.library.upperLabel}</span>
             <select
-              aria-label="Upper trigram"
+              aria-label={t.library.upperLabel}
               value={upper}
               onChange={(e) => setUpper(e.target.value)}
               className="w-full border border-line bg-paper px-2.5 py-2 text-xs text-ink focus:border-ink focus:outline-none rounded-card"
             >
-              {trigrams.map((t) => (
-                <option key={t.binary} value={t.binary}>
-                  {t.chineseName} {t.pinyin} ({t.image})
+              {trigrams.map((tr) => (
+                <option key={tr.binary} value={tr.binary}>
+                  {tr.chineseName} {tr.pinyin} (
+                  {locale === 'zh' ? TRIGRAM_IMAGE_ZH[tr.binary] : tr.image})
                 </option>
               ))}
             </select>
           </label>
 
           <label className="space-y-1">
-            <span className="type-label text-ink-3">Lower (Below)</span>
+            <span className="type-label text-ink-3">{t.library.lowerLabel}</span>
             <select
-              aria-label="Lower trigram"
+              aria-label={t.library.lowerLabel}
               value={lower}
               onChange={(e) => setLower(e.target.value)}
               className="w-full border border-line bg-paper px-2.5 py-2 text-xs text-ink focus:border-ink focus:outline-none rounded-card"
             >
-              {trigrams.map((t) => (
-                <option key={t.binary} value={t.binary}>
-                  {t.chineseName} {t.pinyin} ({t.image})
+              {trigrams.map((tr) => (
+                <option key={tr.binary} value={tr.binary}>
+                  {tr.chineseName} {tr.pinyin} (
+                  {locale === 'zh' ? TRIGRAM_IMAGE_ZH[tr.binary] : tr.image})
                 </option>
               ))}
             </select>
@@ -105,7 +113,10 @@ export function LibraryPage() {
                   {matchedHex.modern.modernTitle}
                 </p>
                 <p className="truncate text-xs text-ink-2">
-                  {matchedHex.upperTrigram.image} over {matchedHex.lowerTrigram.image}
+                  {t.library.overConnector(
+                    matchedHex.upperTrigram.image,
+                    matchedHex.lowerTrigram.image,
+                  )}
                 </p>
               </div>
             </div>
@@ -114,24 +125,22 @@ export function LibraryPage() {
               size="sm"
               onClick={() => navigate(`/library/${matchedHex.base.id}`)}
             >
-              Open
+              {t.library.openBtn}
             </Button>
           </div>
         )}
       </Card>
 
-      {/* Search */}
       <div>
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Filter by #number, pinyin, title, or 卦名..."
+          placeholder={t.library.searchPlaceholder}
           className="w-full border border-line bg-paper-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none rounded-card"
         />
       </div>
 
-      {/* 64 Hexagram Grid */}
       <div className="grid grid-cols-2 gap-2.5">
         {filtered.map(({ base, modern }) => (
           <Link key={base.id} to={`/library/${base.id}`} className="block">
@@ -160,7 +169,7 @@ export function LibraryPage() {
               </div>
 
               <div className="flex items-center justify-between pt-0.5">
-                <Tag>{modern.energyTag}</Tag>
+                <Tag>{localizeEnergyTag(modern.energyTag, locale)}</Tag>
                 {modern.curated && (
                   <span className="h-1.5 w-1.5 rounded-full bg-cinnabar" title="Curated" />
                 )}

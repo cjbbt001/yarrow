@@ -1,7 +1,8 @@
+import type { FullHexagram } from '../../engine';
+import { localizeEnergyTag, useT } from '../../i18n';
+import type { YaoValue } from '../../types';
 import { HexagramGlyph } from '../hexagram';
 import { Card, Tag } from '../ui';
-import type { FullHexagram } from '../../engine';
-import type { YaoValue } from '../../types';
 
 export interface ReadingHeaderProps {
   hexagram: FullHexagram;
@@ -10,6 +11,7 @@ export interface ReadingHeaderProps {
 }
 
 export function ReadingHeader({ hexagram, lines, question }: ReadingHeaderProps) {
+  const { t, locale } = useT();
   const { base, modern } = hexagram;
 
   return (
@@ -21,11 +23,10 @@ export function ReadingHeader({ hexagram, lines, question }: ReadingHeaderProps)
       )}
 
       <div className="flex items-start justify-between gap-4">
-        <div className="space-y-2.5">
+        <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="type-label text-ink-2">Hexagram {base.id}</span>
-            <span className="inline-flex items-center border border-cinnabar/60 px-1.5 py-0.5 type-zh text-sm leading-none text-cinnabar">
-              {base.chineseName}
+            <span className="type-label text-cinnabar">
+              {locale === 'zh' ? `第 ${base.id} 卦` : `Hexagram ${base.id}`}
             </span>
             <span className="type-label text-ink-2">{base.pinyin}</span>
           </div>
@@ -33,12 +34,14 @@ export function ReadingHeader({ hexagram, lines, question }: ReadingHeaderProps)
           <h1 className="type-display text-ink">{modern.modernTitle}</h1>
 
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
-            <Tag tone="ink">{modern.energyTag}</Tag>
-            {!modern.curated && (
-              <Tag>Full modern reading coming soon</Tag>
-            )}
+            <Tag tone="ink">{localizeEnergyTag(modern.energyTag, locale)}</Tag>
+            {!modern.curated && <Tag>{t.reading.comingSoonBadge}</Tag>}
           </div>
         </div>
+
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-card border border-cinnabar type-zh text-base font-semibold leading-none text-cinnabar">
+          {base.chineseName}
+        </span>
       </div>
 
       <div className="flex justify-center border-y border-line py-5">
@@ -57,9 +60,7 @@ export function ReadingHeader({ hexagram, lines, question }: ReadingHeaderProps)
       ) : (
         <Card surface="paper-2" className="space-y-2">
           <p className="type-body text-ink">{modern.oneLiner}</p>
-          <p className="text-xs text-ink-2">
-            Full modern reading coming soon. Open Eastern Roots below for the classical text and Legge translation.
-          </p>
+          <p className="text-xs text-ink-2">{t.reading.comingSoonNote}</p>
         </Card>
       )}
     </section>

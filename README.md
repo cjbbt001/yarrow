@@ -1,35 +1,41 @@
-# Yarrow — A Calm Mirror（出海手机端易经占卜产品 Demo）
+# Yarrow — A Calm Mirror
 
-> 目标：设计并制作一款以**易经（I Ching）为核心**、可延伸至**八字/紫微**的海外移动端占卜交互产品（Mobile-first 网页 Demo）。
+> 一款面向海外 20–45 岁群体的现代易经占卜与决策复盘 Web 应用（Mobile-first + Desktop Showcase）。  
+> **GitHub**：https://github.com/cjbbt001/yarrow
 
 ## 目录结构
 
 ```text
-产品测试/
 ├── docs/
-│   ├── 01-competitor-research.md                 # 国内外竞品（含直达链接）与开源库调研
-│   ├── 02-product-direction.md                   # 产品方向与四大核心问题草案
-│   ├── 03-ia-and-user-flow.md                    # 信息架构（Tab）、优先级与核心流程图
-│   ├── 04-prd-and-data-schema.md                 # 精简 PRD 与前端数据结构
-│   ├── 05-design-spec.md                         # 视觉风格备选与交互规范（含 AI 禁忌）
-│   ├── 06-ai-iteration-log.md                    # AI 协作分工与迭代案例记录（作业第 4 题）
-│   ├── 07-dev-plan-and-task-cards.md             # 2 天开发计划与可派发的任务卡（T0–T14）
-│   └── 08-execution-guide.md                     # 执行手册：分阶段提示词 + 交接记录
-├── app/                                          # 移动端可交互 Web Demo 工程源码
-├── design/                                       # 视觉参考、原型草图、页面截图
-├── submission/                                   # 最终提交物（≤2 页说明、访问指引、录屏）
+│   ├── 01-competitor-research.md     # 竞品与开源库调研
+│   ├── 02-product-direction.md       # 产品定位与核心价值
+│   ├── 03-ia-and-user-flow.md        # 信息架构（5 Tab）与核心流程
+│   ├── 04-prd-and-data-schema.md     # 技术栈、PRD 与数据结构
+│   ├── 05-design-spec.md             # v2 设计规范库（Anthropic 暖纸 × 东方材质 × 3D/Shader）
+│   ├── 06-ai-iteration-log.md        # AI 协作分工与迭代案例记录
+│   ├── 07-dev-plan-and-task-cards.md # v1 归档与 v2 升级路线图
+│   └── 08-execution-guide.md         # 执行进度与交接记录
+├── app/                              # Vite + React + TS Web 应用源码
+├── design/                           # 视觉参考与多端 QA 截图
+├── submission/                       # 最终提交说明与 2 分钟录屏脚本
 └── README.md
+```
+
+## 本地运行
+
+```powershell
+cd app
+npm install
+npm run test    # 22 项单元测试（64 卦、10 万次分布、历法、双语校验）
+npm run dev     # 本地开发预览
+npm run build   # 构建生产包至 app/dist
 ```
 
 ## 当前进度
 
-- [x] 确定核心方向：易经为核心 + 八字/紫微延伸；目标覆盖 20–45 岁学生及青中年焦虑迷茫群体；Web Demo 形态
-- [x] 国内外竞品与开源库调研（含直达链接）
-- [x] 建立开发前全套文档骨架（IA / 流程 / PRD / 设计规范 / AI 迭代日志）
-- [x] 看完竞品后拍板：切入点、视觉风格、核心玩法与 Tab 终稿（2026-12-04，见 `02` 第三节）
-- [x] 文档定稿（IA / PRD / 设计规范）+ 开发计划与任务卡（`07`）
-- [x] 确认计划后按任务卡派发，搭建 `app/` 移动端可交互 Web Demo（3 个检查点：样张 / 起卦可玩 / 上线验收）
-  - [x] 阶段 1（T0 脚手架 + T1 起卦引擎 + T3 组件库与 `/#/lab` 样张）
-  - [x] 阶段 2（T2 开源原文 + T5 现代转译与剧本数据）
-  - [x] 阶段 3–6（T4 起卦仪式 → T6 结果页 → T7–T11 页面 → T12 生产包多端 QA，待拖入 Netlify Drop 上线）
-- [x] 输出最终提交说明（≤2 页：`submission/README.md`）与演示录屏脚本（`submission/demo-script.md`）
+- [x] **v1 功能全链路闭环**：Today 干支、Cast 6 爻仪式（铜钱 / 蓍草）、Reading 变卦与 AI 追问、Journal & Echo 回访、Library 64 卦检索、Chart 八字/紫微排盘、全站 `EN / 中文` 实时切换
+- [x] **多端 QA 与开源发布**：22/22 单元测试与生产构建通过，已推送 GitHub
+- [ ] **v2 视觉与体验升级（进行中）**：
+  - [x] 定稿 v2 规范库（Anthropic 编辑排版 × 宣纸/生丝/淡竹质感 × R3F 3D 铜钱/水墨 Shader）并精简文档
+  - [ ] 连接 Figma（TalkToFigma）绘制规范库与核心关键屏原型待确认
+  - [ ] 落地 v2 UI 重构、3D 古铜钱/Shader 动效与桌面端宣传页，并部署 Netlify Drop

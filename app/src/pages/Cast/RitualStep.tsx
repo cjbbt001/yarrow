@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
-  BambooTube,
-  Coin,
   YarrowBundle,
   type BambooTubeState,
 } from '../../components/cast';
 import { HexagramGlyph } from '../../components/hexagram';
+import { BronzeCoinsStage, InkWashCanvas } from '../../components/webgl';
 import { castLine, coinsForValue, describeYao } from '../../engine';
+import { localizeYaoLabel, useT } from '../../i18n';
 import { useAppStore, useEffectiveReducedMotion } from '../../store/useAppStore';
 import type { LineCast, YaoValue } from '../../types';
 
@@ -21,8 +21,6 @@ export interface RitualStepProps {
 }
 
 const HOLD_THRESHOLD_MS = 600;
-const RING_RADIUS = 84;
-const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 export function RitualStep({
   question,
@@ -32,6 +30,7 @@ export function RitualStep({
   onComplete,
   onStartOver,
 }: RitualStepProps) {
+  const { t, locale } = useT();
   const castMethod = useAppStore((s) => s.settings.castMethod);
   const reducedMotion = useEffectiveReducedMotion();
   const isYarrow = castMethod === 'yarrow';
@@ -42,8 +41,9 @@ export function RitualStep({
   const [holdProgress, setHoldProgress] = useState(0);
   const [shortHint, setShortHint] = useState(false);
   const [currentCast, setCurrentCast] = useState<LineCast | null>(null);
-  const [showCoins, setShowCoins] = useState(false);
+  const [throwId, setThrowId] = useState(0);
   const [showReadout, setShowReadout] = useState(false);
+  const [pointer, setPointer] = useState({ x: 0.5, y: 0.5 });
 
   const pressStartRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -67,7 +67,7 @@ export function RitualStep({
     timersRef.current.push(id);
   };
 
-  const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {
+  const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
     if (phase === 'animating' || linesRef.current.length >= 6) return;
     e.preventDefault();
     try {
@@ -141,12 +141,12 @@ export function RitualStep({
     setPhase('animating');
     setPropState('pouring');
     setCurrentCast(nextCast);
-    setShowCoins(!isYarrow);
+    setThrowId((n) => n + 1);
     setShowReadout(false);
 
-    const readoutAt = reducedMotion ? 220 : isYarrow ? 550 : 1000;
-    const drawAt = reducedMotion ? 360 : isYarrow ? 850 : 1300;
-    const finishAt = reducedMotion ? 700 : isYarrow ? 1350 : 1800;
+    const readoutAt = reducedMotion ? 200 : isYarrow ? 550 : 950;
+    const drawAt = reducedMotion ? 360 : isYarrow ? 850 : 1250;
+    const finishAt = reducedMotion ? 680 : isYarrow ? 1300 : 1650;
 
     schedule(() => {
       setShowReadout(true);
@@ -157,7 +157,6 @@ export function RitualStep({
     }, drawAt);
 
     schedule(() => {
-      setShowCoins(false);
       setPropState('idle');
       setPhase('ready');
       const updated = [...linesRef.current];
@@ -173,25 +172,59 @@ export function RitualStep({
   const renderReadout = () => {
     if (!currentCast) return null;
     const meta = describeYao(currentCast.value);
+    const label = localizeYaoLabel(currentCast.value, meta.label, locale);
     if (currentCast.coins) {
       const nums = currentCast.coins.map((c) => (c === 'inscribed' ? 2 : 3));
-      return `${nums.join(' + ')} = ${currentCast.value} · ${meta.label}`;
+      return `${nums.join(' + ')} = ${currentCast.value} · ${label}`;
     }
-    return `Stalks divided = ${currentCast.value} · ${meta.label}`;
+    return locale === 'zh'
+      ? `蓍草成数 ${currentCast.value} · ${label}`
+      : `Stalks divided = ${currentCast.value} · ${label}`;
   };
+
+  const isCurrentMoving = currentCast ? currentCast.value === 6 || currentCast.value === 9 : false;
+
+  const latestLabel =
+    lines.length > 0
+      ? localizeYaoLabel(
+          lines[lines.length - 1].value,
+          describeYao(lines[lines.length - 1].value).label,
+          locale,
+        )
+      : '';
+
+  const buttonText = shortHint
+    ? t.cast.shortHint
+    : holdArmed
+    ? t.cast.holdArmed
+    : phase === 'holding'
+    ? t.cast.keepHolding
+    : isYarrow
+    ? t.cast.holdYarrow
+    : t.cast.holdCoins;
+
+  const coinStagePhase: 'idle' | 'holding' | 'tossing' | 'settled' =
+    phase === 'holding'
+      ? 'holding'
+      : phase === 'animating'
+      ? 'tossing'
+      : throwId > 0
+      ? 'settled'
+      : 'idle';
 
   return (
     <div className="flex min-h-[calc(100dvh-10rem)] flex-col justify-between gap-4 pb-2">
-      {/* Top Question Echo & Progress */}
       <div className="space-y-2 border-b border-line pb-4">
         <div className="flex items-center justify-between">
-          <span className="type-label text-cinnabar">Line {lineNumber} of 6</span>
+          <span className="type-label text-cinnabar">
+            {locale === 'zh' ? `第 ${lineNumber} / 6 爻` : `Line ${lineNumber} of 6`}
+          </span>
           <button
             type="button"
             onClick={onStartOver}
             className="type-label text-ink-3 hover:text-ink"
           >
-            Start over
+            {t.cast.startOver}
           </button>
         </div>
         <p className="line-clamp-2 font-serif text-lg leading-snug text-ink">
@@ -199,139 +232,99 @@ export function RitualStep({
         </p>
       </div>
 
-      {/* Center Interactive Prop + Hold Progress Ring */}
-      <div className="flex flex-1 flex-col items-center justify-center gap-3 py-2">
-        <div className="relative flex items-center justify-center">
-          <svg
-            width="184"
-            height="184"
-            viewBox="0 0 184 184"
-            className="pointer-events-none absolute"
-            aria-hidden="true"
-          >
-            <circle
-              cx="92"
-              cy="92"
-              r={RING_RADIUS}
-              fill="none"
-              stroke="var(--line)"
-              strokeWidth="1"
+      <div
+        onPointerMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          setPointer({
+            x: Math.min(1, Math.max(0, (e.clientX - rect.left) / Math.max(rect.width, 1))),
+            y: Math.min(1, Math.max(0, 1 - (e.clientY - rect.top) / Math.max(rect.height, 1))),
+          });
+        }}
+        className="surface-silk relative flex min-h-[348px] flex-1 flex-col items-center justify-between overflow-hidden rounded-[4px] border border-line px-4 py-5"
+      >
+        <div className="pointer-events-none absolute inset-0">
+          <InkWashCanvas
+            intensity={0.9}
+            pulse={phase === 'holding' ? holdProgress : phase === 'animating' ? 0.8 : 0.1}
+            pointer={pointer}
+            reducedMotion={reducedMotion}
+          />
+        </div>
+
+        {isYarrow ? (
+          <div className="relative z-10 flex flex-1 items-center justify-center">
+            <YarrowBundle state={propState} reducedMotion={reducedMotion} />
+          </div>
+        ) : (
+          <div className="relative z-10 h-[220px] w-full">
+            <BronzeCoinsStage
+              phase={coinStagePhase}
+              holdProgress={holdProgress}
+              holdArmed={holdArmed}
+              faces={currentCast?.coins}
+              throwId={throwId}
+              reducedMotion={reducedMotion}
             />
-            <circle
-              cx="92"
-              cy="92"
-              r={RING_RADIUS}
-              fill="none"
-              stroke={holdArmed ? 'var(--cinnabar)' : 'var(--ink)'}
-              strokeWidth="1.5"
-              strokeDasharray={RING_CIRCUMFERENCE}
-              strokeDashoffset={RING_CIRCUMFERENCE * (1 - holdProgress)}
-              strokeLinecap="round"
-              transform="rotate(-90 92 92)"
-              style={{ opacity: phase === 'holding' ? 0.9 : 0 }}
-            />
-          </svg>
+          </div>
+        )}
+
+        <div className="relative z-10 flex flex-col items-center gap-2.5">
+          <div className="min-h-[18px] text-center">
+            {showReadout && currentCast && (
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.22 }}
+                className={`type-label ${isCurrentMoving ? 'text-cinnabar' : 'text-ink'}`}
+              >
+                {renderReadout()}
+              </motion.p>
+            )}
+          </div>
 
           <button
             type="button"
             aria-label={
               isYarrow
                 ? 'Hold yarrow stalks to divide and cast a line'
-                : 'Hold bamboo tube to shake and cast coins'
+                : 'Hold to shake and cast bronze coins'
             }
             disabled={phase === 'animating' || lines.length >= 6}
             onPointerDown={handlePointerDown}
             onPointerUp={releaseHold}
             onPointerCancel={releaseHold}
-            className="touch-none select-none relative z-10 flex h-44 w-44 items-center justify-center rounded-full focus:outline-none disabled:opacity-60"
+            className={`touch-none select-none relative overflow-hidden rounded-card border px-5 py-2.5 text-xs font-medium uppercase tracking-[0.06em] transition-all duration-150 focus:outline-none disabled:opacity-60 ${
+              holdArmed
+                ? 'border-cinnabar bg-cinnabar text-paper'
+                : shortHint
+                ? 'border-cinnabar bg-paper text-cinnabar'
+                : 'border-ink bg-ink text-paper active:scale-[0.98]'
+            }`}
           >
-            {isYarrow ? (
-              <YarrowBundle state={propState} reducedMotion={reducedMotion} />
-            ) : (
-              <BambooTube state={propState} reducedMotion={reducedMotion} />
+            {phase === 'holding' && (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 bg-cinnabar/30"
+                style={{ width: `${Math.round(holdProgress * 100)}%` }}
+              />
             )}
+            <span className="relative z-10">{buttonText}</span>
           </button>
-        </div>
-
-        {/* Prompt / Short Press Feedback */}
-        <div className="min-h-[20px] text-center">
-          {phase === 'animating' ? (
-            <span className="type-label text-transparent select-none" aria-hidden="true">
-              Casting
-            </span>
-          ) : (
-            <motion.span
-              key={shortHint ? 'short' : holdArmed ? 'armed' : phase}
-              initial={{ opacity: 0.6 }}
-              animate={{ opacity: shortHint ? [0.4, 1, 0.4, 1] : 1 }}
-              transition={{ duration: 0.2 }}
-              className={`type-label ${
-                shortHint || holdArmed ? 'text-cinnabar' : 'text-ink-2'
-              }`}
-            >
-              {shortHint
-                ? 'Hold to shake (at least 600ms)'
-                : holdArmed
-                ? 'Release to cast'
-                : phase === 'holding'
-                ? 'Keep holding…'
-                : isYarrow
-                ? 'Hold stalks to divide'
-                : 'Hold to shake'}
-            </motion.span>
-          )}
-        </div>
-
-        {/* Coin / Readout Strip */}
-        <div className="flex min-h-[68px] flex-col items-center justify-center gap-2">
-          <AnimatePresence>
-            {(showCoins || (isYarrow && showReadout)) && currentCast && (
-              <motion.div
-                initial={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22 }}
-                className="flex flex-col items-center gap-2"
-              >
-                {showCoins && currentCast.coins && (
-                  <div className="flex items-center gap-4">
-                    {currentCast.coins.map((face, idx) => (
-                      <Coin
-                        key={`${lines.length}-${idx}-${face}`}
-                        face={face}
-                        state="tossing"
-                        delay={idx * 0.06}
-                        size={40}
-                        reducedMotion={reducedMotion}
-                      />
-                    ))}
-                  </div>
-                )}
-                <div className="min-h-[18px]">
-                  {showReadout && (
-                    <motion.p
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      transition={{ duration: 0.25 }}
-                      className="type-label text-ink"
-                    >
-                      {renderReadout()}
-                    </motion.p>
-                  )}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
       </div>
 
-      {/* Bottom Accumulating Ink Hexagram */}
-      <div className="flex items-center justify-between border-t border-line pt-4">
+      <div className="flex items-center justify-between rounded-[4px] border border-line bg-paper p-4">
         <div className="space-y-1">
-          <p className="type-label text-ink-2">Emerging Hexagram</p>
-          <p className="text-xs text-ink-2">
+          <p className="type-label text-ink-3">{t.cast.emergingHexagram}</p>
+          <p className="text-sm font-medium text-ink">
             {lines.length === 0
-              ? 'First line rests at the base'
-              : `Line ${lines.length}: ${describeYao(lines[lines.length - 1].value).label}`}
+              ? t.cast.firstLineHint
+              : locale === 'zh'
+              ? `第 ${lines.length} 爻 · ${latestLabel}`
+              : `Line ${lines.length} · ${latestLabel}`}
+          </p>
+          <p className="text-[11px] text-ink-3">
+            {locale === 'zh' ? `已成 ${lines.length} / 6 爻` : `${lines.length} of 6 lines cast`}
           </p>
         </div>
         <HexagramGlyph

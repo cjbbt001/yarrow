@@ -1,0 +1,58 @@
+[
+  {
+    "binary": "111",
+    "chineseName": "乾",
+    "pinyin": "Qian",
+    "englishName": "Heaven",
+    "image": "Sky"
+  },
+  {
+    "binary": "000",
+    "chineseName": "坤",
+    "pinyin": "Kun",
+    "englishName": "Earth",
+    "image": "Earth"
+  },
+  {
+    "binary": "100",
+    "chineseName": "震",
+    "pinyin": "Zhen",
+    "englishName": "Thunder",
+    "image": "Thunder"
+  },
+  {
+    "binary": "010",
+    "chineseName": "坎",
+    "pinyin": "Kan",
+    "englishName": "Water",
+    "image": "Water"
+  },
+  {
+    "binary": "001",
+    "chineseName": "艮",
+    "pinyin": "Gen",
+    "englishName": "Mountain",
+    "image": "Mountain"
+  },
+  {
+    "binary": "011",
+    "chineseName": "巽",
+    "pinyin": "Xun",
+    "englishName": "Wind",
+    "image": "Wind"
+  },
+  {
+    "binary": "101",
+    "chineseName": "离",
+    "pinyin": "Li",
+    "englishName": "Fire",
+    "image": "Fire"
+  },
+  {
+    "binary": "110",
+    "chineseName": "兑",
+    "pinyin": "Dui",
+    "englishName": "Lake",
+    "image": "Lake"
+  }
+]

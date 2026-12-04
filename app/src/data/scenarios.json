@@ -1,0 +1,41 @@
+[
+  {
+    "id": "grad-ai-freeze",
+    "category": "study_ai",
+    "label": "Graduating into an AI job freeze",
+    "question": "Graduating into an AI job freeze — how should I position my next move?",
+    "demoCast": [9, 8, 8, 8, 7, 8]
+  },
+  {
+    "id": "leave-job",
+    "category": "career",
+    "label": "Should I leave my job for something new?",
+    "question": "Should I leave my job for something new?",
+    "demoCast": [7, 8, 9, 7, 7, 8]
+  },
+  {
+    "id": "overthinking-night",
+    "category": "inner_calm",
+    "label": "I can't stop overthinking at night",
+    "question": "I can't stop overthinking at night — what needs to settle first?",
+    "demoCast": [8, 8, 7, 8, 8, 7]
+  },
+  {
+    "id": "ai-skill-pivot",
+    "category": "study_ai",
+    "label": "Should I pivot what I'm studying because of AI?",
+    "question": "Should I pivot what I am studying because AI is shifting the field?"
+  },
+  {
+    "id": "relationship-distance",
+    "category": "relationship",
+    "label": "A relationship feels distant lately",
+    "question": "A close relationship feels distant lately — should I reach out or give space?"
+  },
+  {
+    "id": "midcareer-plateau",
+    "category": "career",
+    "label": "Stuck on a mid-career plateau",
+    "question": "I feel stuck on a plateau at work — what am I missing right now?"
+  }
+]

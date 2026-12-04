@@ -1,0 +1,70 @@
+[
+  {
+    "hexagramId": 3,
+    "turns": [
+      {
+        "userPrompt": "Why does everything feel stalled right after I graduated?",
+        "assistantReply": "Zhun describes raw potential meeting thick soil—never absence of growth. In an AI hiring freeze, scattered applications burn energy fast. Pick one concrete skill or proof-of-work project and build root depth before chasing volume."
+      },
+      {
+        "userPrompt": "Should I keep applying broadly or pause to build a portfolio?",
+        "assistantReply": "With Line 1 moving toward 8 Bi (Holding Together), stay put locally rather than scattering. Spend two weeks building one sharp, verifiable artifact and reaching out directly to two peers or mentors who can vouch for your craft."
+      },
+      {
+        "userPrompt": "What does the shift to Hexagram 8 ask of me this month?",
+        "assistantReply": "Hexagram 8 reframes solo hustle into intentional alignment. Stop treating the market as a solitary audition; ask who already shares your curiosity and build alongside them. One real conversation outweighs twenty cold portals."
+      }
+    ]
+  },
+  {
+    "hexagramId": 49,
+    "turns": [
+      {
+        "userPrompt": "How do I know if leaving now is courage or just burnout?",
+        "assistantReply": "Ge marks a season where the old skin genuinely no longer fits—yet Line 3 warns against bolting on impulse. Separate the exhaustion of Tuesday afternoon from the deeper truth that your current role cannot grow with you."
+      },
+      {
+        "userPrompt": "What does 'wait through three deliberations' mean in practice?",
+        "assistantReply": "Test your next move in three grounded ways before handing in notice: verify your financial runway, talk candidly with two people doing the work you want, and ship one small external project to test real demand."
+      },
+      {
+        "userPrompt": "Once I'm ready, how does Hexagram 17 (Following) guide the exit?",
+        "assistantReply": "17 Sui shifts the tone from rigid forcing to natural rhythm. Leave cleanly, preserve trust, and follow where live curiosity and genuine energy pull you next—without needing every milestone mapped five years out."
+      }
+    ]
+  },
+  {
+    "hexagramId": 52,
+    "turns": [
+      {
+        "userPrompt": "Why does my mind race hardest when I finally lie down?",
+        "assistantReply": "Gen is Stillness—two mountains stacked cleanly. When you outrun unprocessed tension all day, midnight becomes the only open room left. Your mind isn't sabotaging you; it is finally catching up with unpaused fatigue."
+      },
+      {
+        "userPrompt": "How do I step out of looping thoughts without forcing sleep?",
+        "assistantReply": "Do not argue with tomorrow's checklist in the dark. Write down the single next action on paper beside the bed, close the notebook, and return attention to physical weight—breath, shoulders, feet on the floor."
+      },
+      {
+        "userPrompt": "What changes when there are no moving lines here?",
+        "assistantReply": "A static hexagram means the situation is not asking for a dramatic pivot tonight. Stability is the work: protect small boundaries tomorrow so stillness happens during daylight, not only at 2 a.m."
+      }
+    ]
+  },
+  {
+    "hexagramId": "generic",
+    "turns": [
+      {
+        "userPrompt": "What is the single most grounded step I can take this week?",
+        "assistantReply": "Shrink the horizon to the next 72 hours. Identify one small conversation, boundary, or concrete deliverable you have been postponing, and finish only that before re-evaluating."
+      },
+      {
+        "userPrompt": "Am I missing a blind spot in how I'm framing this?",
+        "assistantReply": "Notice whether you are treating a timing constraint as a personal flaw. Separate what you can steer today—your attention, preparation, and pace—from outcomes governed by external seasons."
+      },
+      {
+        "userPrompt": "How should I revisit this decision later?",
+        "assistantReply": "Set a 7-day or 30-day Echo check-in. When the dust settles, write down what you actually chose and what shifted—your own pattern over time is clearer than any single moment of doubt."
+      }
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "stems": {
+    "甲": {
+      "pinyin": "Jiǎ",
+      "polarity": "Yang",
+      "element": "Wood",
+      "climate": "Fresh upward momentum. Clear one priority early before noise crowds the morning.",
+      "leanInto": "Initiate one clear conversation",
+      "holdBack": "Splitting focus across three unfinished threads"
+    },
+    "乙": {
+      "pinyin": "Yǐ",
+      "polarity": "Yin",
+      "element": "Wood",
+      "climate": "Flexible persistence wins today. Bend around rigid bottlenecks instead of forcing head-on.",
+      "leanInto": "Adaptive pacing and quiet follow-through",
+      "holdBack": "Arguing with people who only want friction"
+    },
+    "丙": {
+      "pinyin": "Bǐng",
+      "polarity": "Yang",
+      "element": "Fire",
+      "climate": "High visibility and candid warmth. Speak plainly, then step back before over-explaining.",
+      "leanInto": "Sharing work publicly with clear intent",
+      "holdBack": "Promising timelines out of enthusiasm"
+    },
+    "丁": {
+      "pinyin": "Dīng",
+      "polarity": "Yin",
+      "element": "Fire",
+      "climate": "Steady lamp-light focus. Best suited for deep craft, editing, and careful one-on-one talks.",
+      "leanInto": "Refining details that make work unmistakably yours",
+      "holdBack": "Doom-scrolling external benchmarks"
+    },
+    "戊": {
+      "pinyin": "Wù",
+      "polarity": "Yang",
+      "element": "Earth",
+      "climate": "Grounded consolidation. Stabilize routines, finances, and boundaries before adding new weight.",
+      "leanInto": "Finishing administrative loose ends",
+      "holdBack": "Taking on someone else's urgency"
+    },
+    "己": {
+      "pinyin": "Jǐ",
+      "polarity": "Yin",
+      "element": "Earth",
+      "climate": "Quiet receptivity. Listen for what isn't being said yet, and leave room in your calendar.",
+      "leanInto": "Organizing notes and resting your attention",
+      "holdBack": "Forcing certainty on an open question"
+    },
+    "庚": {
+      "pinyin": "Gēng",
+      "polarity": "Yang",
+      "element": "Metal",
+      "climate": "Decisive pruning. Cut one stale obligation or bloated draft so essential work can breathe.",
+      "leanInto": "Clean boundaries and crisp editing",
+      "holdBack": "Softening a necessary 'no' into ambiguity"
+    },
+    "辛": {
+      "pinyin": "Xīn",
+      "polarity": "Yin",
+      "element": "Metal",
+      "climate": "Precision over volume. Polish one edge carefully rather than starting from scratch.",
+      "leanInto": "Quality control and honest self-review",
+      "holdBack": "Perfectionist paralysis before shipping"
+    },
+    "壬": {
+      "pinyin": "Rén",
+      "polarity": "Yang",
+      "element": "Water",
+      "climate": "Wide, flowing perspective. Step back from urgent details to see the larger current moving.",
+      "leanInto": "Long-horizon reflection and open exploration",
+      "holdBack": "Trying to lock down variables still in motion"
+    },
+    "癸": {
+      "pinyin": "Guǐ",
+      "polarity": "Yin",
+      "element": "Water",
+      "climate": "Subtle intuition and quiet replenishment. Notice small shifts in mood before acting.",
+      "leanInto": "Journaling, walking, and early rest",
+      "holdBack": "Making irreversible commitments while tired"
+    }
+  },
+  "branches": {
+    "子": { "pinyin": "Zǐ", "element": "Water" },
+    "丑": { "pinyin": "Chǒu", "element": "Earth" },
+    "寅": { "pinyin": "Yín", "element": "Wood" },
+    "卯": { "pinyin": "Mǎo", "element": "Wood" },
+    "辰": { "pinyin": "Chén", "element": "Earth" },
+    "巳": { "pinyin": "Sì", "element": "Fire" },
+    "午": { "pinyin": "Wǔ", "element": "Fire" },
+    "未": { "pinyin": "Wèi", "element": "Earth" },
+    "申": { "pinyin": "Shēn", "element": "Metal" },
+    "酉": { "pinyin": "Yǒu", "element": "Metal" },
+    "戌": { "pinyin": "Xū", "element": "Earth" },
+    "亥": { "pinyin": "Hài", "element": "Water" }
+  }
+}

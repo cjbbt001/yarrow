@@ -20,7 +20,7 @@ export function ShowcasePage() {
         </Link>
 
         <nav
-          aria-label="Showcase navigation"
+          aria-label={t.a11y.showcaseNav}
           className="hidden items-center gap-8 text-[13px] font-medium text-ink-2 md:flex"
         >
           <Link to="/today" className="transition-colors hover:text-ink">
@@ -41,7 +41,7 @@ export function ShowcasePage() {
           <button
             type="button"
             onClick={toggleLocale}
-            aria-label="Switch language"
+            aria-label={t.a11y.switchLanguage}
             className="rounded-pill border border-line bg-paper px-3 py-1 text-[11px] font-medium tracking-[0.06em] text-ink-2 transition-colors hover:border-ink hover:text-ink"
           >
             {locale === 'en' ? '中文' : 'EN'}

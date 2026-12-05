@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useT } from '../../i18n';
 import { useEffectiveReducedMotion } from '../../store/useAppStore';
 import type { CoinFace } from '../../types';
 
@@ -21,6 +22,7 @@ export function Coin({
   reducedMotion: reducedMotionProp,
   className = '',
 }: CoinProps) {
+  const { t } = useT();
   const storeReduced = useEffectiveReducedMotion();
   const reducedMotion = reducedMotionProp ?? storeReduced;
 
@@ -53,7 +55,7 @@ export function Coin({
         delay: isTossing ? delay : 0,
         ease: EASE_QUINT,
       }}
-      aria-label={face === 'inscribed' ? 'Inscribed coin face (2)' : 'Reverse coin face (3)'}
+      aria-label={face === 'inscribed' ? t.a11y.coinInscribedAria : t.a11y.coinReverseAria}
     >
       <svg width={size} height={size} viewBox="0 0 48 48" fill="none">
         {/* Matte bronze body */}

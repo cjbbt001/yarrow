@@ -2,7 +2,20 @@ export interface UiCopy {
   common: {
     disclaimer: string;
   };
+  a11y: {
+    switchLanguage: string;
+    primaryNav: string;
+    showcaseNav: string;
+    close: string;
+    dialog: string;
+    hexagramLines: string;
+    holdYarrowAria: string;
+    holdCoinsAria: string;
+    coinInscribedAria: string;
+    coinReverseAria: string;
+  };
   nav: {
+    overview: string;
     today: string;
     journal: string;
     cast: string;
@@ -154,6 +167,7 @@ export interface UiCopy {
     notFoundTitle: string;
     backToLibrary: string;
     askOracle: string;
+    curatedBadge: string;
   };
   chart: {
     subtitle: string;
@@ -178,6 +192,7 @@ export interface UiCopy {
     blueprintPreviewText: string;
     emptyTitle: string;
     emptyDesc: string;
+    compassAlt: string;
   };
   onboarding: {
     skip: string;
@@ -196,6 +211,7 @@ export interface UiCopy {
     continueBtn: string;
     saveEnterBtn: string;
     enterBtn: string;
+    heroAlt: string;
     topics: Array<{
       value: 'study_ai' | 'career' | 'relationship' | 'inner_calm';
       title: string;
@@ -252,7 +268,20 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       disclaimer:
         'Yarrow is for self-reflection and does not constitute medical, legal, financial, or psychological advice.',
     },
+    a11y: {
+      switchLanguage: 'Switch language',
+      primaryNav: 'Primary navigation',
+      showcaseNav: 'Showcase navigation',
+      close: 'Close',
+      dialog: 'Sheet',
+      hexagramLines: 'Hexagram lines',
+      holdYarrowAria: 'Hold yarrow stalks to divide and cast a line',
+      holdCoinsAria: 'Hold to shake and cast bronze coins',
+      coinInscribedAria: 'Inscribed coin face (2)',
+      coinReverseAria: 'Reverse coin face (3)',
+    },
     nav: {
+      overview: 'Overview',
       today: 'Today',
       journal: 'Journal',
       cast: 'Cast',
@@ -406,6 +435,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       notFoundTitle: 'Select a hexagram from 1 to 64.',
       backToLibrary: 'Back to Library',
       askOracle: 'Ask the Oracle',
+      curatedBadge: 'Curated',
     },
     chart: {
       subtitle: 'BaZi · Zi Wei',
@@ -437,6 +467,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       emptyTitle: 'Enter your birth date above',
       emptyDesc:
         'All calculations run locally on your device to map your Four Pillars (BaZi) Day Master and Zi Wei Life Palace.',
+      compassAlt: 'Minimalist five-element compass diagram',
     },
     onboarding: {
       skip: 'Skip',
@@ -456,6 +487,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       continueBtn: 'Continue',
       saveEnterBtn: 'Save & Enter Today',
       enterBtn: 'Enter Today',
+      heroAlt: 'Minimalist concentric ink circle',
       topics: [
         {
           value: 'study_ai',
@@ -534,7 +566,20 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
     common: {
       disclaimer: 'Yarrow 用于自我反思，不构成医疗、法律、财务或心理专业建议。',
     },
+    a11y: {
+      switchLanguage: '切换语言',
+      primaryNav: '主导航',
+      showcaseNav: '概览导航',
+      close: '关闭',
+      dialog: '弹窗',
+      hexagramLines: '卦象爻线',
+      holdYarrowAria: '按住蓍草分堆并成一爻',
+      holdCoinsAria: '按住摇动并抛落三枚铜钱',
+      coinInscribedAria: '铜钱有字面（数值 2）',
+      coinReverseAria: '铜钱背面（数值 3）',
+    },
     nav: {
+      overview: '概览',
       today: '今日',
       journal: '手记',
       cast: '起卦',
@@ -688,6 +733,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       notFoundTitle: '请选择 1 至 64 号卦象。',
       backToLibrary: '返回 64 卦',
       askOracle: '带问题去起卦',
+      curatedBadge: '已精写',
     },
     chart: {
       subtitle: '八字 · 紫微扩展',
@@ -718,6 +764,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
         '你的日主在节奏偏紧的年份尤其需要主动留白：尽早对齐边界，把长周期的重担交给可靠的同盟一起承担。',
       emptyTitle: '填写出生日期以生成本地命盘',
       emptyDesc: '所有历法与排盘计算均在本机完成，用于查看八字日主五行与紫微命宫主星。',
+      compassAlt: '极简五行天干地支罗盘插图',
     },
     onboarding: {
       skip: '跳过',
@@ -737,6 +784,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       continueBtn: '继续',
       saveEnterBtn: '保存并进入今日势能',
       enterBtn: '进入今日势能',
+      heroAlt: '极简同心圆水墨印痕插图',
       topics: [
         {
           value: 'study_ai',

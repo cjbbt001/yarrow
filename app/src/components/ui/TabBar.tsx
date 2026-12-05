@@ -104,7 +104,7 @@ export function TabBar() {
 
   return (
     <nav
-      aria-label="Primary navigation"
+      aria-label={t.a11y.primaryNav}
       className="sticky bottom-0 z-30 w-full overflow-visible border-t border-line bg-paper/95 backdrop-blur-sm"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >

@@ -173,7 +173,10 @@ export function LibraryPage() {
               <div className="flex items-center justify-between pt-0.5">
                 <Tag>{localizeEnergyTag(modern.energyTag, locale)}</Tag>
                 {modern.curated && (
-                  <span className="h-1.5 w-1.5 rounded-full bg-cinnabar" title="Curated" />
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-cinnabar"
+                    title={t.library.curatedBadge}
+                  />
                 )}
               </div>
             </Card>

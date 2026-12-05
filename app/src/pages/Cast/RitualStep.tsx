@@ -360,11 +360,7 @@ export function RitualStep({
           ) : (
             <button
               type="button"
-              aria-label={
-                isYarrow
-                  ? 'Hold yarrow stalks to divide and cast a line'
-                  : 'Hold to shake and cast bronze coins'
-              }
+              aria-label={isYarrow ? t.a11y.holdYarrowAria : t.a11y.holdCoinsAria}
               disabled={phase === 'animating' || lines.length >= 6}
               onPointerDown={handlePointerDown}
               onPointerUp={releaseHold}

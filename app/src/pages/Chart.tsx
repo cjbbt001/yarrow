@@ -64,7 +64,7 @@ export function ChartPage() {
         </div>
         <img
           src="./assets/chart-celestial.jpg"
-          alt="Minimalist five-element compass diagram"
+          alt={t.chart.compassAlt}
           className="h-20 w-20 shrink-0 rounded-full border border-line object-cover mix-blend-multiply"
         />
       </div>

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { useT } from '../../i18n';
 import { useEffectiveReducedMotion } from '../../store/useAppStore';
 import type { YaoValue } from '../../types';
 
@@ -35,6 +36,7 @@ export function HexagramGlyph({
   reducedMotion: reducedMotionProp,
   className = '',
 }: HexagramGlyphProps) {
+  const { t } = useT();
   const storeReduced = useEffectiveReducedMotion();
   const reducedMotion = reducedMotionProp ?? storeReduced;
 
@@ -61,7 +63,7 @@ export function HexagramGlyph({
       viewBox={`0 0 ${svgWidth} ${totalHeight}`}
       fill="none"
       role="img"
-      aria-label="Hexagram lines"
+      aria-label={t.a11y.hexagramLines}
       className={className}
     >
       {slots.map((value, bottomIndex) => {

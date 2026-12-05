@@ -33,6 +33,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   const isShowcase = pathname.startsWith('/showcase');
 
   useEffect(() => {
+    document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
+  }, [locale]);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [pathname]);
 
@@ -77,7 +81,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </Link>
           <div className="flex items-center gap-6">
             <Link to="/showcase" className="hover:text-ink">
-              Overview
+              {t.nav.overview}
             </Link>
             <Link to="/today" className="hover:text-ink">
               {t.nav.today}
@@ -118,7 +122,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={toggleLocale}
-                aria-label="Switch language"
+                aria-label={t.a11y.switchLanguage}
                 className="rounded-pill border border-line bg-paper-2 px-2.5 py-1 text-[10px] font-medium tracking-[0.06em] text-ink-2 transition-colors hover:border-ink hover:text-ink"
               >
                 {locale === 'en' ? '中文' : 'EN'}

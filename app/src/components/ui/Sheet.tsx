@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { useT } from '../../i18n';
 import { useEffectiveReducedMotion } from '../../store/useAppStore';
 
 export interface SheetProps {
@@ -13,6 +14,7 @@ export interface SheetProps {
 const EASE_QUINT = [0.22, 1, 0.36, 1] as const;
 
 export function Sheet({ open, onClose, title, children }: SheetProps) {
+  const { t } = useT();
   const reducedMotion = useEffectiveReducedMotion();
 
   useEffect(() => {
@@ -43,7 +45,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label={title ?? 'Sheet'}
+            aria-label={title ?? t.a11y.dialog}
             initial={reducedMotion ? { opacity: 0 } : { y: '100%', opacity: 0.9 }}
             animate={reducedMotion ? { opacity: 1 } : { y: 0, opacity: 1 }}
             exit={reducedMotion ? { opacity: 0 } : { y: '100%', opacity: 0.9 }}
@@ -56,7 +58,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close"
+                aria-label={t.a11y.close}
                 className="flex h-7 w-7 items-center justify-center text-ink-2 hover:text-ink"
               >
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">

@@ -81,7 +81,7 @@ export function OnboardingPage() {
             <div className="flex justify-center">
               <img
                 src="./assets/onboarding-mirror.jpg"
-                alt="Minimalist concentric ink circle"
+                alt={t.onboarding.heroAlt}
                 className="h-44 w-44 rounded-full border border-line object-cover mix-blend-multiply"
               />
             </div>

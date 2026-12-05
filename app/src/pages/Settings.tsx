@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { clearByokConfig } from '../ai';
+import { ByokConfigCard } from '../components/ai/ByokConfigCard';
 import { Button, Sheet } from '../components/ui';
 import { useT } from '../i18n';
 import {
@@ -65,6 +67,7 @@ export function SettingsPage() {
   ];
 
   const handleReset = () => {
+    clearByokConfig();
     resetAll();
     navigate('/onboarding');
   };
@@ -200,6 +203,11 @@ export function SettingsPage() {
             );
           })}
         </div>
+      </section>
+
+      <section className="space-y-3 border-t border-line pt-5">
+        <h2 className="type-label text-ink-2">{t.settings.aiKeyLabel}</h2>
+        <ByokConfigCard />
       </section>
 
       <section className="space-y-3 border-t border-line pt-5">

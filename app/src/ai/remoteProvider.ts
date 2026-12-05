@@ -1,3 +1,4 @@
+import { buildCompletionsUrl, loadByokConfig } from './byokStorage';
 import { mockProvider } from './mockProvider';
 import { buildSystemPrompt } from './prompts';
 import type { AIContext, AIMessage, AIProvider, AIProviderOptions } from './types';
@@ -28,18 +29,40 @@ export const remoteProvider: AIProvider = {
     signal?: AbortSignal,
     options?: AIProviderOptions,
   ): AsyncIterable<string> {
-    const response = await fetch('/api/ai/follow-up', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        context: ctx,
-        systemPrompt: buildSystemPrompt(ctx),
-        history,
-      }),
-      signal,
-    });
+    const byok = loadByokConfig();
+    const userApiKey = byok.apiKey.trim();
+    const systemPrompt = buildSystemPrompt(ctx);
 
-    if (response.status === 503) {
+    const response = userApiKey
+      ? await fetch(buildCompletionsUrl(byok.baseUrl), {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${userApiKey}`,
+          },
+          body: JSON.stringify({
+            model: byok.model || 'deepseek-chat',
+            max_tokens: 900,
+            stream: true,
+            messages: [
+              { role: 'system', content: systemPrompt },
+              ...history.map((m) => ({ role: m.role, content: m.content })),
+            ],
+          }),
+          signal,
+        })
+      : await fetch('/api/ai/follow-up', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            context: ctx,
+            systemPrompt,
+            history,
+          }),
+          signal,
+        });
+
+    if (!userApiKey && response.status === 503) {
       options?.onFallback?.();
       yield* mockProvider.followUp(ctx, history, signal, options);
       return;

@@ -150,6 +150,9 @@ export interface UiCopy {
     aiLiveBadge: string;
     aiLocalBadge: string;
     aiPromptIntro: string;
+    aiByokBadge: string;
+    aiByokToggleBtn: string;
+    aiByokCloseBtn: string;
     schools: Record<'zhuxi' | 'najia' | 'meihua' | 'modern', { name: string; tag: string }>;
   };
   journal: {
@@ -280,6 +283,19 @@ export interface UiCopy {
     importConfirmBtn: string;
     importCancelBtn: string;
     resetData: string;
+    aiKeyLabel: string;
+    aiKeySubtitle: string;
+    aiKeyApiKeyLabel: string;
+    aiKeyApiKeyPlaceholder: string;
+    aiKeyBaseUrlLabel: string;
+    aiKeyModelLabel: string;
+    aiKeyShow: string;
+    aiKeyHide: string;
+    aiKeySaveBtn: string;
+    aiKeyClearBtn: string;
+    aiKeySaved: string;
+    aiKeyCleared: string;
+    aiKeyPrivacyNote: string;
   };
   showcase: {
     overline: string;
@@ -459,6 +475,9 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       aiLocalBadge: 'Local Synthesis · Set AI_API_KEY in Netlify for live LLM',
       aiPromptIntro:
         'Tap a school above to inspect its classical rule frame, then generate a reading or open follow-up questions.',
+      aiByokBadge: 'Your API Key',
+      aiByokToggleBtn: 'Configure My API Key',
+      aiByokCloseBtn: 'Hide API Settings',
       schools: {
         zhuxi: { name: 'Zhu Xi Method', tag: '0–6 line rules' },
         najia: { name: 'Jing Fang Na Jia', tag: 'Stem & trigrams' },
@@ -623,6 +642,20 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       importConfirmBtn: 'Confirm Import',
       importCancelBtn: 'Cancel',
       resetData: 'Reset Local Data',
+      aiKeyLabel: 'AI Model · Own API Key (BYOK)',
+      aiKeySubtitle: 'Connect DeepSeek, OpenAI, OpenRouter, or any OpenAI-compatible API directly from your browser.',
+      aiKeyApiKeyLabel: 'API Key',
+      aiKeyApiKeyPlaceholder: 'sk-...',
+      aiKeyBaseUrlLabel: 'Base URL',
+      aiKeyModelLabel: 'Model',
+      aiKeyShow: 'Show',
+      aiKeyHide: 'Hide',
+      aiKeySaveBtn: 'Save Key',
+      aiKeyClearBtn: 'Clear',
+      aiKeySaved: 'API key saved locally in browser storage.',
+      aiKeyCleared: 'Saved API key removed.',
+      aiKeyPrivacyNote:
+        'Stored solely in browser localStorage (excluded from JSON backups) and sent directly to your configured API endpoint.',
     },
     showcase: {
       overline: 'BOOK OF CHANGES · MODERN MIRROR',
@@ -651,7 +684,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
         },
         {
           heading: '2. AI Follow-up Conversations',
-          body: 'When live AI follow-up is enabled in remote mode and you submit a follow-up question, your question text and relevant hexagram context are sent through our serverless proxy to the configured third-party language model provider (by default, DeepSeek) solely to generate your reply. In offline or local mock mode, nothing is sent over the network.',
+          body: 'When live AI follow-up is enabled via a hosted proxy or when you provide your own API key (BYOK), your question text and relevant hexagram context are sent to the configured third-party model provider (default DeepSeek) solely to generate your reply. User-supplied API keys remain strictly in your browser localStorage, are excluded from JSON backups, and are sent directly from your browser to your configured provider. In offline or local mock mode, nothing leaves your device.',
         },
         {
           heading: '3. Cookie-Free Analytics',
@@ -829,6 +862,9 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       aiLiveBadge: '在线 AI 实时生成',
       aiLocalBadge: '本地流派推演 · 填 AI_API_KEY 后启用在线模型',
       aiPromptIntro: '上方可实时切换流派查看推演规则，点击下方按钮生成该流派完整解卦。',
+      aiByokBadge: '自有 API Key',
+      aiByokToggleBtn: '配置我的 API Key',
+      aiByokCloseBtn: '收起 API 设置',
       schools: {
         zhuxi: { name: '朱熹筮法', tag: '传统断爻' },
         najia: { name: '京房纳甲', tag: '日辰五行' },
@@ -992,6 +1028,19 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       importConfirmBtn: '确认导入',
       importCancelBtn: '取消',
       resetData: '重置全部本地数据',
+      aiKeyLabel: 'AI 接口配置 · 自有 API Key',
+      aiKeySubtitle: '可填入你自己的 DeepSeek / OpenAI / OpenRouter / 硅基流动等 OpenAI 兼容接口密钥。',
+      aiKeyApiKeyLabel: 'API Key',
+      aiKeyApiKeyPlaceholder: 'sk-...',
+      aiKeyBaseUrlLabel: '接口地址（Base URL）',
+      aiKeyModelLabel: '模型名称（Model）',
+      aiKeyShow: '显示',
+      aiKeyHide: '隐藏',
+      aiKeySaveBtn: '保存配置',
+      aiKeyClearBtn: '清除',
+      aiKeySaved: '已将 API Key 保存在当前浏览器本地。',
+      aiKeyCleared: '已清除本地保存的 API Key。',
+      aiKeyPrivacyNote: '密钥仅存储在浏览器 localStorage 中，不写入 JSON 手记备份，提问时由浏览器直连你填写的接口。',
     },
     showcase: {
       overline: '周易 · 现代心镜',
@@ -1019,7 +1068,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
         },
         {
           heading: '2. 启用 AI 追问时的数据说明',
-          body: '仅当站点启用了在线 AI 追问（remote 模式）且你主动发送追问时，你输入的问题文本及当前卦象上下文会经由服务端代理发送至所配置的第三方模型服务商（默认为 DeepSeek），用于流式生成回复。在本地 Mock 或离线模式下，不会有任何提问数据离开你的设备。',
+          body: '当你通过托管代理或自行填入 API Key 启用在线 AI 追问与解卦时，你输入的问题文本及当前卦象上下文会发送至所配置的第三方模型服务商（默认为 DeepSeek），用于流式生成回复。用户自行填写的 API Key 仅存储在当前浏览器 localStorage 中，不写入 JSON 备份，由浏览器直连你所配置的服务商接口。在本地 Mock 或离线模式下，不会有任何数据离开你的设备。',
         },
         {
           heading: '3. 无 Cookie 匿名统计',

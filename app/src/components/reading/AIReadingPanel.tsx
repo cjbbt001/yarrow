@@ -3,11 +3,13 @@ import {
   READING_SCHOOLS,
   computeSchoolMeta,
   getAIProvider,
+  hasByokKey,
   type AIContext,
   type ReadingSchool,
 } from '../../ai';
 import { useT } from '../../i18n';
 import { useEffectiveReducedMotion } from '../../store/useAppStore';
+import { ByokConfigCard } from '../ai/ByokConfigCard';
 import { Button, Card, Tag } from '../ui';
 
 export interface AIReadingPanelProps {
@@ -34,6 +36,8 @@ export function AIReadingPanel({
   const [output, setOutput] = useState('');
   const [isStreaming, setIsStreaming] = useState(false);
   const [usedFallback, setUsedFallback] = useState(false);
+  const [usingByok, setUsingByok] = useState(() => hasByokKey());
+  const [showByokDrawer, setShowByokDrawer] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -75,7 +79,9 @@ export function AIReadingPanel({
 
     setOutput('');
     setErrorMsg(null);
-    setUsedFallback(import.meta.env.VITE_AI_MODE !== 'remote');
+    const activeByok = hasByokKey();
+    setUsingByok(activeByok);
+    setUsedFallback(!activeByok && import.meta.env.VITE_AI_MODE !== 'remote');
     setIsStreaming(true);
 
     const ctx: AIContext = {
@@ -126,15 +132,36 @@ export function AIReadingPanel({
       <div className="space-y-1">
         <div className="flex items-center justify-between gap-2">
           <span className="type-label text-cinnabar">{t.reading.aiPanelLabel}</span>
-          {output && (
-            <Tag tone={usedFallback ? 'default' : 'cinnabar'}>
-              {usedFallback ? t.reading.aiLocalBadge : t.reading.aiLiveBadge}
-            </Tag>
-          )}
+          <div className="flex flex-wrap items-center justify-end gap-1.5">
+            {usingByok && <Tag tone="cinnabar">{t.reading.aiByokBadge}</Tag>}
+            {output && !usingByok && (
+              <Tag tone={usedFallback ? 'default' : 'cinnabar'}>
+                {usedFallback ? t.reading.aiLocalBadge : t.reading.aiLiveBadge}
+              </Tag>
+            )}
+          </div>
         </div>
-        <h2 className="type-h2 text-ink">{t.reading.aiPanelTitle}</h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="type-h2 text-ink">{t.reading.aiPanelTitle}</h2>
+          <button
+            type="button"
+            onClick={() => setShowByokDrawer((prev) => !prev)}
+            className="inline-flex min-h-[44px] shrink-0 items-center px-2 text-xs font-medium text-ink-2 underline underline-offset-4 hover:text-ink"
+          >
+            {showByokDrawer ? t.reading.aiByokCloseBtn : t.reading.aiByokToggleBtn}
+          </button>
+        </div>
         <p className="text-xs leading-relaxed text-ink-2">{t.reading.aiPanelSubtitle}</p>
       </div>
+
+      {showByokDrawer && (
+        <ByokConfigCard
+          compact
+          onChange={(hasKey) => {
+            setUsingByok(hasKey);
+          }}
+        />
+      )}
 
       <div className="grid grid-cols-2 gap-2">
         {READING_SCHOOLS.map((key) => {

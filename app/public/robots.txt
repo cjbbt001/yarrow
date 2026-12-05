@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yarrow.netlify.app/sitemap.xml
+Sitemap: https://yarrow-iching.netlify.app/sitemap.xml

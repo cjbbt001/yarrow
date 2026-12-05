@@ -2,7 +2,7 @@
 
 > 一款面向海外 20–45 岁群体的现代易经占卜与决策复盘 PWA Web 应用（Mobile-first + Desktop Showcase）。  
 > **GitHub**：https://github.com/cjbbt001/yarrow  
-> **线上部署（Netlify）**：完成 GitHub 授权导入后可访问 `https://yarrow.netlify.app/`（可在 Netlify 站点设置中自定义子域）。
+> **线上部署（Netlify）**：`https://yarrow-iching.netlify.app/`（GitHub `cjbbt001/yarrow` 自动构建与 PR Deploy Previews 已开启）。
 
 ## 目录结构
 

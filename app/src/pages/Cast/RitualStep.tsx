@@ -240,7 +240,7 @@ export function RitualStep({
             y: Math.min(1, Math.max(0, 1 - (e.clientY - rect.top) / Math.max(rect.height, 1))),
           });
         }}
-        className="surface-silk relative flex min-h-[348px] flex-1 flex-col items-center justify-between overflow-hidden rounded-[4px] border border-line px-4 py-5"
+        className="surface-silk relative flex min-h-[348px] flex-1 flex-col overflow-hidden rounded-[4px] border border-line"
       >
         <div className="pointer-events-none absolute inset-0">
           <InkWashCanvas
@@ -252,23 +252,24 @@ export function RitualStep({
         </div>
 
         {isYarrow ? (
-          <div className="relative z-10 flex flex-1 items-center justify-center">
+          <div className="absolute inset-0 z-10 flex items-center justify-center pb-[120px]">
             <YarrowBundle state={propState} reducedMotion={reducedMotion} />
           </div>
         ) : (
-          <div className="relative z-10 h-[220px] w-full">
+          <div className="absolute inset-0 z-10">
             <BronzeCoinsStage
               phase={coinStagePhase}
               holdProgress={holdProgress}
               holdArmed={holdArmed}
               faces={currentCast?.coins}
               throwId={throwId}
+              bottomInsetPx={120}
               reducedMotion={reducedMotion}
             />
           </div>
         )}
 
-        <div className="relative z-10 flex flex-col items-center gap-2.5">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-2.5 px-4 pb-5 pt-2">
           <div className="min-h-[18px] text-center">
             {showReadout && currentCast && (
               <motion.p
@@ -293,7 +294,7 @@ export function RitualStep({
             onPointerDown={handlePointerDown}
             onPointerUp={releaseHold}
             onPointerCancel={releaseHold}
-            className={`touch-none select-none relative overflow-hidden rounded-card border px-5 py-2.5 text-xs font-medium uppercase tracking-[0.06em] transition-all duration-150 focus:outline-none disabled:opacity-60 ${
+            className={`pointer-events-auto touch-none select-none relative overflow-hidden rounded-card border px-5 py-2.5 text-xs font-medium uppercase tracking-[0.06em] transition-all duration-150 focus:outline-none disabled:opacity-60 ${
               holdArmed
                 ? 'border-cinnabar bg-cinnabar text-paper'
                 : shortHint

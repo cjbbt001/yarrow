@@ -5,18 +5,15 @@ const STORE_SEED = {
     settings: {
       locale: 'en',
       castMethod: 'coins',
-      demoMode: false,
-      simulateSubscribed: false,
       reducedMotion: 'off',
       onboarded: true,
     },
     journal: [],
-    journalSeeded: false,
     birthProfile: null,
     activeCast: null,
     tempReadings: {},
   },
-  version: 0,
+  version: 2,
 };
 
 async function setupDeterministicEnv(
@@ -191,7 +188,7 @@ test.describe('P0 visual baselines', () => {
 
     const shiftingSection = page.getByText('Present → Shifting to');
     if (await shiftingSection.count()) {
-      await shiftingSection.first().scrollIntoViewIfNeeded();
+      await shiftingSection.first().evaluate((el) => el.scrollIntoView({ block: 'start' }));
       await page.waitForTimeout(650);
       await takeStableScreenshot(page, 'reading-shifting.png');
     }
@@ -222,7 +219,7 @@ test.describe('P0 visual baselines', () => {
     await setupDeterministicEnv(page);
     await page.goto('/#/journal');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.locator('a[href^="#/journal/"]').first()).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Start Your First Cast' })).toBeVisible();
     await waitForPageReady(page);
     await takeStableScreenshot(page, 'journal.png');
   });

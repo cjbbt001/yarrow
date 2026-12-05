@@ -61,6 +61,7 @@ export interface FollowUpScript {
 export interface DivinationRecord {
   id: string;
   createdAt: string;
+  updatedAt?: string;
   method: CastMethod;
   category?: Scenario['category'];
   question: string;

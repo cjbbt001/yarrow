@@ -220,6 +220,17 @@ export interface UiCopy {
     motionOn: string;
     motionOff: string;
     replayOnboarding: string;
+    backupLabel: string;
+    exportBtn: string;
+    importBtn: string;
+    exportDone: string;
+    importSuccess: (added: number, updated: number, kept: number) => string;
+    importInvalidJson: string;
+    importInvalidSchema: string;
+    importSheetTitle: string;
+    importSheetDesc: (total: number, added: number, updated: number, kept: number) => string;
+    importConfirmBtn: string;
+    importCancelBtn: string;
     resetData: string;
   };
   showcase: {
@@ -486,6 +497,19 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       motionOn: 'On',
       motionOff: 'Off',
       replayOnboarding: 'Replay Onboarding',
+      backupLabel: 'Local Backup',
+      exportBtn: 'Export Data (JSON)',
+      importBtn: 'Import Data',
+      exportDone: 'Journal exported as JSON.',
+      importSuccess: (added, updated, kept) =>
+        `Imported: ${added} added, ${updated} updated, ${kept} kept.`,
+      importInvalidJson: 'Could not parse file as valid JSON.',
+      importInvalidSchema: 'This file is not a valid Yarrow journal backup.',
+      importSheetTitle: 'Confirm Journal Import',
+      importSheetDesc: (total, added, updated, kept) =>
+        `Found ${total} record(s): ${added} new will be added, ${updated} newer will update existing entries, and ${kept} existing newer/identical entries will be kept.`,
+      importConfirmBtn: 'Confirm Import',
+      importCancelBtn: 'Cancel',
       resetData: 'Reset Local Data',
     },
     showcase: {
@@ -754,6 +778,19 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       motionOn: '开启',
       motionOff: '关闭',
       replayOnboarding: '重看引导页',
+      backupLabel: '本地数据备份',
+      exportBtn: '导出数据（JSON）',
+      importBtn: '导入数据',
+      exportDone: '已导出 JSON 手记备份。',
+      importSuccess: (added, updated, kept) =>
+        `导入完成：新增 ${added} 条，更新 ${updated} 条，保留现有 ${kept} 条。`,
+      importInvalidJson: '无法解析该文件为有效的 JSON。',
+      importInvalidSchema: '该文件不符合 Yarrow 手记备份格式。',
+      importSheetTitle: '确认导入手记数据',
+      importSheetDesc: (total, added, updated, kept) =>
+        `共读取到 ${total} 条记录：将新增 ${added} 条、以较新记录覆盖 ${updated} 条，保留本地已有较新或相同记录 ${kept} 条。`,
+      importConfirmBtn: '确认导入',
+      importCancelBtn: '取消',
       resetData: '重置全部本地数据',
     },
     showcase: {

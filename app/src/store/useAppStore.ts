@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { mergeJournalRecords } from './journalTransfer';
 import type {
   BirthProfile,
   DivinationRecord,
@@ -98,6 +99,9 @@ export interface AppState {
   updateRecord: (id: string, partial: Partial<DivinationRecord>) => void;
   saveToJournal: (record: DivinationRecord, echoDays?: 7 | 30) => void;
   saveEchoReflection: (id: string, decision: string, outcome: string) => void;
+  importJournalRecords: (
+    incoming: DivinationRecord[],
+  ) => { added: number; updated: number; kept: number };
   setBirthProfile: (profile: BirthProfile | null) => void;
   startCast: (payload: Omit<ActiveCastSession, 'lines'>) => void;
   pushCastLine: (line: LineCast) => void;
@@ -108,7 +112,7 @@ export interface AppState {
 
 export const useAppStore = create<AppState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       settings: { ...DEFAULT_SETTINGS },
       journal: [],
       birthProfile: null,
@@ -127,7 +131,11 @@ export const useAppStore = create<AppState>()(
 
       updateRecord: (id, partial) =>
         set((state) => ({
-          journal: state.journal.map((r) => (r.id === id ? { ...r, ...partial } : r)),
+          journal: state.journal.map((r) =>
+            r.id === id
+              ? { ...r, ...partial, updatedAt: new Date().toISOString() }
+              : r,
+          ),
         })),
 
       saveToJournal: (record, echoDays) =>
@@ -160,6 +168,7 @@ export const useAppStore = create<AppState>()(
             r.id === id
               ? {
                   ...r,
+                  updatedAt: new Date().toISOString(),
                   echo: {
                     remindAt: r.echo?.remindAt ?? new Date().toISOString(),
                     status: 'done',
@@ -170,6 +179,16 @@ export const useAppStore = create<AppState>()(
               : r,
           ),
         })),
+
+      importJournalRecords: (incoming) => {
+        const result = mergeJournalRecords(get().journal, incoming);
+        set({ journal: result.merged });
+        return {
+          added: result.added,
+          updated: result.updated,
+          kept: result.kept,
+        };
+      },
 
       setBirthProfile: (profile) => set({ birthProfile: profile }),
 

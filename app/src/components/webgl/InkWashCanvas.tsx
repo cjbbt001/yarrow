@@ -61,20 +61,24 @@ const FRAGMENT_SHADER = `
     vec2 ptr = (uPointer - 0.5) * vec2(aspect, 1.0);
 
     float flow = fbm(p * 2.4 + vec2(uTime * 0.035, -uTime * 0.025));
-    float flow2 = fbm(p * 4.2 - vec2(uTime * 0.02, flow * 0.8));
+    float flow2 = fbm(p * 4.2 - vec2(uTime * 0.02, flow * 0.85));
+
+    float inkCloud = smoothstep(0.24, 0.78, flow);
+    float inkDetail = smoothstep(0.30, 0.82, flow2);
 
     float distCenter = length(p);
     float distPointer = length(p - ptr);
 
-    float centerRing = smoothstep(0.022, 0.0, abs(sin(distCenter * 18.0 - uTime * 0.65) * 0.035)) * 0.28;
-    float pointerWash = exp(-distPointer * 3.8) * (0.35 + 0.65 * flow2);
+    float centerRing = smoothstep(0.028, 0.0, abs(sin(distCenter * 18.0 - uTime * 0.65) * 0.035)) * 0.45;
+    float pointerWash = exp(-distPointer * 3.0) * (0.45 + 0.55 * inkDetail);
+    float edgeVignette = smoothstep(0.35, 0.95, distCenter) * (0.25 + 0.75 * inkCloud);
 
-    float density = (flow * 0.42 + pointerWash * 0.45 + centerRing * 0.35) * uIntensity;
-    float inkAlpha = clamp(density * (0.042 + uPulse * 0.024), 0.0, 0.065);
+    float density = (inkCloud * 0.52 + inkDetail * 0.22 + pointerWash * 0.48 + centerRing * 0.35 + edgeVignette * 0.28) * uIntensity;
+    float inkAlpha = clamp(density * (0.16 + uPulse * 0.09), 0.0, 0.28);
 
     vec3 inkColor = vec3(0.078, 0.078, 0.075);
     vec3 crimsonColor = vec3(0.675, 0.122, 0.094);
-    float crimsonWeight = clamp(uPulse * pointerWash * 0.55, 0.0, 0.35);
+    float crimsonWeight = clamp(uPulse * pointerWash * 0.7, 0.0, 0.45);
     vec3 finalColor = mix(inkColor, crimsonColor, crimsonWeight);
 
     gl_FragColor = vec4(finalColor, inkAlpha);
@@ -158,9 +162,17 @@ function StaticInkRings({ className = '' }: { className?: string }) {
       className={`pointer-events-none h-full w-full ${className}`}
       preserveAspectRatio="xMidYMid slice"
     >
-      <circle cx="180" cy="180" r="142" fill="none" stroke="rgba(20, 20, 19, 0.08)" strokeWidth="1" />
-      <circle cx="180" cy="180" r="100" fill="rgba(233, 230, 220, 0.45)" stroke="rgba(20, 20, 19, 0.08)" strokeWidth="1" />
-      <circle cx="180" cy="180" r="58" fill="none" stroke="rgba(20, 20, 19, 0.08)" strokeWidth="1" />
+      <defs>
+        <radialGradient id="inkWashFallbackGrad" cx="50%" cy="50%" r="60%">
+          <stop offset="0%" stopColor="rgba(20, 20, 19, 0.04)" />
+          <stop offset="55%" stopColor="rgba(20, 20, 19, 0.09)" />
+          <stop offset="100%" stopColor="rgba(20, 20, 19, 0.14)" />
+        </radialGradient>
+      </defs>
+      <rect width="360" height="360" fill="url(#inkWashFallbackGrad)" />
+      <circle cx="180" cy="180" r="142" fill="none" stroke="rgba(20, 20, 19, 0.14)" strokeWidth="1" />
+      <circle cx="180" cy="180" r="100" fill="rgba(233, 230, 220, 0.45)" stroke="rgba(20, 20, 19, 0.14)" strokeWidth="1" />
+      <circle cx="180" cy="180" r="58" fill="none" stroke="rgba(20, 20, 19, 0.14)" strokeWidth="1" />
     </svg>
   );
 }

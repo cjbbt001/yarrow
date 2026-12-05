@@ -7,6 +7,11 @@ export interface UiCopy {
     desc: string;
     reloadBtn: string;
   };
+  pwa: {
+    updateAvailable: string;
+    reloadBtn: string;
+    dismissBtn: string;
+  };
   a11y: {
     switchLanguage: string;
     primaryNav: string;
@@ -282,6 +287,11 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       title: 'Something interrupted this view.',
       desc: 'Your local readings and journal remain safely stored on this device.',
       reloadBtn: 'Reload Yarrow',
+    },
+    pwa: {
+      updateAvailable: 'A newer version of Yarrow is ready.',
+      reloadBtn: 'Refresh',
+      dismissBtn: 'Later',
     },
     a11y: {
       switchLanguage: 'Switch language',
@@ -591,6 +601,11 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       title: '页面渲染遇到了一点意外',
       desc: '你的本地记录与手记均安全保存在设备中，可以点击下方按钮重新加载。',
       reloadBtn: '重新加载',
+    },
+    pwa: {
+      updateAvailable: 'Yarrow 有新版本可用。',
+      reloadBtn: '立即刷新',
+      dismissBtn: '稍后',
     },
     a11y: {
       switchLanguage: '切换语言',

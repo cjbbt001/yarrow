@@ -4,6 +4,7 @@ import { useT } from '../../i18n';
 import { useLocale } from '../../store/useAppStore';
 import { PageTransition } from '../ui/PageTransition';
 import { PaperTexture } from '../ui/PaperTexture';
+import { PwaUpdateToast } from '../ui/PwaUpdateToast';
 import { TabBar } from '../ui/TabBar';
 
 function GearIcon() {
@@ -44,6 +45,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     return (
       <div className="relative min-h-[100dvh] w-full bg-paper text-ink">
         <PaperTexture />
+        <PwaUpdateToast />
         {children}
       </div>
     );
@@ -148,6 +150,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </main>
 
         {!isOnboarding && <TabBar />}
+        <PwaUpdateToast />
       </div>
     </div>
   );

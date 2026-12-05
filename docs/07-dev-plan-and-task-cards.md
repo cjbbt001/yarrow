@@ -1,6 +1,6 @@
 # 开发计划与演进路线图（Dev Roadmap）
 
-> 状态：**v3 产品化工程与上线配置已就绪**（已完成 P0–P2 与 P4–P5，48/48 单测与 18/18 E2E 全通过）；下一步为 Netlify 网页端授权部署与 **P3（52 卦内容 4 批扩展）**。
+> 状态：**v3 全阶段已完成并正式上线（`https://yarrow-iching.netlify.app/`）**——P0–P5 全部交付，64 卦全量现代转译完成，DeepSeek 线上 AI、BYOK、3D 乾隆通宝/满文铜钱与手记月历均已实装，56/56 单测与 18/18 E2E 全通过。
 
 ---
 
@@ -50,4 +50,4 @@
 | **P2 · AI 代理占位** | P2-1..P2-3 | ✅ 已完成 | 流式 `AIProvider`（Mock + Remote 503 自动降级）、`FollowUpSheet` 停止/重试/10 轮上限、Netlify `ai-follow-up.mts` 代理 |
 | **P4 · PWA 与性能** | P4-1..P4-3 | ✅ 已完成 | 离线 PWA + 更新 Toast、安全区/44px 热区/16px 输入、`BrowserRouter` + 懒加载 + AVIF/WebP + 字体裁剪（首屏 JS gzip -70.9%） |
 | **P5 · 正式上线** | P5-1..P5-6 | ✅ 已完成 | `netlify.toml`、双语 `/privacy` 与 `/terms`、OG 分享图/SEO/根路径分流、无 Cookie 统计占位、GitHub Actions CI |
-| **P3 · 内容补全** | P3-1..P3-3 | ⏳ 待执行 | 其余 52 卦 `hexagrams.modern.json` + `contentZh.ts` 分 4 批 × 13 卦起草，附 `REVIEW.md` 对照审核表后更新 `CURATED_IDS` 至 1–64 |
+| **P3 · 内容补全** | P3-1..P3-3 | ✅ 已完成 | 其余 52 卦 `hexagrams.modern.json` + `contentZh.ts` 全量补全（64/64 `curated: true`），附 `app/src/data/REVIEW.md` 对照审核表并全量校验 `CURATED_IDS` 1–64 |

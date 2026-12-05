@@ -4,6 +4,7 @@ import {
   computeSchoolMeta,
   getAIProvider,
   hasByokKey,
+  sanitizePlainAiText,
   type AIContext,
   type ReadingSchool,
 } from '../../ai';
@@ -217,7 +218,7 @@ export function AIReadingPanel({
             )}
           </div>
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink">
-            {output}
+            {sanitizePlainAiText(output)}
             {isStreaming && (
               <span
                 aria-hidden="true"

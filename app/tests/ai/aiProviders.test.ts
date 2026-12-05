@@ -5,6 +5,7 @@ import {
   getAIProvider,
   mockProvider,
   remoteProvider,
+  sanitizePlainAiText,
   type AIContext,
 } from '../../src/ai';
 import { getFollowUpScript } from '../../src/engine';
@@ -87,6 +88,7 @@ describe('AI providers & prompts', () => {
     expect(promptEn).toContain('Relating Hexagram: #8');
     expect(promptEn).toContain('Never make fatalistic predictions');
     expect(promptEn).toContain('medical, legal, financial, or self-harm');
+    expect(promptEn).toContain('Never use any Markdown syntax');
 
     const promptZh = buildSystemPrompt(BASE_CTX_ZH);
     expect(promptZh).toContain('第 49 卦 革');
@@ -94,6 +96,11 @@ describe('AI providers & prompts', () => {
     expect(promptZh).toContain('第 17 卦');
     expect(promptZh).toContain('严禁宿命论断言');
     expect(promptZh).toContain('医疗诊断');
+    expect(promptZh).toContain('不要使用任何 Markdown 语法');
+
+    expect(sanitizePlainAiText('### 重点\n- **第一步**：查看 `乾` 卦\n---')).toBe(
+      '重点\n· 第一步：查看 乾 卦\n',
+    );
   });
 
   it('parses SSE deltas from remoteProvider and falls back to mock on HTTP 503', async () => {

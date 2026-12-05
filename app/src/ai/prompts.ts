@@ -3,6 +3,17 @@ import { localizeHexagram } from '../i18n';
 import { computeSchoolMeta } from './schools';
 import type { AIContext } from './types';
 
+export function sanitizePlainAiText(text: string): string {
+  return text
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/\*\*/g, '')
+    .replace(/__/g, '')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/^[-*]\s+/gm, '· ')
+    .replace(/^>\s?/gm, '')
+    .replace(/^\s*[-*_]{3,}\s*$/gm, '');
+}
+
 export function buildSystemPrompt(ctx: AIContext): string {
   const rawPrimary = getHexagramById(ctx.hexagramId);
   const primary = rawPrimary ? localizeHexagram(rawPrimary, ctx.locale) : undefined;
@@ -62,6 +73,7 @@ export function buildSystemPrompt(ctx: AIContext): string {
       '2. 严禁宿命论断言或恐吓式预言（不说“注定失败”“大凶厄运”等）；卦象只是映照当下节奏的镜子。',
       '3. 若用户提及医疗诊断、法律纠纷、财务决策或自伤/心理危机，请明确说明你无法替代专业人士，并温和引导用户寻求医生、律师、持牌顾问或当地心理危机热线帮助。',
       lengthGuide,
+      '5. 输出格式：严格输出纯文本自然段，不要使用任何 Markdown 语法（禁止 # 标题、**加粗**、*斜体*、`代码`、> 引用、--- 分割线或 - / * 列表符）；如需分点，直接用「1. 2. 3.」或「一、二、三、」配合空行排版。',
       '',
       '当前卦象上下文：',
       hexHeader,
@@ -112,6 +124,7 @@ export function buildSystemPrompt(ctx: AIContext): string {
     '2. Never make fatalistic predictions or fear-based claims; treat the hexagram as a mirror of timing and posture, not fixed destiny.',
     '3. If the user raises medical, legal, financial, or self-harm concerns, state clearly that you cannot provide professional or clinical advice and gently direct them to qualified professionals or crisis support.',
     lengthGuide,
+    '5. Output formatting: write plain-text paragraphs only. Never use any Markdown syntax (no # headings, **bold**, *italics*, backticks, > blockquotes, --- rules, or - / * bullets); use simple numbered lines (1. 2. 3.) and blank lines when structuring points.',
     '',
     'Hexagram Context:',
     hexHeader,

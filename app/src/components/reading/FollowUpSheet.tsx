@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   getAIProvider,
+  sanitizePlainAiText,
   type AIContext,
   type AIMessage,
   type ReadingSchool,
@@ -210,7 +211,7 @@ export function FollowUpSheet({
                       {m.role === 'user' ? t.reading.you : t.reading.mirror}
                     </p>
                     <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-ink">
-                      {m.text}
+                      {m.role === 'assistant' ? sanitizePlainAiText(m.text) : m.text}
                       {isActiveStream && (
                         <span
                           aria-hidden="true"

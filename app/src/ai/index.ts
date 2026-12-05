@@ -22,7 +22,7 @@ export {
   type ByokConfig,
   type ByokPreset,
 } from './byokStorage';
-export { buildSystemPrompt } from './prompts';
+export { buildSystemPrompt, sanitizePlainAiText } from './prompts';
 export { createMockProvider, mockProvider } from './mockProvider';
 export { remoteProvider } from './remoteProvider';
 export {

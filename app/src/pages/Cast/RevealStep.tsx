@@ -49,13 +49,13 @@ export function RevealStep({ lines, hexagramId, onFinish }: RevealStepProps) {
       className="flex min-h-[calc(100dvh-10rem)] cursor-pointer flex-col items-center justify-center gap-8 text-center"
     >
       <motion.div
-        initial={reducedMotion ? { opacity: 0 } : { y: 48, scale: 0.9, opacity: 0.6 }}
-        animate={reducedMotion ? { opacity: 1 } : { y: 0, scale: 1.25, opacity: 1 }}
+        initial={reducedMotion ? { opacity: 0 } : { y: 32, opacity: 0 }}
+        animate={reducedMotion ? { opacity: 1 } : { y: 0, opacity: 1 }}
         transition={{ duration: reducedMotion ? 0.25 : 0.6, ease: EASE_QUINT }}
       >
         <HexagramGlyph
           lines={lines}
-          size="lg"
+          size="xl"
           animated={false}
           reducedMotion={reducedMotion}
         />

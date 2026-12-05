@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
+  Coin,
   YarrowBundle,
   type BambooTubeState,
 } from '../../components/cast';
 import { HexagramGlyph } from '../../components/hexagram';
 import { BronzeCoinsStage, InkWashCanvas } from '../../components/webgl';
-import { castLine, describeYao } from '../../engine';
+import { castLine, coinsToValue, describeYao } from '../../engine';
 import { localizeYaoLabel, useT } from '../../i18n';
 import { useAppStore, useEffectiveReducedMotion } from '../../store/useAppStore';
-import type { LineCast } from '../../types';
+import type { CoinFace, LineCast } from '../../types';
 
 export interface RitualStepProps {
   question: string;
@@ -32,6 +33,14 @@ export function RitualStep({
   const castMethod = useAppStore((s) => s.settings.castMethod);
   const reducedMotion = useEffectiveReducedMotion();
   const isYarrow = castMethod === 'yarrow';
+  const isManual = castMethod === 'manual';
+
+  const [manualCoins, setManualCoins] = useState<[CoinFace, CoinFace, CoinFace]>([
+    'inscribed',
+    'inscribed',
+    'reverse',
+  ]);
+  const [manualPending, setManualPending] = useState(false);
 
   const [propState, setPropState] = useState<BambooTubeState>('idle');
   const [phase, setPhase] = useState<'ready' | 'holding' | 'animating'>('ready');
@@ -158,6 +167,42 @@ export function RitualStep({
     }, finishAt);
   };
 
+  const manualValue = coinsToValue(manualCoins);
+  const manualMeta = describeYao(manualValue);
+  const manualLabel = localizeYaoLabel(manualValue, manualMeta.label, locale);
+  const isManualMoving = manualValue === 6 || manualValue === 9;
+
+  const toggleManualCoin = (idx: number) => {
+    if (manualPending || lines.length >= 6) return;
+    setManualCoins((prev) => {
+      const next = [...prev] as [CoinFace, CoinFace, CoinFace];
+      next[idx] = next[idx] === 'inscribed' ? 'reverse' : 'inscribed';
+      return next;
+    });
+  };
+
+  const handleRecordManual = () => {
+    if (manualPending || linesRef.current.length >= 6) return;
+    const coinsCopy = [...manualCoins] as [CoinFace, CoinFace, CoinFace];
+    const nextCast: LineCast = {
+      value: coinsToValue(coinsCopy),
+      coins: coinsCopy,
+    };
+    const isSixth = linesRef.current.length + 1 >= 6;
+    onLineCast(nextCast);
+    if (isSixth) {
+      setManualPending(true);
+      schedule(() => {
+        onComplete([...linesRef.current]);
+      }, reducedMotion ? 150 : 400);
+    }
+  };
+
+  const renderManualReadout = () => {
+    const nums = manualCoins.map((c) => (c === 'inscribed' ? 2 : 3));
+    return `${nums.join(' + ')} = ${manualValue} · ${manualLabel}`;
+  };
+
   const lineNumber = Math.min(6, lines.length + 1);
   const yaoValues = lines.map((l) => l.value);
 
@@ -243,7 +288,28 @@ export function RitualStep({
           />
         </div>
 
-        {isYarrow ? (
+        {isManual ? (
+          <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-4 px-4 pb-[112px] pt-4">
+            <p className="type-label text-ink-2">{t.cast.manualTapHint}</p>
+            <div className="flex items-center justify-center gap-4">
+              {manualCoins.map((face, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-pressed={face === 'inscribed'}
+                  onClick={() => toggleManualCoin(idx)}
+                  disabled={manualPending || lines.length >= 6}
+                  className="flex min-h-[44px] min-w-[44px] flex-col items-center gap-2 rounded-card border border-line bg-paper/90 px-3 py-3 transition-colors hover:border-ink focus:outline-none disabled:opacity-60"
+                >
+                  <Coin face={face} state="settled" size={56} reducedMotion={reducedMotion} />
+                  <span className="text-[11px] font-medium text-ink">
+                    {face === 'inscribed' ? t.cast.coinInscribed : t.cast.coinReverse}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : isYarrow ? (
           <div className="absolute inset-0 z-10 flex items-center justify-center pb-[120px]">
             <YarrowBundle state={propState} reducedMotion={reducedMotion} />
           </div>
@@ -263,46 +329,64 @@ export function RitualStep({
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col items-center gap-2.5 px-4 pb-5 pt-2">
           <div className="min-h-[18px] text-center">
-            {showReadout && currentCast && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.22 }}
-                className={`type-label ${isCurrentMoving ? 'text-cinnabar' : 'text-ink'}`}
-              >
-                {renderReadout()}
-              </motion.p>
+            {isManual ? (
+              <p className={`type-label ${isManualMoving ? 'text-cinnabar' : 'text-ink'}`}>
+                {renderManualReadout()}
+              </p>
+            ) : (
+              showReadout &&
+              currentCast && (
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.22 }}
+                  className={`type-label ${isCurrentMoving ? 'text-cinnabar' : 'text-ink'}`}
+                >
+                  {renderReadout()}
+                </motion.p>
+              )
             )}
           </div>
 
-          <button
-            type="button"
-            aria-label={
-              isYarrow
-                ? 'Hold yarrow stalks to divide and cast a line'
-                : 'Hold to shake and cast bronze coins'
-            }
-            disabled={phase === 'animating' || lines.length >= 6}
-            onPointerDown={handlePointerDown}
-            onPointerUp={releaseHold}
-            onPointerCancel={releaseHold}
-            className={`pointer-events-auto touch-none select-none relative overflow-hidden rounded-card border px-5 py-2.5 text-xs font-medium uppercase tracking-[0.06em] transition-all duration-150 focus:outline-none disabled:opacity-60 ${
-              holdArmed
-                ? 'border-cinnabar bg-cinnabar text-paper'
-                : shortHint
-                ? 'border-cinnabar bg-paper text-cinnabar'
-                : 'border-ink bg-ink text-paper active:scale-[0.98]'
-            }`}
-          >
-            {phase === 'holding' && (
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 bg-cinnabar/30"
-                style={{ width: `${Math.round(holdProgress * 100)}%` }}
-              />
-            )}
-            <span className="relative z-10">{buttonText}</span>
-          </button>
+          {isManual ? (
+            <button
+              type="button"
+              disabled={manualPending || lines.length >= 6}
+              onClick={handleRecordManual}
+              className="pointer-events-auto min-h-[44px] rounded-card border border-ink bg-ink px-6 py-2.5 text-xs font-medium uppercase tracking-[0.06em] text-paper transition-transform active:scale-[0.98] disabled:opacity-60"
+            >
+              {t.cast.recordLine}
+            </button>
+          ) : (
+            <button
+              type="button"
+              aria-label={
+                isYarrow
+                  ? 'Hold yarrow stalks to divide and cast a line'
+                  : 'Hold to shake and cast bronze coins'
+              }
+              disabled={phase === 'animating' || lines.length >= 6}
+              onPointerDown={handlePointerDown}
+              onPointerUp={releaseHold}
+              onPointerCancel={releaseHold}
+              className={`pointer-events-auto touch-none select-none relative overflow-hidden rounded-card border px-5 py-2.5 text-xs font-medium uppercase tracking-[0.06em] transition-all duration-150 focus:outline-none disabled:opacity-60 ${
+                holdArmed
+                  ? 'border-cinnabar bg-cinnabar text-paper'
+                  : shortHint
+                  ? 'border-cinnabar bg-paper text-cinnabar'
+                  : 'border-ink bg-ink text-paper active:scale-[0.98]'
+              }`}
+            >
+              {phase === 'holding' && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 bg-cinnabar/30"
+                  style={{ width: `${Math.round(holdProgress * 100)}%` }}
+                />
+              )}
+              <span className="relative z-10">{buttonText}</span>
+            </button>
+          )}
         </div>
       </div>
 

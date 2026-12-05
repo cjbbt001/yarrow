@@ -43,7 +43,7 @@ export function CastPage() {
       const record: DivinationRecord = {
         id: `cast-${Date.now()}`,
         createdAt: new Date().toISOString(),
-        method: castMethod === 'manual' ? 'coins' : castMethod,
+        method: castMethod,
         category: activeCast.category,
         question: activeCast.question,
         lines: allLines,

@@ -10,6 +10,7 @@ export {
   castCoins,
   castLine,
   coinsForValue,
+  coinsToValue,
   describeYao,
   seededCast,
   yarrowLine,

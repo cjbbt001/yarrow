@@ -41,6 +41,7 @@ export interface UiCopy {
     discard: string;
     methodCoins: string;
     methodYarrow: string;
+    methodManual: string;
     askHeading: string;
     askSubtitle: string;
     placeholder: string;
@@ -54,6 +55,10 @@ export interface UiCopy {
     keepHolding: string;
     holdYarrow: string;
     holdCoins: string;
+    manualTapHint: string;
+    recordLine: string;
+    coinInscribed: string;
+    coinReverse: string;
     emergingHexagram: string;
     firstLineHint: string;
     linePrefix: string;
@@ -210,7 +215,6 @@ export interface UiCopy {
     yarrowDetail: string;
     manualLabel: string;
     manualDetail: string;
-    comingSoon: string;
     reducedMotionLabel: string;
     motionSystem: string;
     motionOn: string;
@@ -276,6 +280,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       discard: 'Discard',
       methodCoins: 'Method · Three Coins',
       methodYarrow: 'Method · Yarrow Stalks',
+      methodManual: 'Method · Manual Entry',
       askHeading: 'Frame Your Question',
       askSubtitle: 'Phrase what is actually on your mind—about timing, friction, or where to place your energy.',
       placeholder: 'Ask an open question — about change, choice, direction',
@@ -289,6 +294,10 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       keepHolding: 'Keep holding…',
       holdYarrow: 'Hold stalks to divide',
       holdCoins: 'Hold to shake',
+      manualTapHint: 'Tap each coin to flip its face',
+      recordLine: 'Record This Line',
+      coinInscribed: 'Inscribed (2)',
+      coinReverse: 'Reverse (3)',
       emergingHexagram: 'Emerging Hexagram',
       firstLineHint: 'First line rests at the base',
       linePrefix: 'Line',
@@ -472,7 +481,6 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       yarrowDetail: '6: 1/16 · 7: 5/16 · 8: 7/16 · 9: 3/16',
       manualLabel: 'Manual Entry',
       manualDetail: 'Enter physical coin or stalk lines',
-      comingSoon: 'Coming soon',
       reducedMotionLabel: 'Reduced Motion',
       motionSystem: 'System',
       motionOn: 'On',
@@ -541,6 +549,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       discard: '放弃',
       methodCoins: '铜钱摇卦（默认）',
       methodYarrow: '大衍筮法（蓍草）',
+      methodManual: '手动录入爻象',
       askHeading: '定念提问',
       askSubtitle: '写下真正困扰你的具体抉择、卡点或方向，不用追求宏大。',
       placeholder: '输入一个开放式问题——关于变化、取舍或节奏',
@@ -554,6 +563,10 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       keepHolding: '继续按住…',
       holdYarrow: '按住蓍草分堆',
       holdCoins: '按住竹筒摇动',
+      manualTapHint: '轻点每枚铜钱切换正反面',
+      recordLine: '记录此爻',
+      coinInscribed: '有字面 (2)',
+      coinReverse: '背面 (3)',
       emergingHexagram: '逐爻成卦',
       firstLineHint: '初爻自最下方画起',
       linePrefix: '第',
@@ -736,7 +749,6 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       yarrowDetail: '概率 6: 1/16 · 7: 5/16 · 8: 7/16 · 9: 3/16',
       manualLabel: '手动输入爻象',
       manualDetail: '录入线下实物起卦结果',
-      comingSoon: '敬请期待',
       reducedMotionLabel: '减弱动效',
       motionSystem: '跟随系统',
       motionOn: '开启',

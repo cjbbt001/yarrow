@@ -79,7 +79,11 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <span className="type-label text-ink-2">
-            {settings.castMethod === 'yarrow' ? t.cast.methodYarrow : t.cast.methodCoins}
+            {settings.castMethod === 'yarrow'
+              ? t.cast.methodYarrow
+              : settings.castMethod === 'manual'
+              ? t.cast.methodManual
+              : t.cast.methodCoins}
           </span>
         </div>
         <h1 className="type-display">{t.cast.askHeading}</h1>

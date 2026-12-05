@@ -15,8 +15,6 @@ export function SettingsPage() {
     value: CastMethod;
     label: string;
     detail: string;
-    disabled?: boolean;
-    note?: string;
   }> = [
     {
       value: 'coins',
@@ -32,8 +30,6 @@ export function SettingsPage() {
       value: 'manual',
       label: t.settings.manualLabel,
       detail: t.settings.manualDetail,
-      disabled: true,
-      note: t.settings.comingSoon,
     },
   ];
 
@@ -90,12 +86,9 @@ export function SettingsPage() {
               <button
                 key={m.value}
                 type="button"
-                disabled={m.disabled}
-                onClick={() => !m.disabled && updateSettings({ castMethod: m.value })}
+                onClick={() => updateSettings({ castMethod: m.value })}
                 className={`flex w-full items-center justify-between border px-4 py-3 text-left rounded-card transition-colors ${
-                  m.disabled
-                    ? 'cursor-not-allowed border-line bg-paper text-ink-3'
-                    : active
+                  active
                     ? 'border-ink bg-paper-2 text-ink'
                     : 'border-line bg-paper text-ink-2 hover:text-ink'
                 }`}
@@ -104,15 +97,11 @@ export function SettingsPage() {
                   <div className="text-sm font-medium">{m.label}</div>
                   <div className="text-[11px] text-ink-2">{m.detail}</div>
                 </div>
-                {m.note ? (
-                  <span className="type-label text-ink-3">{m.note}</span>
-                ) : (
-                  <span
-                    className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                      active ? 'bg-cinnabar' : 'border border-ink-3'
-                    }`}
-                  />
-                )}
+                <span
+                  className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                    active ? 'bg-cinnabar' : 'border border-ink-3'
+                  }`}
+                />
               </button>
             );
           })}

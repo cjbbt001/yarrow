@@ -27,6 +27,14 @@ export function castCoins(rng: () => number = Math.random): LineCast {
   };
 }
 
+export function coinsToValue(coins: [CoinFace, CoinFace, CoinFace]): YaoValue {
+  let sum = 0;
+  for (const coin of coins) {
+    sum += coin === 'inscribed' ? 2 : 3;
+  }
+  return sum as YaoValue;
+}
+
 /**
  * Classical 49-stalk three-change yarrow stalk method (大衍筮法).
  * Produces probabilities: 6 = 1/16, 7 = 5/16, 8 = 7/16, 9 = 3/16.

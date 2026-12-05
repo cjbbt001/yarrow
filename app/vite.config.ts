@@ -52,7 +52,7 @@ export default defineConfig({
         globIgnores: ['icons/splash-*.png', 'assets/*.jpg'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/robots\.txt$/, /^\/sitemap\.xml$/],
       },
     }),
   ],

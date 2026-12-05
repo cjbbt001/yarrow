@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useT } from '../../i18n';
 import { useLocale } from '../../store/useAppStore';
@@ -30,8 +30,24 @@ export function AppShell({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const { t, locale } = useT();
   const { toggleLocale } = useLocale();
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const isOnboarding = pathname.startsWith('/onboarding');
-  const isShowcase = pathname.startsWith('/showcase');
+  const isShowcase =
+    pathname.startsWith('/showcase') || (pathname === '/' && isDesktop);
 
   useEffect(() => {
     document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';

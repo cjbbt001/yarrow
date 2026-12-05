@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
 import { RouteSkeleton } from './components/ui';
@@ -24,8 +24,31 @@ const ShowcasePage = lazy(() =>
   import('./pages/Showcase').then((m) => ({ default: m.ShowcasePage })),
 );
 
-function RootRedirect() {
+function useIsDesktop(): boolean {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(min-width: 1024px)').matches
+      : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isDesktop;
+}
+
+function RootEntry() {
   const onboarded = useAppStore((s) => s.settings.onboarded);
+  const isDesktop = useIsDesktop();
+  if (isDesktop) {
+    return <ShowcasePage />;
+  }
   return <Navigate to={onboarded ? '/today' : '/onboarding'} replace />;
 }
 
@@ -35,7 +58,7 @@ export function App() {
       <AppShell>
         <Suspense fallback={<RouteSkeleton />}>
           <Routes>
-            <Route path="/" element={<RootRedirect />} />
+            <Route path="/" element={<RootEntry />} />
             <Route path="/today" element={<TodayPage />} />
             <Route path="/journal" element={<JournalPage />} />
             <Route path="/journal/:id" element={<JournalDetailPage />} />

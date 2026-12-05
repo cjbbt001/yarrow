@@ -1,3 +1,4 @@
+import { SolarDay } from 'tyme4ts';
 import { describe, expect, it } from 'vitest';
 import { computeBazi, computeZiWei, getDailyGanzhi } from '../../src/engine/calendar';
 
@@ -8,6 +9,24 @@ describe('Calendar & natal calculation engine (T8 + T10)', () => {
     expect(gz.stemZh).toBe('壬');
     expect(gz.branchZh).toBe('子');
     expect(gz.elementalPair).toBe('Yang Water over Water');
+  });
+
+  it('matches tyme4ts sixty-cycle day calculation across sample dates (1900–2100)', () => {
+    const samples: Array<[number, number, number]> = [
+      [1900, 1, 1],
+      [1996, 8, 15],
+      [2000, 2, 29],
+      [2024, 2, 29],
+      [2026, 12, 4],
+      [2050, 6, 15],
+      [2100, 12, 31],
+    ];
+    for (const [y, m, d] of samples) {
+      const solar = SolarDay.fromYmd(y, m, d).getSixtyCycleDay().getSixtyCycle();
+      const expected = `${solar.getHeavenStem().getName()}${solar.getEarthBranch().getName()}`;
+      const got = getDailyGanzhi(new Date(y, m - 1, d)).ganzhiZh;
+      expect(got).toBe(expected);
+    }
   });
 
   it('computes known birthday 1996-08-15 10:30 Four Pillars accurately', () => {

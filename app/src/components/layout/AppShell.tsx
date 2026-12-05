@@ -131,7 +131,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 onClick={toggleLocale}
-                aria-label={t.a11y.switchLanguage}
+                aria-label={`${locale === 'en' ? '中文' : 'EN'} (${t.a11y.switchLanguage})`}
                 className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
               >
                 <span className="rounded-pill border border-line bg-paper-2 px-2.5 py-1 text-[10px] font-medium tracking-[0.06em] text-ink-2 transition-colors group-hover:border-ink group-hover:text-ink">

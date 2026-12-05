@@ -60,7 +60,7 @@ export function OnboardingPage() {
           <button
             type="button"
             onClick={toggleLocale}
-            aria-label={t.a11y.switchLanguage}
+            aria-label={`${locale === 'en' ? '中文' : 'EN'} (${t.a11y.switchLanguage})`}
             className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
           >
             <span className="rounded-pill border border-line bg-paper-2 px-2.5 py-1 text-[10px] font-medium tracking-[0.06em] text-ink-2 transition-colors group-hover:border-ink group-hover:text-ink">
@@ -88,11 +88,26 @@ export function OnboardingPage() {
             className="my-auto space-y-6 py-6"
           >
             <div className="flex justify-center">
-              <img
-                src="./assets/onboarding-mirror.jpg"
-                alt={t.onboarding.heroAlt}
-                className="h-44 w-44 rounded-full border border-line object-cover mix-blend-multiply"
-              />
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet="/assets/onboarding-mirror-400.avif 400w, /assets/onboarding-mirror-800.avif 800w"
+                  sizes="176px"
+                />
+                <source
+                  type="image/webp"
+                  srcSet="/assets/onboarding-mirror-400.webp 400w, /assets/onboarding-mirror-800.webp 800w"
+                  sizes="176px"
+                />
+                <img
+                  src="/assets/onboarding-mirror.jpg"
+                  alt={t.onboarding.heroAlt}
+                  width={176}
+                  height={176}
+                  decoding="async"
+                  className="h-44 w-44 rounded-full border border-line object-cover mix-blend-multiply"
+                />
+              </picture>
             </div>
 
             <div className="space-y-3 text-center">

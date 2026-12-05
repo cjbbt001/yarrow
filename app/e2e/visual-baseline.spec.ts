@@ -108,7 +108,7 @@ async function takeStableScreenshot(page: Page, name: string) {
 test.describe('P0 visual baselines', () => {
   test('Today page', async ({ page }) => {
     await setupDeterministicEnv(page);
-    await page.goto('/#/today');
+    await page.goto('/today');
     await expect(page.getByRole('button', { name: 'Ask the Oracle' })).toBeVisible();
     await waitForPageReady(page);
     await takeStableScreenshot(page, 'today.png');
@@ -116,7 +116,7 @@ test.describe('P0 visual baselines', () => {
 
   test('Cast Ask page', async ({ page }) => {
     await setupDeterministicEnv(page);
-    await page.goto('/#/cast');
+    await page.goto('/cast');
     await expect(page.getByRole('button', { name: 'Enter the ritual' })).toBeVisible();
     await waitForPageReady(page);
     await takeStableScreenshot(page, 'cast-ask.png');
@@ -124,7 +124,7 @@ test.describe('P0 visual baselines', () => {
 
   test('Cast Ritual, Reveal, and Reading flow (6 throws)', async ({ page }) => {
     await setupDeterministicEnv(page);
-    await page.goto('/#/cast');
+    await page.goto('/cast');
 
     const textarea = page.locator('textarea');
     await textarea.fill('Should I focus on one calm craft this quarter?');
@@ -133,6 +133,7 @@ test.describe('P0 visual baselines', () => {
     await expect(page.getByText('Line 1 of 6')).toBeVisible();
     const canvas = page.locator('canvas').nth(1);
     await expect(canvas).toBeVisible();
+    await waitForPageReady(page);
 
     const stage = page.locator('.surface-silk').first();
     const stageBox = await stage.boundingBox();
@@ -143,8 +144,6 @@ test.describe('P0 visual baselines', () => {
       expect(canvasBox.width).toBeGreaterThanOrEqual(stageBox.width - 4);
       expect(canvasBox.height).toBeGreaterThanOrEqual(stageBox.height - 4);
     }
-
-    await waitForPageReady(page);
 
     const castBtn = page.getByRole('button', {
       name: /Hold to shake and cast bronze coins/i,
@@ -181,7 +180,7 @@ test.describe('P0 visual baselines', () => {
     await takeStableScreenshot(page, 'cast-reveal.png');
 
     // Wait for auto-advance to Reading page
-    await page.waitForURL(/#\/reading\//, { timeout: 6000 });
+    await page.waitForURL(/\/reading\//, { timeout: 6000 });
     await expect(page.getByRole('button', { name: 'Ask a follow-up' })).toBeVisible();
     await waitForPageReady(page);
     await takeStableScreenshot(page, 'reading.png');
@@ -196,7 +195,7 @@ test.describe('P0 visual baselines', () => {
 
   test('Cast Ritual reduced motion fallback', async ({ page }) => {
     await setupDeterministicEnv(page, { reducedMotion: 'on' });
-    await page.goto('/#/cast');
+    await page.goto('/cast');
 
     await page.locator('textarea').fill('How does reduced motion frame the coins?');
     await page.getByRole('button', { name: 'Enter the ritual' }).click();
@@ -209,7 +208,7 @@ test.describe('P0 visual baselines', () => {
 
   test('Library page', async ({ page }) => {
     await setupDeterministicEnv(page);
-    await page.goto('/#/library');
+    await page.goto('/library');
     await expect(page.getByText('#64')).toBeVisible();
     await waitForPageReady(page);
     await takeStableScreenshot(page, 'library.png');
@@ -217,7 +216,7 @@ test.describe('P0 visual baselines', () => {
 
   test('Journal page', async ({ page }) => {
     await setupDeterministicEnv(page);
-    await page.goto('/#/journal');
+    await page.goto('/journal');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Start Your First Cast' })).toBeVisible();
     await waitForPageReady(page);

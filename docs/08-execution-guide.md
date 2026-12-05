@@ -7,7 +7,7 @@
 ## 一、当前所处阶段
 
 * **v1 基线**：已完成并推送至 GitHub（`https://github.com/cjbbt001/yarrow`），具备完整双语（EN / 中文）可运行功能，当前本地预览运行于 `http://localhost:4173/`。
-* **v3 产品化（P2 完成）**：已完成 P2-1 前端 `AIProvider` 抽象与流式 Mock/Remote、P2-2 `FollowUpSheet` 流式接入（停止/重试/10 轮上限）、P2-3 Netlify Function 通用代理骨架与环境变量文档；可继续推进 **P3（52 卦内容补全）** 或 **P4（PWA 与性能）**。
+* **v3 产品化（P4 完成）**：已完成 P0–P2 与 **P4（PWA 与性能）**：`vite-plugin-pwa` 离线缓存与更新提示、移动端安全区 / ≥ 44px 触控与 16px 防缩放、迁移至 `BrowserRouter` + 路由懒加载 + AVIF/WebP 响应式图片 + 字体子集裁剪，首屏 JS gzip 下降 70.9%（678.41 kB → 197.65 kB）；下一步推进 **P5（正式上线）**，**P3（52 卦内容补全）** 排期在最后。
 
 ---
 
@@ -25,3 +25,4 @@
 | 2026-12-05 13:45 | v3 / P0-1..P0-4 | Neon High | 修复铜钱舞台相机适配/阴影/方孔、移除 InkFilter 并以整数 rect 重写 HexagramGlyph（新增 xl）、排查全量绘制组件、建立 390/412/1440 Playwright 视觉基线（22/22 单测、tsc+build、18/18 e2e 全通过） | `design/screenshots/v3/p0/`（待用户确认后进入 P1） |
 | 2026-12-05 14:15 | v3 / P1-1..P1-8 | Neon High | 完成去 Demo 化与删假数据、权益层占位与下线 Paywall、store v2 迁移、空状态与免责声明、手动录入起卦、JSON 导出导入、全量 JSX/a11y 双语化与 `<html lang>`、全局 `AppErrorBoundary`（35/35 单测、tsc+build、18/18 e2e 全通过） | `design/screenshots/v3/p1/`（已就绪进入 P2） |
 | 2026-12-05 14:25 | v3 / P2-1..P2-3 | Neon High | 完成前端 `AIProvider`（Mock 2–4 字流式 + Remote SSE 503 自动降级 + 双语安全 Prompt）、`FollowUpSheet` 流式接入（停止/重试/10 轮上限）、Netlify `ai-follow-up.mts` 代理骨架与限流/校验测试（45/45 单测、tsc+build、18/18 e2e 全通过） | `design/screenshots/v3/p2/`、`.env.example` |
+| 2026-12-05 15:26 | v3 / P4-1..P4-3 | Execution | 完成 PWA 离线/Manifest/iOS 启动屏/更新 Toast（`[P4-1]`）、全站安全区/≥44px 热区/16px 输入防缩放/`100dvh`（`[P4-2]`）、`BrowserRouter` + `React.lazy` + 拆分纯数学 `dailyGanzhi.ts` + AVIF/WebP 响应式图（3.5–27.5 KB）+ Fontsource 子集裁剪（`[P4-3]`）。首屏 JS gzip：`678.41 kB` → `197.65 kB`（**-70.9%**）；Lighthouse Mobile（`/today`）：Perf 91 / A11y 100 / BP 100；46/46 单测、18/18 e2e 全通过 | `design/screenshots/v3/p4/`、`app/public/_redirects` |

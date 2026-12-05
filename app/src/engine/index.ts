@@ -24,12 +24,5 @@ export {
   getTrigrams,
   type FullHexagram,
 } from './dataLookup';
-export {
-  computeBazi,
-  computeZiWei,
-  getDailyGanzhi,
-  type BaziBlueprint,
-  type DailyGanzhi,
-  type PillarInfo,
-  type ZiWeiBlueprint,
-} from './calendar';
+export { getDailyGanzhi, type DailyGanzhi } from './dailyGanzhi';
+export type { BaziBlueprint, PillarInfo, ZiWeiBlueprint } from './calendar';

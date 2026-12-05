@@ -1,7 +1,7 @@
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
-import { CastPage } from './pages/Cast';
-import { ChartPage } from './pages/Chart';
+import { RouteSkeleton } from './components/ui';
 import { JournalPage } from './pages/Journal';
 import { JournalDetailPage } from './pages/Journal/Detail';
 import { LibraryPage } from './pages/Library';
@@ -9,9 +9,18 @@ import { LibraryDetailPage } from './pages/Library/Detail';
 import { OnboardingPage } from './pages/Onboarding';
 import { ReadingPage } from './pages/Reading';
 import { SettingsPage } from './pages/Settings';
-import { ShowcasePage } from './pages/Showcase';
 import { TodayPage } from './pages/Today';
 import { useAppStore } from './store/useAppStore';
+
+const CastPage = lazy(() =>
+  import('./pages/Cast').then((m) => ({ default: m.CastPage })),
+);
+const ChartPage = lazy(() =>
+  import('./pages/Chart').then((m) => ({ default: m.ChartPage })),
+);
+const ShowcasePage = lazy(() =>
+  import('./pages/Showcase').then((m) => ({ default: m.ShowcasePage })),
+);
 
 function RootRedirect() {
   const onboarded = useAppStore((s) => s.settings.onboarded);
@@ -20,25 +29,27 @@ function RootRedirect() {
 
 export function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <AppShell>
-        <Routes>
-          <Route path="/" element={<RootRedirect />} />
-          <Route path="/today" element={<TodayPage />} />
-          <Route path="/journal" element={<JournalPage />} />
-          <Route path="/journal/:id" element={<JournalDetailPage />} />
-          <Route path="/cast" element={<CastPage />} />
-          <Route path="/reading/:id" element={<ReadingPage />} />
-          <Route path="/library" element={<LibraryPage />} />
-          <Route path="/library/:id" element={<LibraryDetailPage />} />
-          <Route path="/chart" element={<ChartPage />} />
-          <Route path="/onboarding" element={<OnboardingPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
-          <Route path="/showcase" element={<ShowcasePage />} />
-          <Route path="*" element={<Navigate to="/today" replace />} />
-        </Routes>
+        <Suspense fallback={<RouteSkeleton />}>
+          <Routes>
+            <Route path="/" element={<RootRedirect />} />
+            <Route path="/today" element={<TodayPage />} />
+            <Route path="/journal" element={<JournalPage />} />
+            <Route path="/journal/:id" element={<JournalDetailPage />} />
+            <Route path="/cast" element={<CastPage />} />
+            <Route path="/reading/:id" element={<ReadingPage />} />
+            <Route path="/library" element={<LibraryPage />} />
+            <Route path="/library/:id" element={<LibraryDetailPage />} />
+            <Route path="/chart" element={<ChartPage />} />
+            <Route path="/onboarding" element={<OnboardingPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/showcase" element={<ShowcasePage />} />
+            <Route path="*" element={<Navigate to="/today" replace />} />
+          </Routes>
+        </Suspense>
       </AppShell>
-    </HashRouter>
+    </BrowserRouter>
   );
 }
 

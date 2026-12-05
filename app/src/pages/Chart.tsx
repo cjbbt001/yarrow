@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Button, Card, Gate, Tag } from '../components/ui';
-import { computeBazi, computeZiWei } from '../engine';
+import { computeBazi, computeZiWei } from '../engine/calendar';
 import { localizeBazi, localizeElementName, localizeZiWei, useT } from '../i18n';
 import { useAppStore } from '../store/useAppStore';
 
@@ -62,11 +62,26 @@ export function ChartPage() {
           <p className="type-label text-ink-2">{t.chart.subtitle}</p>
           <h1 className="type-display">{t.chart.title}</h1>
         </div>
-        <img
-          src="./assets/chart-celestial.jpg"
-          alt={t.chart.compassAlt}
-          className="h-20 w-20 shrink-0 rounded-full border border-line object-cover mix-blend-multiply"
-        />
+        <picture className="shrink-0">
+          <source
+            type="image/avif"
+            srcSet="/assets/chart-celestial-240.avif 240w, /assets/chart-celestial-480.avif 480w"
+            sizes="80px"
+          />
+          <source
+            type="image/webp"
+            srcSet="/assets/chart-celestial-240.webp 240w, /assets/chart-celestial-480.webp 480w"
+            sizes="80px"
+          />
+          <img
+            src="/assets/chart-celestial.jpg"
+            alt={t.chart.compassAlt}
+            width={80}
+            height={80}
+            decoding="async"
+            className="h-20 w-20 shrink-0 rounded-full border border-line object-cover mix-blend-multiply"
+          />
+        </picture>
       </div>
 
       <Card surface="paper-2">

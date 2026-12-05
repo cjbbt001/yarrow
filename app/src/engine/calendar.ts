@@ -1,19 +1,8 @@
 import { astro } from 'iztro';
-import { SolarDay, SolarTime } from 'tyme4ts';
+import { SolarTime } from 'tyme4ts';
 import todayData from '../data/today.json';
 import type { BirthProfile } from '../types';
-
-export interface DailyGanzhi {
-  dateLabel: string;
-  ganzhiZh: string;
-  stemZh: string;
-  branchZh: string;
-  pinyin: string;
-  elementalPair: string;
-  climate: string;
-  leanInto: string;
-  holdBack: string;
-}
+export { getDailyGanzhi, type DailyGanzhi } from './dailyGanzhi';
 
 export interface PillarInfo {
   label: 'Year' | 'Month' | 'Day' | 'Hour';
@@ -113,37 +102,6 @@ function formatStarName(raw: string): string {
   return raw
     .replace(/([a-z])([A-Z])/g, '$1 $2')
     .replace(/^./, (c) => c.toUpperCase());
-}
-
-export function getDailyGanzhi(date = new Date()): DailyGanzhi {
-  const solar = SolarDay.fromYmd(
-    date.getFullYear(),
-    date.getMonth() + 1,
-    date.getDate(),
-  );
-  const sixty = solar.getSixtyCycleDay().getSixtyCycle();
-  const stemZh = sixty.getHeavenStem().getName();
-  const branchZh = sixty.getEarthBranch().getName();
-  const stemMeta = STEMS[stemZh];
-  const branchMeta = BRANCHES[branchZh];
-
-  const dateLabel = new Intl.DateTimeFormat('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-  }).format(date);
-
-  return {
-    dateLabel,
-    ganzhiZh: `${stemZh}${branchZh}`,
-    stemZh,
-    branchZh,
-    pinyin: `${stemMeta.pinyin} ${branchMeta.pinyin}`,
-    elementalPair: `${stemMeta.polarity} ${stemMeta.element} over ${branchMeta.element}`,
-    climate: stemMeta.climate,
-    leanInto: stemMeta.leanInto,
-    holdBack: stemMeta.holdBack,
-  };
 }
 
 function makePillar(label: PillarInfo['label'], zh: string): PillarInfo {

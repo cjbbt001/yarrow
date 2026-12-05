@@ -5,6 +5,7 @@ export { PageTransition } from './PageTransition';
 export { PaperTexture } from './PaperTexture';
 export { Gate, type GateProps } from './Gate';
 export { PwaUpdateToast } from './PwaUpdateToast';
+export { RouteSkeleton } from './RouteSkeleton';
 export { Sheet, type SheetProps } from './Sheet';
 export { TabBar } from './TabBar';
 export { Tag, type TagProps } from './Tag';

@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getAIProvider, type AIContext, type AIMessage } from '../../ai';
+import {
+  getAIProvider,
+  type AIContext,
+  type AIMessage,
+  type ReadingSchool,
+} from '../../ai';
 import { track } from '../../analytics';
 import { getFollowUpScript } from '../../engine';
 import { localizeFollowUp, useT } from '../../i18n';
@@ -15,6 +20,7 @@ export interface FollowUpSheetProps {
   relatingId?: number;
   changingLines?: number[];
   question?: string;
+  school?: ReadingSchool;
 }
 
 interface ChatMessage {
@@ -33,6 +39,7 @@ export function FollowUpSheet({
   relatingId,
   changingLines = [],
   question = '',
+  school,
 }: FollowUpSheetProps) {
   const { t, locale } = useT();
   const reducedMotion = useEffectiveReducedMotion();
@@ -91,6 +98,8 @@ export function FollowUpSheet({
       changingLines,
       question,
       locale,
+      school,
+      mode: 'followUp',
     };
 
     try {

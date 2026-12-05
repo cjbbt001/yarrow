@@ -15,23 +15,24 @@ export interface BronzeCoinsStageProps {
   className?: string;
 }
 
+// Effective coin diameter is ~1.43 (radius 0.70 + bevel 0.014); keep >= 1.68 spacing across all states.
 const REST_POSITIONS: [number, number, number][] = [
-  [-1.12, 0.06, -0.34],
+  [-1.08, 0.06, -0.44],
   [1.08, 0.06, -0.44],
-  [-0.02, 0.06, 0.92],
+  [0.0, 0.06, 1.18],
 ];
 
 const CLUSTER_POSITIONS: [number, number, number][] = [
-  [-0.64, 0.16, -0.18],
-  [0.62, 0.2, -0.22],
-  [0.0, 0.24, 0.56],
+  [-0.86, 0.34, -0.34],
+  [0.86, 0.38, -0.34],
+  [0.0, 0.42, 1.10],
 ];
 
 function createCoinGeometry(): THREE.ExtrudeGeometry {
   const shape = new THREE.Shape();
-  shape.absarc(0, 0, 0.74, 0, Math.PI * 2, false);
+  shape.absarc(0, 0, 0.70, 0, Math.PI * 2, false);
 
-  const holeSize = 0.2;
+  const holeSize = 0.19;
   const hole = new THREE.Path();
   hole.moveTo(-holeSize, -holeSize);
   hole.lineTo(holeSize, -holeSize);
@@ -43,8 +44,8 @@ function createCoinGeometry(): THREE.ExtrudeGeometry {
   const geom = new THREE.ExtrudeGeometry(shape, {
     depth: 0.08,
     bevelEnabled: true,
-    bevelThickness: 0.015,
-    bevelSize: 0.015,
+    bevelThickness: 0.014,
+    bevelSize: 0.014,
     bevelSegments: 2,
     curveSegments: 48,
   });
@@ -55,9 +56,9 @@ function createCoinGeometry(): THREE.ExtrudeGeometry {
 
 function createSquareRingFaceGeometry(facingUp: boolean): THREE.ShapeGeometry {
   const shape = new THREE.Shape();
-  shape.absarc(0, 0, 0.67, 0, Math.PI * 2, false);
+  shape.absarc(0, 0, 0.635, 0, Math.PI * 2, false);
 
-  const holeSize = 0.2;
+  const holeSize = 0.19;
   const hole = new THREE.Path();
   hole.moveTo(-holeSize, -holeSize);
   hole.lineTo(holeSize, -holeSize);
@@ -67,77 +68,210 @@ function createSquareRingFaceGeometry(facingUp: boolean): THREE.ShapeGeometry {
   shape.holes.push(hole);
 
   const geom = new THREE.ShapeGeometry(shape, 48);
-  // Normalize UVs cleanly across [-0.67, 0.67] -> [0, 1]
   const pos = geom.attributes.position;
   const uvs = new Float32Array(pos.count * 2);
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
     const y = pos.getY(i);
-    uvs[i * 2] = (x / 1.34) + 0.5;
-    uvs[i * 2 + 1] = (y / 1.34) + 0.5;
+    uvs[i * 2] = x / 1.27 + 0.5;
+    uvs[i * 2 + 1] = y / 1.27 + 0.5;
   }
   geom.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
   geom.rotateX(facingUp ? -Math.PI / 2 : Math.PI / 2);
   return geom;
 }
 
+/** Draw stylized Qing Manchu Boo-Ciowan (宝泉局) vertical mint marks with crisp vector Bezier strokes. */
+function drawManchuMarks(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  size: number,
+  strokeColor: string,
+  lineWidth: number,
+) {
+  ctx.save();
+  ctx.strokeStyle = strokeColor;
+  ctx.fillStyle = strokeColor;
+  ctx.lineWidth = lineWidth;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const leftX = cx - size * 0.295;
+  const rightX = cx + size * 0.295;
+  const topY = cy - size * 0.155;
+  const botY = cy + size * 0.155;
+
+  // Left: Manchu "Boo" (ᠪᠣᠣ) vertical glyph
+  ctx.beginPath();
+  // Head crown tick
+  ctx.moveTo(leftX - 10, topY - 4);
+  ctx.quadraticCurveTo(leftX, topY - 12, leftX + 12, topY + 6);
+  // Central vertical spine
+  ctx.moveTo(leftX, topY + 2);
+  ctx.lineTo(leftX, botY - 18);
+  // Upper belly loop
+  ctx.moveTo(leftX, topY + 22);
+  ctx.bezierCurveTo(leftX - 24, topY + 20, leftX - 24, topY + 52, leftX, topY + 50);
+  // Second vowel tooth + loop
+  ctx.moveTo(leftX, topY + 58);
+  ctx.bezierCurveTo(leftX - 22, topY + 58, leftX - 22, topY + 88, leftX, topY + 86);
+  // Sweeping tail stroke
+  ctx.moveTo(leftX, botY - 22);
+  ctx.quadraticCurveTo(leftX + 10, botY + 8, leftX - 18, botY + 18);
+  ctx.stroke();
+
+  // Right: Manchu "Ciowan" (ᠴᡳᠣᠸᠠᠨ) vertical glyph
+  ctx.beginPath();
+  // Initial slant hook
+  ctx.moveTo(rightX - 14, topY + 8);
+  ctx.quadraticCurveTo(rightX + 4, topY - 14, rightX + 14, topY + 4);
+  // Central vertical spine
+  ctx.moveTo(rightX, topY + 2);
+  ctx.lineTo(rightX, botY - 16);
+  // Left consonant tick + right tooth
+  ctx.moveTo(rightX - 16, topY + 28);
+  ctx.lineTo(rightX + 14, topY + 24);
+  // Belly loop
+  ctx.moveTo(rightX, topY + 44);
+  ctx.bezierCurveTo(rightX + 24, topY + 42, rightX + 24, topY + 72, rightX, topY + 70);
+  // Lower hook & final tail
+  ctx.moveTo(rightX, botY - 34);
+  ctx.quadraticCurveTo(rightX - 18, botY - 22, rightX, botY - 14);
+  ctx.quadraticCurveTo(rightX + 14, botY + 6, rightX + 22, botY + 14);
+  ctx.stroke();
+
+  // Manchu diacritic dot next to lower stem
+  ctx.beginPath();
+  ctx.arc(rightX + 18, cy + 4, lineWidth * 0.75, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.restore();
+}
+
 function createCoinTexture(side: CoinFace): THREE.CanvasTexture {
-  const size = 256;
+  const size = 512;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');
 
   if (ctx) {
-    ctx.fillStyle = side === 'inscribed' ? '#8A7A5C' : '#807054';
-    ctx.fillRect(0, 0, size, size);
-
     const cx = size / 2;
     const cy = size / 2;
 
-    // Brushed radial grain rings
-    for (let r = 56; r < 124; r += 4) {
+    // Warm antique bronze field
+    const bgGrad = ctx.createRadialGradient(cx, cy, 40, cx, cy, 256);
+    if (side === 'inscribed') {
+      bgGrad.addColorStop(0, '#907F60');
+      bgGrad.addColorStop(1, '#79694E');
+    } else {
+      bgGrad.addColorStop(0, '#857558');
+      bgGrad.addColorStop(1, '#706147');
+    }
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, size, size);
+
+    // Subtle cast bronze radial patina rings
+    for (let r = 104; r < 248; r += 6) {
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = r % 8 === 0 ? 'rgba(255,248,232,0.08)' : 'rgba(40,32,20,0.09)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = r % 12 === 0 ? 'rgba(255,248,232,0.06)' : 'rgba(34,26,16,0.08)';
+      ctx.lineWidth = 1.5;
       ctx.stroke();
     }
 
-    // Outer & inner patina edge
+    // Raised outer rim & inner square rim with patina
     ctx.beginPath();
-    ctx.arc(cx, cy, 118, 0, Math.PI * 2);
-    ctx.strokeStyle = '#5D503A';
-    ctx.lineWidth = 6;
+    ctx.arc(cx, cy, 236, 0, Math.PI * 2);
+    ctx.strokeStyle = '#534733';
+    ctx.lineWidth = 14;
     ctx.stroke();
 
-    ctx.strokeStyle = '#5D503A';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(cx - 40, cy - 40, 80, 80);
+    ctx.beginPath();
+    ctx.arc(cx, cy, 224, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,245,220,0.18)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.strokeStyle = '#4E422F';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(cx - 80, cy - 80, 160, 160);
+
+    ctx.strokeStyle = 'rgba(255,245,220,0.16)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(cx - 88, cy - 88, 176, 176);
 
     if (side === 'inscribed') {
-      ctx.fillStyle = '#3C3223';
-      ctx.font = '600 28px "Songti SC", "STSong", serif';
+      ctx.font = '600 62px "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('开', cx, 42);
-      ctx.fillText('元', cx, size - 40);
-      ctx.fillText('通', cx + 76, cy + 1);
-      ctx.fillText('宝', cx - 76, cy + 1);
+
+      const glyphs: Array<{ char: string; x: number; y: number }> = [
+        { char: '乾', x: cx, y: 84 },
+        { char: '隆', x: cx, y: size - 82 },
+        { char: '通', x: cx + 152, y: cy + 2 },
+        { char: '宝', x: cx - 152, y: cy + 2 },
+      ];
+
+      for (const g of glyphs) {
+        // Subtle relief highlight & patina shadow
+        ctx.fillStyle = 'rgba(255,245,220,0.22)';
+        ctx.fillText(g.char, g.x - 1.5, g.y - 1.5);
+        ctx.fillStyle = '#362B1D';
+        ctx.fillText(g.char, g.x, g.y);
+      }
     } else {
-      ctx.beginPath();
-      ctx.arc(cx, cy, 76, -0.5, 0.5);
-      ctx.strokeStyle = 'rgba(60, 50, 35, 0.55)';
-      ctx.lineWidth = 3;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx, cy, 76, Math.PI - 0.5, Math.PI + 0.5);
-      ctx.stroke();
+      drawManchuMarks(ctx, cx, cy, size, 'rgba(255,245,220,0.2)', 10);
+      drawManchuMarks(ctx, cx + 1.5, cy + 1.5, size, '#362B1D', 9);
     }
   }
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+function createCoinBumpTexture(side: CoinFace): THREE.CanvasTexture {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    const cx = size / 2;
+    const cy = size / 2;
+
+    ctx.fillStyle = '#808080';
+    ctx.fillRect(0, 0, size, size);
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, 236, 0, Math.PI * 2);
+    ctx.strokeStyle = '#DCDCDC';
+    ctx.lineWidth = 14;
+    ctx.stroke();
+
+    ctx.strokeStyle = '#DCDCDC';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(cx - 80, cy - 80, 160, 160);
+
+    if (side === 'inscribed') {
+      ctx.fillStyle = '#EAEAEA';
+      ctx.font = '600 62px "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('乾', cx, 84);
+      ctx.fillText('隆', cx, size - 82);
+      ctx.fillText('通', cx + 152, cy + 2);
+      ctx.fillText('宝', cx - 152, cy + 2);
+    } else {
+      drawManchuMarks(ctx, cx, cy, size, '#EAEAEA', 9);
+    }
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
   texture.needsUpdate = true;
   return texture;
 }
@@ -173,7 +307,7 @@ function CameraRig({ bottomInsetPx = 0 }: { bottomInsetPx?: number }) {
     const right = new THREE.Vector3().crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize();
     const camUp = new THREE.Vector3().crossVectors(right, forward).normalize();
 
-    const baseTarget = new THREE.Vector3(0, 0.06, 0.22);
+    const baseTarget = new THREE.Vector3(0, 0.08, 0.28);
     const aspect = Math.max(size.width, 1) / Math.max(size.height, 1);
     const fov = camera instanceof THREE.PerspectiveCamera ? camera.fov : 36;
     const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(fov / 2));
@@ -181,11 +315,11 @@ function CameraRig({ bottomInsetPx = 0 }: { bottomInsetPx?: number }) {
     const margin = 1.12;
     const u = (1 - insetFrac) / margin;
 
-    const xs = [-1.95, 1.95];
-    const ys = [0, 1.45];
-    const zs = [-1.3, 2.05];
+    const xs = [-2.0, 2.0];
+    const ys = [0, 1.65];
+    const zs = [-1.4, 2.15];
 
-    let D = 4.5;
+    let D = 4.6;
     for (const x of xs) {
       for (const y of ys) {
         for (const z of zs) {
@@ -232,26 +366,32 @@ function CoinsRig({
     const bodyGeom = createCoinGeometry();
     const topFaceGeom = createSquareRingFaceGeometry(true);
     const botFaceGeom = createSquareRingFaceGeometry(false);
-    const shadowGeom = new THREE.CircleGeometry(0.78, 32);
+    const shadowGeom = new THREE.CircleGeometry(0.74, 32);
     shadowGeom.rotateX(-Math.PI / 2);
 
     const inscribedTex = createCoinTexture('inscribed');
     const reverseTex = createCoinTexture('reverse');
+    const inscribedBump = createCoinBumpTexture('inscribed');
+    const reverseBump = createCoinBumpTexture('reverse');
     const shadowTex = createShadowTexture();
 
     const bodyMat = new THREE.MeshStandardMaterial({
       color: '#8A7A5C',
-      roughness: 0.58,
+      roughness: 0.56,
       metalness: 0.72,
     });
     const topMat = new THREE.MeshStandardMaterial({
       map: inscribedTex,
-      roughness: 0.54,
+      bumpMap: inscribedBump,
+      bumpScale: 0.018,
+      roughness: 0.52,
       metalness: 0.68,
     });
     const botMat = new THREE.MeshStandardMaterial({
       map: reverseTex,
-      roughness: 0.58,
+      bumpMap: reverseBump,
+      bumpScale: 0.018,
+      roughness: 0.56,
       metalness: 0.65,
     });
     const shadowMats = [0, 1, 2].map(
@@ -271,6 +411,8 @@ function CoinsRig({
       shadowGeom,
       inscribedTex,
       reverseTex,
+      inscribedBump,
+      reverseBump,
       shadowTex,
       bodyMat,
       topMat,
@@ -287,6 +429,8 @@ function CoinsRig({
       assets.shadowGeom.dispose();
       assets.inscribedTex.dispose();
       assets.reverseTex.dispose();
+      assets.inscribedBump.dispose();
+      assets.reverseBump.dispose();
       assets.shadowTex.dispose();
       assets.bodyMat.dispose();
       assets.topMat.dispose();
@@ -317,7 +461,7 @@ function CoinsRig({
       const rest = REST_POSITIONS[i];
       const cluster = CLUSTER_POSITIONS[i];
       const targetRotX = activeFaces[i] === 'inscribed' ? Math.PI * 6 : Math.PI * 7;
-      const baseYaw = i === 0 ? -0.35 : i === 1 ? 0.42 : 0.12;
+      const baseYaw = i === 0 ? -0.32 : i === 1 ? 0.38 : 0.1;
 
       if (phase === 'idle') {
         const floatY = rest[1] + Math.sin(now * 1.4 + i * 1.9) * 0.012;
@@ -329,44 +473,49 @@ function CoinsRig({
         );
       } else if (phase === 'holding') {
         const t = Math.min(1, holdProgress);
-        const jitterAmp = (0.015 + 0.042 * t) * (holdArmed ? 1.25 : 1);
+        const jitterAmp = (0.012 + 0.032 * t) * (holdArmed ? 1.2 : 1);
         const jx = Math.sin(now * 34 + i * 2.4) * jitterAmp;
         const jz = Math.cos(now * 29 + i * 1.7) * jitterAmp;
         const tx = THREE.MathUtils.lerp(rest[0], cluster[0], t) + jx;
-        const ty = THREE.MathUtils.lerp(rest[1], cluster[1] + 0.14 * t, t);
+        const ty = Math.max(0.25, THREE.MathUtils.lerp(rest[1], cluster[1] + 0.12 * t, t));
         const tz = THREE.MathUtils.lerp(rest[2], cluster[2], t) + jz;
 
         coin.position.lerp(new THREE.Vector3(tx, ty, tz), 0.25);
         coin.rotation.set(
-          Math.sin(now * 16 + i) * 0.24 * t,
+          Math.sin(now * 16 + i) * 0.2 * t,
           baseYaw + now * (0.8 + t * 2.5),
-          Math.cos(now * 18 + i) * 0.22 * t,
+          Math.cos(now * 18 + i) * 0.18 * t,
         );
       } else {
         const elapsed = throwStartRef.current !== null ? Math.max(0, now - throwStartRef.current) : 2;
         const stagger = i * 0.055;
         const u = Math.max(0, elapsed - stagger);
 
-        let y = rest[1];
+        let arcY = rest[1];
         let zArc = 0;
         let rotProgress = 1;
         let tiltZ = 0;
 
         if (u < 0.62) {
           const p = u / 0.62;
-          y = rest[1] + Math.sin(p * Math.PI) * (1.12 + i * 0.08);
-          zArc = Math.sin(p * Math.PI) * 0.6;
+          arcY = rest[1] + Math.sin(p * Math.PI) * (1.16 + i * 0.08);
+          zArc = Math.sin(p * Math.PI) * 0.48;
           rotProgress = Math.min(1, p * 1.05);
-          tiltZ = Math.sin(p * Math.PI * 3 + i) * 0.55;
+          tiltZ = Math.sin(p * Math.PI * 3 + i) * 0.45;
         } else if (u < 0.90) {
           const p = (u - 0.62) / 0.28;
-          y = rest[1] + Math.sin(p * Math.PI) * 0.24;
+          arcY = rest[1] + Math.sin(p * Math.PI) * 0.22;
           rotProgress = 1;
-          tiltZ = Math.sin(p * Math.PI) * (i === 1 ? -0.18 : 0.16);
+          tiltZ = Math.sin(p * Math.PI) * (i === 1 ? -0.14 : 0.12);
         } else if (u < 1.12) {
           const p = (u - 0.90) / 0.22;
-          y = rest[1] + Math.sin(p * Math.PI) * 0.05;
+          arcY = rest[1] + Math.sin(p * Math.PI) * 0.04;
         }
+
+        const rotX = THREE.MathUtils.lerp(0.2, targetRotX, rotProgress);
+        const minFloorY =
+          0.06 + 0.72 * Math.abs(Math.sin(rotX)) + 0.72 * Math.abs(Math.sin(tiltZ)) * 0.4;
+        const y = Math.max(arcY, minFloorY);
 
         const flyLerp = u < 0.62 ? Math.min(1, u / 0.62) : 1;
         const px = THREE.MathUtils.lerp(cluster[0], rest[0], flyLerp);
@@ -374,7 +523,7 @@ function CoinsRig({
 
         coin.position.set(px, y, pz);
         coin.rotation.set(
-          THREE.MathUtils.lerp(0.2, targetRotX, rotProgress),
+          rotX,
           baseYaw + (1 - flyLerp) * (i % 2 === 0 ? 1.8 : -1.6),
           tiltZ,
         );
@@ -406,8 +555,8 @@ function CoinsRig({
             position={REST_POSITIONS[idx]}
           >
             <mesh geometry={assets.bodyGeom} material={assets.bodyMat} />
-            <mesh position={[0, 0.056, 0]} geometry={assets.topFaceGeom} material={assets.topMat} />
-            <mesh position={[0, -0.056, 0]} geometry={assets.botFaceGeom} material={assets.botMat} />
+            <mesh position={[0, 0.055, 0]} geometry={assets.topFaceGeom} material={assets.topMat} />
+            <mesh position={[0, -0.055, 0]} geometry={assets.botFaceGeom} material={assets.botMat} />
           </group>
           <mesh
             ref={(el) => {
@@ -431,9 +580,9 @@ function CoinsVectorFallback({
   bottomInsetPx?: number;
 }) {
   const coords = [
-    { cx: 108, cy: 96 },
-    { cx: 212, cy: 96 },
-    { cx: 160, cy: 158 },
+    { cx: 100, cy: 96 },
+    { cx: 220, cy: 96 },
+    { cx: 160, cy: 164 },
   ];
   return (
     <div
@@ -448,9 +597,43 @@ function CoinsVectorFallback({
       >
         {coords.map((pt, i) => (
           <g key={i} transform={`translate(${pt.cx}, ${pt.cy})`}>
-            <circle r="28" fill={faces[i] === 'inscribed' ? '#8A7A5C' : '#7B6D52'} stroke="#6E6047" strokeWidth="1.5" />
-            <circle r="23" fill="none" stroke="rgba(255,248,232,0.22)" strokeWidth="0.8" />
-            <rect x="-7" y="-7" width="14" height="14" rx="1" fill="#F2F0E8" stroke="#6E6047" strokeWidth="1.2" />
+            <circle
+              r="30"
+              fill={faces[i] === 'inscribed' ? '#8A7A5C' : '#7B6D52'}
+              stroke="#534733"
+              strokeWidth="1.6"
+            />
+            <circle r="25" fill="none" stroke="rgba(255,248,232,0.2)" strokeWidth="0.8" />
+            {faces[i] === 'inscribed' ? (
+              <g
+                fill="#362B1D"
+                fontSize="8"
+                fontWeight="600"
+                fontFamily="Songti SC, STSong, serif"
+                textAnchor="middle"
+                dominantBaseline="central"
+              >
+                <text x="0" y="-16">乾</text>
+                <text x="0" y="16">隆</text>
+                <text x="16" y="0">通</text>
+                <text x="-16" y="0">宝</text>
+              </g>
+            ) : (
+              <g stroke="#362B1D" strokeWidth="1.4" strokeLinecap="round" fill="none">
+                <path d="M-16 -7 C-14 -10 -12 -6 -16 -3 L-16 9 M-16 0 C-21 0 -21 6 -16 6" />
+                <path d="M16 -7 C14 -10 12 -6 16 -3 L16 9 M16 -1 C21 -1 21 5 16 5" />
+              </g>
+            )}
+            <rect
+              x="-8"
+              y="-8"
+              width="16"
+              height="16"
+              rx="1"
+              fill="#F2F0E8"
+              stroke="#534733"
+              strokeWidth="1.4"
+            />
           </g>
         ))}
       </svg>
@@ -458,7 +641,7 @@ function CoinsVectorFallback({
   );
 }
 
-/** Three.js / R3F 3D matte bronze square-holed coins with hold-tension & toss physics. */
+/** Three.js / R3F 3D matte bronze square-holed coins (乾隆通宝 & Manchu reverse) with non-clipping toss physics. */
 export function BronzeCoinsStage({
   phase,
   holdProgress,

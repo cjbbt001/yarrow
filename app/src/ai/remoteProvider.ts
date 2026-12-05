@@ -1,6 +1,6 @@
 import { mockProvider } from './mockProvider';
 import { buildSystemPrompt } from './prompts';
-import type { AIContext, AIMessage, AIProvider } from './types';
+import type { AIContext, AIMessage, AIProvider, AIProviderOptions } from './types';
 
 function extractDelta(rawPayload: string): string | null {
   try {
@@ -26,6 +26,7 @@ export const remoteProvider: AIProvider = {
     ctx: AIContext,
     history: AIMessage[],
     signal?: AbortSignal,
+    options?: AIProviderOptions,
   ): AsyncIterable<string> {
     const response = await fetch('/api/ai/follow-up', {
       method: 'POST',
@@ -39,7 +40,8 @@ export const remoteProvider: AIProvider = {
     });
 
     if (response.status === 503) {
-      yield* mockProvider.followUp(ctx, history, signal);
+      options?.onFallback?.();
+      yield* mockProvider.followUp(ctx, history, signal, options);
       return;
     }
 

@@ -142,6 +142,15 @@ export interface UiCopy {
     followUpError: string;
     followUpLimitNotice: string;
     followUpNewCastBtn: string;
+    aiPanelLabel: string;
+    aiPanelTitle: string;
+    aiPanelSubtitle: string;
+    aiGenerateBtn: string;
+    aiRegenerateBtn: string;
+    aiLiveBadge: string;
+    aiLocalBadge: string;
+    aiPromptIntro: string;
+    schools: Record<'zhuxi' | 'najia' | 'meihua' | 'modern', { name: string; tag: string }>;
   };
   journal: {
     archiveLabel: string;
@@ -170,6 +179,12 @@ export interface UiCopy {
     emptyTitle: string;
     emptyDesc: string;
     emptyCta: string;
+    calendarLabel: string;
+    calendarWeekdays: string[];
+    calendarPrevMonth: string;
+    calendarNextMonth: string;
+    calendarClearFilter: string;
+    calendarDaySummary: (dateKey: string, count: number) => string;
   };
   library: {
     referenceLabel: string;
@@ -435,6 +450,21 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       followUpLimitNotice:
         'This reflection session has reached its 10-turn limit. Start a new cast to explore a fresh question.',
       followUpNewCastBtn: 'Start a New Cast',
+      aiPanelLabel: 'AI Interpretation',
+      aiPanelTitle: 'Choose a Lens & Interpret',
+      aiPanelSubtitle: 'Select a classical or modern framework to structure the reading.',
+      aiGenerateBtn: 'Generate AI Reading',
+      aiRegenerateBtn: 'Regenerate',
+      aiLiveBadge: 'Live AI',
+      aiLocalBadge: 'Local Synthesis · Set AI_API_KEY in Netlify for live LLM',
+      aiPromptIntro:
+        'Tap a school above to inspect its classical rule frame, then generate a reading or open follow-up questions.',
+      schools: {
+        zhuxi: { name: 'Zhu Xi Method', tag: '0–6 line rules' },
+        najia: { name: 'Jing Fang Na Jia', tag: 'Stem & trigrams' },
+        meihua: { name: 'Meihua Yi Shu', tag: 'Ti–Yong elements' },
+        modern: { name: 'Modern Mirror', tag: 'Action & timing' },
+      },
     },
     journal: {
       archiveLabel: 'Reflection Archive',
@@ -465,6 +495,12 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       emptyTitle: 'Your mirror starts blank',
       emptyDesc: 'Readings you save—and Echo check-ins you schedule for 7 or 30 days—appear here.',
       emptyCta: 'Start Your First Cast',
+      calendarLabel: 'Hexagram Calendar',
+      calendarWeekdays: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
+      calendarPrevMonth: 'Previous month',
+      calendarNextMonth: 'Next month',
+      calendarClearFilter: 'Show all',
+      calendarDaySummary: (dateKey, count) => `${dateKey} · ${count} cast(s)`,
     },
     library: {
       referenceLabel: 'Reference',
@@ -722,7 +758,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       holdArmed: '松手落卦',
       keepHolding: '继续按住…',
       holdYarrow: '按住蓍草分堆',
-      holdCoins: '按住竹筒摇动',
+      holdCoins: '按住摇动',
       manualTapHint: '轻点每枚铜钱切换正反面',
       recordLine: '记录此爻',
       coinInscribed: '有字面 (2)',
@@ -785,6 +821,20 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       followUpError: '回复生成中断，请稍后重试。',
       followUpLimitNotice: '本次追问已达 10 轮上限，如需继续探讨，请开启新的起卦提问。',
       followUpNewCastBtn: '开启新问题',
+      aiPanelLabel: 'AI 解卦',
+      aiPanelTitle: '选择流派 · 深化解卦',
+      aiPanelSubtitle: '先选传统或现代解卦法，再按此法生成完整推演或继续追问。',
+      aiGenerateBtn: '按此法生成 AI 解卦',
+      aiRegenerateBtn: '重新推演',
+      aiLiveBadge: '在线 AI 实时生成',
+      aiLocalBadge: '本地流派推演 · 填 AI_API_KEY 后启用在线模型',
+      aiPromptIntro: '上方可实时切换流派查看推演规则，点击下方按钮生成该流派完整解卦。',
+      schools: {
+        zhuxi: { name: '朱熹筮法', tag: '传统断爻' },
+        najia: { name: '京房纳甲', tag: '日辰五行' },
+        meihua: { name: '梅花易数', tag: '体用生克' },
+        modern: { name: '现代理性', tag: '行动与边界' },
+      },
     },
     journal: {
       archiveLabel: '决策与情绪档案',
@@ -815,6 +865,12 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       emptyTitle: '手记尚为空白',
       emptyDesc: '你保存的每一次起卦，以及设定的 7 天或 30 天 Echo 回访，都会静静留在这里。',
       emptyCta: '开始第一次起卦',
+      calendarLabel: '日历卦象图',
+      calendarWeekdays: ['日', '一', '二', '三', '四', '五', '六'],
+      calendarPrevMonth: '上个月',
+      calendarNextMonth: '下个月',
+      calendarClearFilter: '查看全部',
+      calendarDaySummary: (dateKey, count) => `${dateKey} · 当日 ${count} 条记录`,
     },
     library: {
       referenceLabel: '典籍索引',

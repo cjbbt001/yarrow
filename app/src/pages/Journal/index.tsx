@@ -1,6 +1,8 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { HexagramGlyph } from '../../components/hexagram';
+import { HexagramCalendar } from '../../components/journal/HexagramCalendar';
+import { toLocalDateKey } from '../../store/journalCalendar';
 import { Button, Card, Gate, Tag } from '../../components/ui';
 import { getHexagramById } from '../../engine';
 import { localizeEnergyTag, useT } from '../../i18n';
@@ -16,6 +18,15 @@ function formatShortDate(iso: string, locale: 'en' | 'zh'): string {
 export function JournalPage() {
   const { t, locale } = useT();
   const journal = useAppStore((s) => s.journal);
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+
+  const visibleJournal = useMemo(() => {
+    if (!selectedDate) return journal;
+    return journal.filter((r) => {
+      const parsed = new Date(r.createdAt);
+      return !Number.isNaN(parsed.getTime()) && toLocalDateKey(parsed) === selectedDate;
+    });
+  }, [journal, selectedDate]);
 
   const cycleSummary = useMemo(() => {
     const cutoff = Date.now() - 30 * 86_400_000;
@@ -47,6 +58,27 @@ export function JournalPage() {
         <p className="type-label text-ink-2">{t.journal.archiveLabel}</p>
         <h1 className="type-display">{t.journal.title}</h1>
       </div>
+
+      <HexagramCalendar
+        journal={journal}
+        selectedDate={selectedDate}
+        onSelectDate={setSelectedDate}
+      />
+
+      {selectedDate && (
+        <div className="flex items-center justify-between border-b border-line pb-2">
+          <span className="type-label text-cinnabar">
+            {t.journal.calendarDaySummary(selectedDate, visibleJournal.length)}
+          </span>
+          <button
+            type="button"
+            onClick={() => setSelectedDate(null)}
+            className="type-label inline-flex min-h-[44px] items-center px-2 text-ink-2 underline underline-offset-4 hover:text-ink"
+          >
+            {t.journal.calendarClearFilter}
+          </button>
+        </div>
+      )}
 
       {cycleSummary && (
         <Card surface="paper-2" className="space-y-3">
@@ -89,7 +121,7 @@ export function JournalPage() {
         </Card>
       ) : (
         <div className="space-y-3">
-          {journal.map((record) => {
+          {visibleJournal.map((record) => {
             const primary = getHexagramById(record.primaryHexagramId);
             const relating = record.relatingHexagramId
               ? getHexagramById(record.relatingHexagramId)

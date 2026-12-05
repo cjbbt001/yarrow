@@ -79,28 +79,28 @@ export function Coin({
         />
 
         {face === 'inscribed' ? (
-          /* Minimalist 4 abstract character strokes around the square hole */
-          <g stroke="var(--ink)" strokeWidth="1.4" strokeLinecap="round" opacity="0.88">
-            {/* Top */}
-            <path d="M20.5 10.5 H27.5 M24 9.5 V13" />
-            {/* Bottom */}
-            <path d="M20 35.5 H28 M22 38 H26" />
-            {/* Left */}
-            <path d="M10.5 20.5 V27.5 M9 24 H13" />
-            {/* Right */}
-            <path d="M35.5 21 V27 M38 20.5 L35.5 24 L38 27.5" />
+          /* 乾隆通宝 traditional vertical-first inscriptions */
+          <g
+            fill="var(--ink)"
+            fontSize="6.5"
+            fontWeight="600"
+            fontFamily="Songti SC, STSong, serif"
+            textAnchor="middle"
+            dominantBaseline="central"
+            opacity="0.9"
+          >
+            <text x="24" y="11.5">乾</text>
+            <text x="24" y="36.5">隆</text>
+            <text x="36.5" y="24">通</text>
+            <text x="11.5" y="24">宝</text>
           </g>
         ) : (
-          /* Clean reverse face with fine concentric ring */
-          <circle
-            cx="24"
-            cy="24"
-            r="13.5"
-            stroke="var(--ink)"
-            strokeWidth="0.9"
-            strokeDasharray="2 2.5"
-            opacity="0.55"
-          />
+          /* Stylized Manchu Boo-Ciowan reverse mint marks */
+          <g stroke="var(--ink)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.82">
+            <path d="M11 16 C12.5 14 14 16 12.5 18 L12.5 31 M12.5 20.5 C8.5 20.5 8.5 25.5 12.5 25.5 M12.5 28.5 L10 32" />
+            <path d="M37 16 C35.5 14 34 16 35.5 18 L35.5 31 M35.5 20.5 C39.5 20.5 39.5 25.5 35.5 25.5 M35.5 28.5 L38 32" />
+            <circle cx="38.5" cy="24.5" r="0.7" fill="var(--ink)" stroke="none" />
+          </g>
         )}
 
         {/* Square center hole cut out in paper color */}

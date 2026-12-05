@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { track } from '../analytics';
+import type { ReadingSchool } from '../ai';
 import {
+  AIReadingPanel,
   ActionAnchors,
   EasternRoots,
   FollowUpSheet,
@@ -26,6 +28,7 @@ export function ReadingPage() {
   const alreadySaved = Boolean(record && journal.some((r) => r.id === record.id));
 
   const [followUpOpen, setFollowUpOpen] = useState(false);
+  const [followUpSchool, setFollowUpSchool] = useState<ReadingSchool>('zhuxi');
   const [echoSheetOpen, setEchoSheetOpen] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
 
@@ -66,6 +69,42 @@ export function ReadingPage() {
 
   return (
     <div className="space-y-8 pb-6">
+      <section className="space-y-2.5 border-b border-line pb-4">
+        <div className="grid grid-cols-2 gap-2.5">
+          <Button
+            variant="secondary"
+            size="md"
+            className="bg-paper"
+            onClick={() => handleSave()}
+          >
+            {alreadySaved ? t.reading.savedInJournal : t.reading.saveToJournal}
+          </Button>
+          <Button
+            variant="secondary"
+            size="md"
+            className="border-cinnabar/40 bg-paper text-cinnabar hover:border-cinnabar"
+            onClick={() => setEchoSheetOpen(true)}
+          >
+            {t.reading.setAnEcho}
+          </Button>
+        </div>
+
+        {(savedNotice || alreadySaved) && (
+          <div className="flex items-center justify-between pt-0.5">
+            <Tag tone="cinnabar">
+              {record.echo ? t.reading.savedEchoScheduled : t.reading.savedLocally}
+            </Tag>
+            <button
+              type="button"
+              onClick={() => navigate(`/journal/${record.id}`)}
+              className="type-label -mr-2 inline-flex min-h-[44px] min-w-[44px] items-center px-2 text-ink underline underline-offset-4"
+            >
+              {t.reading.openInJournal}
+            </button>
+          </div>
+        )}
+      </section>
+
       <ReadingHeader
         hexagram={primary}
         lines={lineValues}
@@ -96,49 +135,19 @@ export function ReadingPage() {
 
       <EasternRoots hexagram={primary} changingLines={record.changingLines} />
 
-      <section className="space-y-3 border-t border-line pt-5">
-        <Button
-          variant="primary"
-          size="lg"
-          onClick={() => setFollowUpOpen(true)}
-        >
-          {t.reading.askFollowUp}
-        </Button>
-
-        <div className="grid grid-cols-2 gap-2.5">
-          <Button
-            variant="secondary"
-            size="md"
-            className="bg-paper"
-            onClick={() => handleSave()}
-          >
-            {alreadySaved ? t.reading.savedInJournal : t.reading.saveToJournal}
-          </Button>
-          <Button
-            variant="secondary"
-            size="md"
-            className="border-cinnabar/40 bg-paper text-cinnabar hover:border-cinnabar"
-            onClick={() => setEchoSheetOpen(true)}
-          >
-            {t.reading.setAnEcho}
-          </Button>
-        </div>
-
-        {(savedNotice || alreadySaved) && (
-          <div className="flex items-center justify-between pt-1">
-            <Tag tone="cinnabar">
-              {record.echo ? t.reading.savedEchoScheduled : t.reading.savedLocally}
-            </Tag>
-            <button
-              type="button"
-              onClick={() => navigate(`/journal/${record.id}`)}
-              className="type-label -mr-2 inline-flex min-h-[44px] min-w-[44px] items-center px-2 text-ink underline underline-offset-4"
-            >
-              {t.reading.openInJournal}
-            </button>
-          </div>
-        )}
-      </section>
+      <AIReadingPanel
+        hexagramId={primary.base.id}
+        hexagramName={`${primary.base.id} ${
+          locale === 'zh' ? primary.base.chineseName : primary.base.pinyin
+        }`}
+        relatingId={relating?.base.id}
+        changingLines={record.changingLines}
+        question={record.question}
+        onOpenFollowUp={(selected) => {
+          setFollowUpSchool(selected);
+          setFollowUpOpen(true);
+        }}
+      />
 
       <FollowUpSheet
         open={followUpOpen}
@@ -150,6 +159,7 @@ export function ReadingPage() {
         relatingId={relating?.base.id}
         changingLines={record.changingLines}
         question={record.question}
+        school={followUpSchool}
       />
 
       <Sheet

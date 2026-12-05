@@ -131,11 +131,11 @@ export default async function handler(
 
   const baseUrl = getEnv('AI_BASE_URL')?.trim() || 'https://api.deepseek.com';
   const model = getEnv('AI_MODEL')?.trim() || 'deepseek-chat';
-  const parsedMaxTokens = Number(getEnv('AI_MAX_TOKENS') ?? 600);
+  const parsedMaxTokens = Number(getEnv('AI_MAX_TOKENS') ?? 900);
   const maxTokens =
     Number.isFinite(parsedMaxTokens) && parsedMaxTokens > 0
       ? Math.min(2000, Math.floor(parsedMaxTokens))
-      : 600;
+      : 900;
 
   const upstreamRes = await fetch(buildCompletionsUrl(baseUrl), {
     method: 'POST',

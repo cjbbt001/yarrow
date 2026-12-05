@@ -1,6 +1,7 @@
 import { getFollowUpScript } from '../engine';
 import { GENERIC_CUSTOM_REPLY_ZH, localizeFollowUp } from '../i18n';
-import type { AIContext, AIMessage, AIProvider } from './types';
+import { buildSchoolFallbackReading } from './schools';
+import type { AIContext, AIMessage, AIProvider, AIProviderOptions } from './types';
 
 const GENERIC_CUSTOM_REPLY_EN =
   'Hold the next 72 hours lightly. Separate what is genuinely within your hands today—your attention, preparation, and honesty—from external timing you cannot rush.';
@@ -35,6 +36,10 @@ function waitWithAbort(ms: number, signal?: AbortSignal): Promise<void> {
 }
 
 function resolveReply(ctx: AIContext, history: AIMessage[]): string {
+  if (ctx.mode === 'interpret') {
+    return buildSchoolFallbackReading(ctx);
+  }
+
   const latestUser = [...history]
     .reverse()
     .find((m) => m.role === 'user')
@@ -67,6 +72,7 @@ export function createMockProvider(options?: { chunkDelayMs?: number }): AIProvi
       ctx: AIContext,
       history: AIMessage[],
       signal?: AbortSignal,
+      _options?: AIProviderOptions,
     ): AsyncIterable<string> {
       if (signal?.aborted) {
         throw makeAbortError();

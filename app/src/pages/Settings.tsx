@@ -250,9 +250,23 @@ export function SettingsPage() {
         </button>
       </section>
 
-      <p className="border-t border-line pt-5 text-[11px] leading-relaxed text-ink-3">
-        {t.common.disclaimer}
-      </p>
+      <div className="space-y-2 border-t border-line pt-5">
+        <p className="text-[11px] leading-relaxed text-ink-3">{t.common.disclaimer}</p>
+        <div className="flex items-center gap-5">
+          <Link
+            to="/privacy"
+            className="type-label inline-flex min-h-[44px] items-center text-ink-2 underline underline-offset-4 hover:text-ink"
+          >
+            {t.header.privacy}
+          </Link>
+          <Link
+            to="/terms"
+            className="type-label inline-flex min-h-[44px] items-center text-ink-2 underline underline-offset-4 hover:text-ink"
+          >
+            {t.header.terms}
+          </Link>
+        </div>
+      </div>
 
       <Sheet
         open={Boolean(pendingImport)}

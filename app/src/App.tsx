@@ -7,8 +7,10 @@ import { JournalDetailPage } from './pages/Journal/Detail';
 import { LibraryPage } from './pages/Library';
 import { LibraryDetailPage } from './pages/Library/Detail';
 import { OnboardingPage } from './pages/Onboarding';
+import { PrivacyPage } from './pages/Privacy';
 import { ReadingPage } from './pages/Reading';
 import { SettingsPage } from './pages/Settings';
+import { TermsPage } from './pages/Terms';
 import { TodayPage } from './pages/Today';
 import { useAppStore } from './store/useAppStore';
 
@@ -44,6 +46,8 @@ export function App() {
             <Route path="/chart" element={<ChartPage />} />
             <Route path="/onboarding" element={<OnboardingPage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
             <Route path="/showcase" element={<ShowcasePage />} />
             <Route path="*" element={<Navigate to="/today" replace />} />
           </Routes>

@@ -107,6 +107,24 @@ export function ShowcasePage() {
           />
         </section>
       </main>
+
+      <footer className="mx-auto flex w-full max-w-[1440px] items-center justify-between border-t border-line px-6 py-2 text-xs text-ink-3 lg:px-12">
+        <span>Yarrow — A Calm Mirror</span>
+        <div className="flex items-center gap-6">
+          <Link
+            to="/privacy"
+            className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink"
+          >
+            {t.header.privacy}
+          </Link>
+          <Link
+            to="/terms"
+            className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink"
+          >
+            {t.header.terms}
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }

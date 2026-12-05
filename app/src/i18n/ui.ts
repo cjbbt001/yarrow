@@ -41,6 +41,8 @@ export interface UiCopy {
     hexagram: string;
     chart: string;
     settings: string;
+    privacy: string;
+    terms: string;
     brand: string;
     goBack: string;
   };
@@ -275,6 +277,15 @@ export interface UiCopy {
     stageCaption: string;
     strip: Array<{ key: string; val: string }>;
   };
+  legal: {
+    updatedLabel: string;
+    privacyLabel: string;
+    privacyTitle: string;
+    privacySections: Array<{ heading: string; body: string }>;
+    termsLabel: string;
+    termsTitle: string;
+    termsSections: Array<{ heading: string; body: string }>;
+  };
 }
 
 export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
@@ -322,6 +333,8 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       hexagram: 'Hexagram',
       chart: 'Chart',
       settings: 'Settings',
+      privacy: 'Privacy',
+      terms: 'Terms',
       brand: 'Yarrow',
       goBack: 'Go back',
     },
@@ -591,6 +604,41 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
         { key: '03 · ECHO', val: 'Return in 7 or 30 days' },
       ],
     },
+    legal: {
+      updatedLabel: 'Last updated · Dec 2026',
+      privacyLabel: 'Privacy Policy',
+      privacyTitle: 'Your Mirror Stays Local',
+      privacySections: [
+        {
+          heading: '1. Local-First Storage',
+          body: 'By default, all readings, journal entries, Echo check-ins, preferences, and optional birth profile data are stored solely on your own device using browser local storage. No account registration is required, and you can export or erase your data at any time from Settings.',
+        },
+        {
+          heading: '2. AI Follow-up Conversations',
+          body: 'When live AI follow-up is enabled in remote mode and you submit a follow-up question, your question text and relevant hexagram context are sent through our serverless proxy to the configured third-party language model provider (by default, DeepSeek) solely to generate your reply. In offline or local mock mode, nothing is sent over the network.',
+        },
+        {
+          heading: '3. Cookie-Free Analytics',
+          body: 'If analytics are enabled on a hosted deployment, Yarrow uses privacy-first, cookie-free analytics (Plausible) that records aggregate interaction counts without setting cookies, fingerprinting browsers, or collecting personal data.',
+        },
+      ],
+      termsLabel: 'Terms of Use',
+      termsTitle: 'Calm Reflection Terms',
+      termsSections: [
+        {
+          heading: '1. Reflective Purpose Only',
+          body: 'Yarrow draws from the classical I Ching (Book of Changes) and traditional Chinese calendar traditions as a mirror for personal reflection and decision clarity. It is not a substitute for professional medical, legal, financial, or psychological advice.',
+        },
+        {
+          heading: '2. Local Data & Backups',
+          body: 'Because your journal is stored locally on your device by default, clearing browser site data permanently removes unexported records. Please use the JSON export tool in Settings if you wish to keep periodic backups.',
+        },
+        {
+          heading: '3. Fair & Calm Use',
+          body: 'Automated scraping, abuse, or excessive automated requests to hosted AI proxy endpoints may be rate-limited or blocked to preserve reliable access for all readers.',
+        },
+      ],
+    },
   },
 
   zh: {
@@ -636,6 +684,8 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       hexagram: '卦象详情',
       chart: '命盘',
       settings: '设置',
+      privacy: '隐私政策',
+      terms: '使用条款',
       brand: 'Yarrow',
       goBack: '返回',
     },
@@ -900,6 +950,41 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
         { key: '01 · 起卦', val: '三枚方孔古铜钱' },
         { key: '02 · 照见', val: '六十四卦 · 双语对照' },
         { key: '03 · 回响', val: '七日或三十日复盘' },
+      ],
+    },
+    legal: {
+      updatedLabel: '最近更新 · 2026 年 12 月',
+      privacyLabel: '隐私政策',
+      privacyTitle: '你的镜子默认只留在本地',
+      privacySections: [
+        {
+          heading: '1. 默认本地存储',
+          body: '在默认情况下，你的所有起卦记录、手记、Echo 回访、偏好设置与可选的出生历法数据均仅保存在你当前设备的浏览器本地存储（localStorage）中。无需注册账号，你可随时在「设置」中导出 JSON 备份或一键重置全部本地数据。',
+        },
+        {
+          heading: '2. 启用 AI 追问时的数据说明',
+          body: '仅当站点启用了在线 AI 追问（remote 模式）且你主动发送追问时，你输入的问题文本及当前卦象上下文会经由服务端代理发送至所配置的第三方模型服务商（默认为 DeepSeek），用于流式生成回复。在本地 Mock 或离线模式下，不会有任何提问数据离开你的设备。',
+        },
+        {
+          heading: '3. 无 Cookie 匿名统计',
+          body: '若部署环境启用了访问统计，Yarrow 采用不使用 Cookie 的匿名统计服务（Plausible），仅统计页面与核心流程的聚合计数，不写入跟踪 Cookie，不识别个人身份。',
+        },
+      ],
+      termsLabel: '使用条款',
+      termsTitle: '温和自省 · 使用约定',
+      termsSections: [
+        {
+          heading: '1. 仅作自我反思工具',
+          body: 'Yarrow 结合《周易》公有领域文献与传统干支历法，旨在陪伴使用者梳理思绪与节奏。本应用任何内容均不构成医疗、法律、财务或心理专业建议。',
+        },
+        {
+          heading: '2. 本地数据自行备份',
+          body: '由于数据默认仅保存在本地设备，清理浏览器缓存或卸载应用可能导致未导出的手记丢失。重要记录请定期使用「设置 → 导出数据（JSON）」保存备份。',
+        },
+        {
+          heading: '3. 合理使用',
+          body: '为保障所有使用者的访问体验，针对在线 AI 追问代理接口的高频自动化请求或滥用行为可能会触发速率限制。',
+        },
       ],
     },
   },

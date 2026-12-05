@@ -68,6 +68,8 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (pathname.startsWith('/library/')) return { title: t.header.hexagram, showBack: true };
     if (pathname.startsWith('/chart')) return { title: t.header.chart, showBack: false };
     if (pathname.startsWith('/settings')) return { title: t.header.settings, showBack: true };
+    if (pathname.startsWith('/privacy')) return { title: t.header.privacy, showBack: true };
+    if (pathname.startsWith('/terms')) return { title: t.header.terms, showBack: true };
     return { title: t.header.brand, showBack: false };
   };
 
@@ -161,6 +163,24 @@ export function AppShell({ children }: { children: ReactNode }) {
         {!isOnboarding && <TabBar />}
         <PwaUpdateToast />
       </div>
+
+      <footer className="hidden mx-auto max-w-[1200px] items-center justify-between px-8 pb-6 text-xs text-ink-3 lg:flex">
+        <span>Yarrow — A Calm Mirror</span>
+        <div className="flex items-center gap-6">
+          <Link
+            to="/privacy"
+            className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink"
+          >
+            {t.header.privacy}
+          </Link>
+          <Link
+            to="/terms"
+            className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink"
+          >
+            {t.header.terms}
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }

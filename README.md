@@ -43,6 +43,20 @@ AI_MODEL=deepseek-chat
 AI_MAX_TOKENS=600
 ```
 
+## Netlify 部署步骤（GitHub 自动部署 + Deploy Previews）
+
+1. 登录 [Netlify](https://app.netlify.com/)，点击 **Add new site → Import an existing project → Deploy with GitHub**。
+2. 在 GitHub 授权页面选择仓库 `cjbbt001/yarrow`（需用户在 Netlify 网页端亲自完成 GitHub 授权）。
+3. 确认构建配置（已由根目录 [`netlify.toml`](./netlify.toml) 自动预填）：
+   - **Base directory**：`app`
+   - **Build command**：`npm run build`
+   - **Publish directory**：`app/dist`
+   - **Functions directory**：`app/netlify/functions`
+4. 在 **Site configuration → Build & deploy → Continuous deployment** 中开启 **Deploy Previews**（PR 自动生成预览链接）。
+5. 可选环境变量（**Site configuration → Environment variables**）：
+   - 接入真实 AI 追问：`VITE_AI_MODE=remote`、`AI_API_KEY=<你的 Key>`（可选 `AI_BASE_URL`、`AI_MODEL`）。
+   - 开启匿名统计：`VITE_PLAUSIBLE_DOMAIN=<你的域名>`。
+
 ## 当前进度
 
 - [x] **v1 功能全链路闭环**：Today 干支、Cast 6 爻仪式（铜钱 / 蓍草）、Reading 变卦与 AI 追问、Journal & Echo 回访、Library 64 卦检索、Chart 八字/紫微排盘、全站 `EN / 中文` 实时切换

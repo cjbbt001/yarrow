@@ -18,11 +18,8 @@ export interface UiCopy {
     brand: string;
     goBack: string;
   };
-  paywall: {
-    plus: string;
-    deeperLayer: string;
-    unlockBtn: string;
-    demoUnlockBtn: string;
+  gate: {
+    unavailable: string;
   };
   today: {
     todaysQi: string;
@@ -78,7 +75,6 @@ export interface UiCopy {
     movingLine: string;
     movingLineNuance: string;
     whereLeads: string;
-    shiftingPaywallNote: string;
     staticLabel: string;
     staticTitle: string;
     staticDesc: string;
@@ -102,7 +98,6 @@ export interface UiCopy {
     echo7Days: string;
     echo30Days: string;
     followUpTitlePrefix: string;
-    followUpPaywallNote: string;
     followUpIntro: string;
     you: string;
     mirror: string;
@@ -114,7 +109,6 @@ export interface UiCopy {
     title: string;
     patternLabel: string;
     patternSummary: (topCount: number, total: number, tag: string) => string;
-    patternPaywallNote: string;
     patternLockedBody: (tag: string) => string;
     echoDue: string;
     echoScheduled: string;
@@ -168,16 +162,8 @@ export interface UiCopy {
     majorStars: string;
     bodyLabel: string;
     blueprintSection: string;
-    blueprintPaywallNote: string;
     blueprintTitle: string;
     blueprintPreviewText: string;
-    tiersLabel: string;
-    freeTier: string;
-    freeDesc: string;
-    plusTier: string;
-    plusDesc: string;
-    blueprintTier: string;
-    blueprintDesc: string;
   };
   onboarding: {
     skip: string;
@@ -257,11 +243,8 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       brand: 'Yarrow',
       goBack: 'Go back',
     },
-    paywall: {
-      plus: 'Plus',
-      deeperLayer: 'Deeper Layer',
-      unlockBtn: 'Unlock with Plus',
-      demoUnlockBtn: 'Demo: Unlock preview',
+    gate: {
+      unavailable: 'This section is currently unavailable.',
     },
     today: {
       todaysQi: 'Today’s Qi',
@@ -317,7 +300,6 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       movingLine: 'Moving Line',
       movingLineNuance: 'Nuance',
       whereLeads: 'Leads',
-      shiftingPaywallNote: 'Unlock full moving-line counsel and how this transition unfolds.',
       staticLabel: 'No Moving Lines · Static Hexagram',
       staticTitle: 'Stable situation — deepen where you stand.',
       staticDesc: 'No lines are turning into a second hexagram. Focus on mastering the posture of',
@@ -341,7 +323,6 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       echo7Days: 'Echo in 7 Days',
       echo30Days: 'Echo in 30 Days',
       followUpTitlePrefix: 'Follow-up',
-      followUpPaywallNote: 'Ask situational follow-ups tailored to your hexagram and moving lines.',
       followUpIntro: 'Select a question below or type your own to unpack how this hexagram applies to your week.',
       you: 'You',
       mirror: 'Mirror',
@@ -354,7 +335,6 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       patternLabel: '30-Day Pattern',
       patternSummary: (topCount, total, tag) =>
         `Your last 30 days: ${topCount} of ${total} casts leaned “${tag}”.`,
-      patternPaywallNote: 'See how your decision posture shifts across career, study, and calm over 30 days.',
       patternLockedBody: (tag) =>
         `Repeated “${tag}” readings tend to appear right before you consolidate scattered commitments. Look back at your due Echo entries before starting a new push.`,
       echoDue: 'Echo Due',
@@ -414,17 +394,9 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       majorStars: 'Major Stars',
       bodyLabel: 'Body',
       blueprintSection: 'Annual & Decadal Rhythm',
-      blueprintPaywallNote: 'Unlock your full Five-Element balance, 10-year Luck Pillars, and annual focus map.',
       blueprintTitle: 'Full Blueprint Report',
       blueprintPreviewText:
         'Your Day Master thrives through intentional pacing in high-pressure seasons: clarify boundaries early and let durable allies carry long-horizon weight.',
-      tiersLabel: 'Membership Tiers (Preview)',
-      freeTier: 'Free',
-      freeDesc: 'Daily Qi, full casting & primary reading',
-      plusTier: 'Plus',
-      plusDesc: 'Moving lines, AI follow-ups & 30-day Echo cycles',
-      blueprintTier: 'Blueprint',
-      blueprintDesc: 'One-time full BaZi + Zi Wei natal report',
     },
     onboarding: {
       skip: 'Skip',
@@ -526,11 +498,8 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       brand: 'Yarrow',
       goBack: '返回',
     },
-    paywall: {
-      plus: 'Plus',
-      deeperLayer: '深度解析层',
-      unlockBtn: '开通 Plus 解锁',
-      demoUnlockBtn: 'Demo：一键预览解锁',
+    gate: {
+      unavailable: '该功能模块暂未开放。',
     },
     today: {
       todaysQi: '今日势能',
@@ -586,7 +555,6 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       movingLine: '动爻 · 第',
       movingLineNuance: '深层拆解',
       whereLeads: '变卦去向',
-      shiftingPaywallNote: '解锁动爻完整建议与后续局势推演。',
       staticLabel: '无动爻 · 静卦',
       staticTitle: '局势暂稳——在你所在的位置深耕。',
       staticDesc: '本卦没有动爻变化，无需急于转向，专注修好当下这一卦的功课：',
@@ -610,7 +578,6 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       echo7Days: '7 天后回访',
       echo30Days: '30 天后回访',
       followUpTitlePrefix: '情境追问',
-      followUpPaywallNote: '围绕当前卦象与动爻，进行针对性多轮追问拆解。',
       followUpIntro: '点击下方推荐追问胶囊，或自由输入你最纠结的细节。',
       you: '你',
       mirror: 'Mirror',
@@ -623,7 +590,6 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       patternLabel: '近 30 天节奏统计',
       patternSummary: (topCount, total, tag) =>
         `近 30 天共起卦 ${total} 次，其中 ${topCount} 次倾向「${tag}」。`,
-      patternPaywallNote: '查看你在学业、职场与情绪议题上的 30 天决策倾向规律。',
       patternLockedBody: (tag) =>
         `当你频繁抽到「${tag}」时，往往处于外在节奏换挡前夕。开启新一轮冲刺前，先回看几条到期的 Echo 记录往往能看清盲区。`,
       echoDue: 'Echo 到期',
@@ -683,17 +649,9 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       majorStars: '主星',
       bodyLabel: '身宫',
       blueprintSection: '流年与大运节奏',
-      blueprintPaywallNote: '解锁完整五行旺衰分析、十年大运及年度重心建议。',
       blueprintTitle: '完整本命蓝图报告',
       blueprintPreviewText:
         '你的日主在节奏偏紧的年份尤其需要主动留白：尽早对齐边界，把长周期的重担交给可靠的同盟一起承担。',
-      tiersLabel: '会员方案预览（静态展示）',
-      freeTier: 'Free',
-      freeDesc: '每日势能、完整起卦与本卦基础解读',
-      plusTier: 'Plus',
-      plusDesc: '动爻变卦精解、AI 追问与 30 天周期复盘',
-      blueprintTier: '单次报告',
-      blueprintDesc: '一次解锁完整八字 + 紫微本命报告',
     },
     onboarding: {
       skip: '跳过',

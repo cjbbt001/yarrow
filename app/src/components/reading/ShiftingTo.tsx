@@ -5,7 +5,7 @@ import { useT } from '../../i18n';
 import { useEffectiveReducedMotion } from '../../store/useAppStore';
 import type { YaoValue } from '../../types';
 import { HexagramGlyph } from '../hexagram';
-import { Card, Paywall, Tag } from '../ui';
+import { Card, Gate, Tag } from '../ui';
 
 export interface ShiftingToProps {
   primary: FullHexagram;
@@ -137,7 +137,7 @@ export function ShiftingTo({
             <p className="type-body text-ink">{primaryHeadline.first}</p>
           </Card>
 
-          <Paywall valueNote={t.reading.shiftingPaywallNote}>
+          <Gate feature="shifting">
             <div className="space-y-3">
               {lineNotes.map((note) => (
                 <div key={note.pos} className="space-y-1">
@@ -164,7 +164,7 @@ export function ShiftingTo({
                 </div>
               )}
             </div>
-          </Paywall>
+          </Gate>
         </div>
       )}
     </section>

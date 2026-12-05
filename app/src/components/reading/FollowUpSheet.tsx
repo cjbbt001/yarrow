@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getFollowUpScript } from '../../engine';
 import { GENERIC_CUSTOM_REPLY_ZH, localizeFollowUp, useT } from '../../i18n';
 import { useEffectiveReducedMotion } from '../../store/useAppStore';
-import { Button, Card, Paywall, Sheet } from '../ui';
+import { Button, Card, Gate, Sheet } from '../ui';
 
 export interface FollowUpSheetProps {
   open: boolean;
@@ -98,7 +98,7 @@ export function FollowUpSheet({
       onClose={onClose}
       title={`${t.reading.followUpTitlePrefix} · ${hexagramName}`}
     >
-      <Paywall valueNote={t.reading.followUpPaywallNote}>
+      <Gate feature="followUp">
         <div className="space-y-4">
           <div className="max-h-[42vh] space-y-3 overflow-y-auto pr-1">
             {messages.length === 0 ? (
@@ -158,7 +158,7 @@ export function FollowUpSheet({
             </Button>
           </form>
         </div>
-      </Paywall>
+      </Gate>
     </Sheet>
   );
 }

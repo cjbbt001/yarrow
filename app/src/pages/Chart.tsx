@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Button, Card, Paywall, Tag } from '../components/ui';
+import { Button, Card, Gate, Tag } from '../components/ui';
 import { computeBazi, computeZiWei } from '../engine';
 import { localizeBazi, localizeElementName, localizeZiWei, useT } from '../i18n';
 import { useAppStore } from '../store/useAppStore';
@@ -239,35 +239,12 @@ export function ChartPage() {
 
       <section className="space-y-3 border-t border-line pt-5">
         <span className="type-label text-ink-2">{t.chart.blueprintSection}</span>
-        <Paywall valueNote={t.chart.blueprintPaywallNote}>
+        <Gate feature="blueprint">
           <div className="space-y-2">
             <p className="type-label text-cinnabar">{t.chart.blueprintTitle}</p>
             <p className="type-body text-ink">{t.chart.blueprintPreviewText}</p>
           </div>
-        </Paywall>
-      </section>
-
-      <section className="space-y-3 border-t border-line pt-5">
-        <span className="type-label text-ink-2">{t.chart.tiersLabel}</span>
-        <div className="grid grid-cols-3 gap-2">
-          <Card surface="paper" className="space-y-1 p-3">
-            <p className="type-label text-ink">{t.chart.freeTier}</p>
-            <p className="font-serif text-lg text-ink">$0</p>
-            <p className="text-[11px] leading-snug text-ink-2">{t.chart.freeDesc}</p>
-          </Card>
-
-          <Card surface="paper-2" className="space-y-1 border-cinnabar/50 p-3">
-            <p className="type-label text-cinnabar">{t.chart.plusTier}</p>
-            <p className="font-serif text-lg text-ink">$9/mo</p>
-            <p className="text-[11px] leading-snug text-ink-2">{t.chart.plusDesc}</p>
-          </Card>
-
-          <Card surface="paper" className="space-y-1 p-3">
-            <p className="type-label text-ink">{t.chart.blueprintTier}</p>
-            <p className="font-serif text-lg text-ink">$19</p>
-            <p className="text-[11px] leading-snug text-ink-2">{t.chart.blueprintDesc}</p>
-          </Card>
-        </div>
+        </Gate>
       </section>
     </div>
   );

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { HexagramGlyph } from '../../components/hexagram';
-import { Card, Paywall, Tag } from '../../components/ui';
+import { Card, Gate, Tag } from '../../components/ui';
 import { getHexagramById } from '../../engine';
 import { localizeEnergyTag, useT } from '../../i18n';
 import { resolveEchoStatus, useAppStore } from '../../store/useAppStore';
@@ -58,13 +58,13 @@ export function JournalPage() {
             {t.journal.patternSummary(cycleSummary.topCount, cycleSummary.total, localizedTag)}
           </p>
 
-          <Paywall valueNote={t.journal.patternPaywallNote}>
+          <Gate feature="patterns">
             <div className="space-y-2">
               <p className="type-body text-ink-2">
                 {t.journal.patternLockedBody(localizedTag)}
               </p>
             </div>
-          </Paywall>
+          </Gate>
         </Card>
       )}
 

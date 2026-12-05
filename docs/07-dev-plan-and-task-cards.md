@@ -1,6 +1,6 @@
 # 开发计划与演进路线图（Dev Roadmap）
 
-> 状态：v1 全功能链路已交付（22 项单测通过、已推 GitHub `cjbbt001/yarrow`），当前聚焦 **v2 视觉系统、Figma 原型与 3D/Shader 体验升级**。
+> 状态：**v3 产品化工程与上线配置已就绪**（已完成 P0–P2 与 P4–P5，48/48 单测与 18/18 E2E 全通过）；下一步为 Netlify 网页端授权部署与 **P3（52 卦内容 4 批扩展）**。
 
 ---
 
@@ -38,3 +38,16 @@
 
 ### V2-4 · 桌面宣传页与最终上线（T13）
 * **目标**：完善宽屏访问体验（`rauno.me` 灵感微交互介绍页 + 无缝切入试玩），构建最终 `app/dist` 拖入 Netlify Drop 部署上线，回填线上链接与录屏。
+
+---
+
+## 三、v3 产品化与上线路线图（P0–P5）
+
+| 阶段 | 包含卡片 | 状态 | 核心交付与验证 |
+| :--- | :--- | :--- | :--- |
+| **P0 · 视觉修复** | P0-1..P0-4 | ✅ 已完成 | 3D 铜钱全舞台自适应相机、移除 `InkFilter` 重写整数 `HexagramGlyph`、建立三端 Playwright 视觉基线 |
+| **P1 · 产品化底座** | P1-1..P1-8 | ✅ 已完成 | 去 Demo/假数据、`Gate` 权益占位、`version: 2` 迁移、空状态与免责声明、手动起卦、JSON 导出导入、`AppErrorBoundary` |
+| **P2 · AI 代理占位** | P2-1..P2-3 | ✅ 已完成 | 流式 `AIProvider`（Mock + Remote 503 自动降级）、`FollowUpSheet` 停止/重试/10 轮上限、Netlify `ai-follow-up.mts` 代理 |
+| **P4 · PWA 与性能** | P4-1..P4-3 | ✅ 已完成 | 离线 PWA + 更新 Toast、安全区/44px 热区/16px 输入、`BrowserRouter` + 懒加载 + AVIF/WebP + 字体裁剪（首屏 JS gzip -70.9%） |
+| **P5 · 正式上线** | P5-1..P5-6 | ✅ 已完成 | `netlify.toml`、双语 `/privacy` 与 `/terms`、OG 分享图/SEO/根路径分流、无 Cookie 统计占位、GitHub Actions CI |
+| **P3 · 内容补全** | P3-1..P3-3 | ⏳ 待执行 | 其余 52 卦 `hexagrams.modern.json` + `contentZh.ts` 分 4 批 × 13 卦起草，附 `REVIEW.md` 对照审核表后更新 `CURATED_IDS` 至 1–64 |

@@ -1,23 +1,27 @@
 # Yarrow — A Calm Mirror
 
-> 一款面向海外 20–45 岁群体的现代易经占卜与决策复盘 Web 应用（Mobile-first + Desktop Showcase）。  
-> **GitHub**：https://github.com/cjbbt001/yarrow
+> 一款面向海外 20–45 岁群体的现代易经占卜与决策复盘 PWA Web 应用（Mobile-first + Desktop Showcase）。  
+> **GitHub**：https://github.com/cjbbt001/yarrow  
+> **线上部署（Netlify）**：完成 GitHub 授权导入后可访问 `https://yarrow.netlify.app/`（可在 Netlify 站点设置中自定义子域）。
 
 ## 目录结构
 
 ```text
+├── .github/workflows/ci.yml          # GitHub Actions CI（单测 + 构建 + Playwright E2E）
 ├── docs/
 │   ├── 01-competitor-research.md     # 竞品与开源库调研
 │   ├── 02-product-direction.md       # 产品定位与核心价值
 │   ├── 03-ia-and-user-flow.md        # 信息架构（5 Tab）与核心流程
 │   ├── 04-prd-and-data-schema.md     # 技术栈、PRD 与数据结构
-│   ├── 05-design-spec.md             # v2 设计规范库（Anthropic 暖纸 × 东方材质 × 3D/Shader）
+│   ├── 05-design-spec.md             # v2/v3 设计规范库（Anthropic 暖纸 × 东方材质 × 3D/Shader）
 │   ├── 06-ai-iteration-log.md        # AI 协作分工与迭代案例记录
-│   ├── 07-dev-plan-and-task-cards.md # v1 归档与 v2 升级路线图
+│   ├── 07-dev-plan-and-task-cards.md # v1/v2 归档与 v3 产品化上线路线图
 │   └── 08-execution-guide.md         # 执行进度与交接记录
-├── app/                              # Vite + React + TS Web 应用源码
-├── design/                           # 视觉参考与多端 QA 截图
+├── app/                              # Vite + React + TS + PWA Web 应用源码与 Netlify Functions
+├── design/                           # 视觉参考与多端 QA 截图（含 v3 P0–P5 视觉基线）
 ├── submission/                       # 最终提交说明与 2 分钟录屏脚本
+├── netlify.toml                      # Netlify 构建、缓存策略与 Serverless Functions 配置
+├── .env.example                      # AI 代理与匿名统计环境变量示例
 └── README.md
 ```
 
@@ -26,9 +30,10 @@
 ```powershell
 cd app
 npm install
-npm run test    # 22 项单元测试（64 卦、10 万次分布、历法、双语校验）
+npm run test    # 48 项单元测试（64 卦、10 万次分布、历法、迁移、手动起卦、导入导出、AI、统计）
 npm run dev     # 本地开发预览
-npm run build   # 构建生产包至 app/dist
+npm run build   # 构建生产包至 app/dist（含 PWA Service Worker 与 Manifest）
+npm run e2e     # Playwright 跨三档视口（390×844 / 412×915 / 1440×900）18 项端到端校验
 ```
 
 ## AI 环境变量（通用 OpenAI 兼容接口，默认 DeepSeek）
@@ -59,9 +64,10 @@ AI_MAX_TOKENS=600
 
 ## 当前进度
 
-- [x] **v1 功能全链路闭环**：Today 干支、Cast 6 爻仪式（铜钱 / 蓍草）、Reading 变卦与 AI 追问、Journal & Echo 回访、Library 64 卦检索、Chart 八字/紫微排盘、全站 `EN / 中文` 实时切换
-- [x] **多端 QA 与开源发布**：22/22 单元测试与生产构建通过，已推送 GitHub
-- [ ] **v2 视觉与体验升级（进行中）**：
-  - [x] 定稿 v2 规范库（Anthropic 编辑排版 × 宣纸/生丝/淡竹质感 × R3F 3D 铜钱/水墨 Shader）并精简文档
-  - [ ] 连接 Figma（TalkToFigma）绘制规范库与核心关键屏原型待确认
-  - [ ] 落地 v2 UI 重构、3D 古铜钱/Shader 动效与桌面端宣传页，并部署 Netlify Drop
+- [x] **v1/v2 核心架构**：Today 干支、Cast 6 爻仪式（R3F 3D 铜钱 / 蓍草 / 水墨 Shader）、Reading 变卦与追问、Journal & Echo 回访、Library 64 卦检索、Chart 八字/紫微排盘、全站 `EN / 中文` 实时切换
+- [x] **v3 · P0 视觉基线与 E2E**：铜钱舞台自适应相机与阴影、整数网格 `HexagramGlyph`、Playwright 390/412/1440 视觉基线
+- [x] **v3 · P1 去 Demo 化与产品化**：清理种子/Demo 开关、空白启动、手动物理起卦录入、Store v2 迁移、JSON 导出导入、全量 JSX 双语化与全局 `AppErrorBoundary`
+- [x] **v3 · P2 通用 AI 代理占位**：前端流式 `AIProvider`（Mock / Remote 503 降级）、`FollowUpSheet` 停止/重试/10 轮上限、Netlify Function 代理骨架与限流校验
+- [x] **v3 · P4 PWA 与性能优化**：`vite-plugin-pwa` 离线缓存与更新提示、全站安全区 / ≥44px 热区 / 16px 输入、`BrowserRouter` + 路由懒加载 + AVIF/WebP + 字体裁剪（首屏 JS gzip -70.9%）
+- [x] **v3 · P5 正式上线就绪**：`netlify.toml` 部署配置、双语 `/privacy` 与 `/terms`、OG/Twitter 分享卡片与 `sitemap.xml`、无 Cookie 统计占位、GitHub Actions CI
+- [ ] **v3 · P3 六十四卦现代转译扩展**：其余 52 卦现代转译与对照审核（待按 4 批 × 13 卦推进）

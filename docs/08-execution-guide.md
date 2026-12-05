@@ -7,7 +7,7 @@
 ## 一、当前所处阶段
 
 * **v1 基线**：已完成并推送至 GitHub（`https://github.com/cjbbt001/yarrow`），具备完整双语（EN / 中文）可运行功能，当前本地预览运行于 `http://localhost:4173/`。
-* **v2 当前焦点（V2-1）**：已升级 `05` 规范库并精简文档；等待连接 **TalkToFigma Channel ID**，在 Figma 中绘制规范库与核心关键屏原型供确认。
+* **v3 产品化（P0 完成）**：已完成 P0-1 铜钱舞台、P0-2 卦象无失真重写、P0-3 全量绘制组件排查、P0-4 Playwright 三档视口视觉基线；基线截图已存至 `design/screenshots/v3/p0/`，待用户确认后进入 P1。
 
 ---
 
@@ -22,3 +22,4 @@
 | 2026-12-04 16:31 | 品牌定名与 GitHub | Neon High | 正式定名 **Yarrow — A Calm Mirror**，推送首个完整版至 `https://github.com/cjbbt001/yarrow` | Commit `ca9958a` |
 | 2026-12-04 16:45 | 双语化支持 | Neon High | 完成全站 `EN / 中文` 实时切换与 64 卦/剧本/干支/命盘双语适配，22/22 单测通过 | `app/src/i18n/`、`app/tests/i18n.test.ts` |
 | 2026-12-04 17:16 | v2 规范整理 | Neon High | 按用户反馈升级 `05` 规范库（Anthropic 暖纸排版 + 克制东方材质 + R3F 3D/Shader 方向）并精简同步 `02/04/07/08/README` | 待接入 Figma TalkToFigma Channel 绘制原型 |
+| 2026-12-05 13:45 | v3 / P0-1..P0-4 | Neon High | 修复铜钱舞台相机适配/阴影/方孔、移除 InkFilter 并以整数 rect 重写 HexagramGlyph（新增 xl）、排查全量绘制组件、建立 390/412/1440 Playwright 视觉基线（22/22 单测、tsc+build、18/18 e2e 全通过） | `design/screenshots/v3/p0/`（待用户确认后进入 P1） |

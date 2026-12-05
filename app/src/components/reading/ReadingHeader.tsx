@@ -45,7 +45,7 @@ export function ReadingHeader({ hexagram, lines, question }: ReadingHeaderProps)
       </div>
 
       <div className="flex justify-center border-y border-line py-5">
-        <HexagramGlyph lines={lines} size="lg" animated={false} />
+        <HexagramGlyph lines={lines} size="lg" animated={false} className="shrink-0" />
       </div>
 
       {modern.curated && modern.reassurance ? (

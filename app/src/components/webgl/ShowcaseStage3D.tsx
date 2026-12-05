@@ -4,10 +4,8 @@ import type { CoinFace, YaoValue } from '../../types';
 import { BronzeCoinsStage } from './BronzeCoinsStage';
 import { InkWashCanvas } from './InkWashCanvas';
 
-const SHOWCASE_LINES: YaoValue[] = [9, 8, 9, 7, 7, 8];
 // Reading bottom-to-top for 49 Ge (101110) with Line 3 moving -> [7, 8, 9, 7, 7, 8]
 const GE_49_LINES: YaoValue[] = [7, 8, 9, 7, 7, 8];
-void SHOWCASE_LINES;
 
 export interface ShowcaseStage3DProps {
   captionText: string;

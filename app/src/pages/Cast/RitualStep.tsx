@@ -334,6 +334,7 @@ export function RitualStep({
           animated
           showEmptyGuides
           reducedMotion={reducedMotion}
+          className="shrink-0"
         />
       </div>
     </div>

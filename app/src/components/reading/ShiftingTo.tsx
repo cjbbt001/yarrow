@@ -65,10 +65,10 @@ export function ShiftingTo({
         </button>
       </div>
 
-      <Card surface="paper-2" className="space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex flex-1 flex-col items-center gap-2 text-center">
-            <HexagramGlyph lines={lines} size="md" animated={false} />
+      <Card surface="paper-2" className="space-y-4 px-3.5 py-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-2 text-center">
+            <HexagramGlyph lines={lines} size="md" animated={false} className="shrink-0" />
             <div>
               <p className="type-label text-ink-2">{t.reading.present}</p>
               <p className="text-xs font-medium text-ink">
@@ -77,12 +77,12 @@ export function ShiftingTo({
             </div>
           </div>
 
-          <div className="flex flex-col items-center gap-1 px-1 text-ink-2" aria-hidden="true">
+          <div className="flex w-10 shrink-0 flex-col items-center gap-1 text-center text-ink-2" aria-hidden="true">
             <svg width="28" height="14" viewBox="0 0 28 14" fill="none" stroke="currentColor" strokeWidth="1.25">
               <line x1="2" y1="7" x2="25" y2="7" />
               <polyline points="20 2 25 7 20 12" />
             </svg>
-            <span className="type-label text-[9px] text-cinnabar">
+            <span className="type-label text-[9px] leading-tight text-cinnabar">
               {locale === 'zh'
                 ? `${changingLines.join(', ')} 爻动`
                 : `Line ${changingLines.join(', ')}`}
@@ -91,15 +91,15 @@ export function ShiftingTo({
 
           <motion.div
             key={shiftRun}
-            initial={reducedMotion ? { opacity: 0.4 } : { opacity: 0.25, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={reducedMotion ? { opacity: 0.4 } : { opacity: 0.25, y: 6 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
             transition={{
               duration: reducedMotion ? 0.25 : 0.8,
               delay: reducedMotion ? 0 : 0.12,
               ease: EASE_QUINT,
             }}
-            className="flex flex-1 flex-col items-center gap-2 text-center"
+            className="flex min-w-0 flex-1 flex-col items-center gap-2 text-center"
           >
             <HexagramGlyph
               lines={relatingBits}
@@ -107,6 +107,7 @@ export function ShiftingTo({
               animated={!reducedMotion}
               showChangingDot={false}
               reducedMotion={reducedMotion}
+              className="shrink-0"
             />
             <div>
               <p className="type-label text-cinnabar">{t.reading.shiftingTo}</p>

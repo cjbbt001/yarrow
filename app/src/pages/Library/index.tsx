@@ -107,6 +107,7 @@ export function LibraryPage() {
                 size="sm"
                 animated={false}
                 showChangingDot={false}
+                className="shrink-0"
               />
               <div className="min-w-0">
                 <p className="truncate text-sm font-medium text-ink">
@@ -154,6 +155,7 @@ export function LibraryPage() {
                   size="sm"
                   animated={false}
                   showChangingDot={false}
+                  className="shrink-0"
                 />
                 <span className="type-label text-ink-3">#{base.id}</span>
               </div>

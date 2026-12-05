@@ -183,7 +183,7 @@ export function InkWashCanvas({
         <StaticInkRings className="absolute inset-0 opacity-75" />
         <Canvas
           dpr={[1, 2]}
-          gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
+          gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
           camera={{ position: [0, 0, 1], fov: 50 }}
           className="h-full w-full"
         >

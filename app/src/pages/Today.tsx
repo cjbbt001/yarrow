@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Card, Tag } from '../components/ui';
-import { getDailyGanzhi } from '../engine';
-import { localizeDaily, useT } from '../i18n';
+import { getDailyGanzhi, getDailyHexagram, getMoonPhase } from '../engine';
+import { localizeDaily, localizeHexagram, useT } from '../i18n';
 import { getDueEchoRecords, useAppStore } from '../store/useAppStore';
 
 function CelestialMedallion() {
@@ -31,6 +31,12 @@ export function TodayPage() {
     () => localizeDaily(getDailyGanzhi(new Date()), locale),
     [locale],
   );
+  const dailyHexagram = useMemo(
+    () => localizeHexagram(getDailyHexagram(new Date()), locale),
+    [locale],
+  );
+  const moon = useMemo(() => getMoonPhase(new Date()), []);
+  const moonPct = Math.round(moon.illumination * 100);
   const dueEchoes = useMemo(() => getDueEchoRecords(journal), [journal]);
   const nextDue = dueEchoes[0];
   const recentEntry = journal[0];
@@ -74,6 +80,55 @@ export function TodayPage() {
           </div>
         </Card>
 
+        <Link to={`/library/${dailyHexagram.base.id}`} className="block">
+          <Card surface="paper" className="space-y-3 p-5">
+            <div className="flex items-center justify-between gap-3">
+              <span className="type-label text-ink-3">{t.today.rhythmTitle}</span>
+              <span className="type-label shrink-0 text-cinnabar">
+                {t.today.viewFullReading} →
+              </span>
+            </div>
+            <div className="space-y-1">
+              <p className="type-zh text-[20px] font-medium leading-snug text-ink">
+                {dailyHexagram.base.id} · {dailyHexagram.base.chineseName}{' '}
+                {dailyHexagram.base.pinyin}
+              </p>
+              <p className="text-xs leading-relaxed text-ink-2">
+                {locale === 'zh'
+                  ? dailyHexagram.modern.modernTitle
+                  : dailyHexagram.base.leggeTitle}
+                {' · '}
+                {locale === 'zh'
+                  ? `${dailyHexagram.upperTrigram.englishName}上${dailyHexagram.lowerTrigram.englishName}下`
+                  : `${dailyHexagram.upperTrigram.englishName} over ${dailyHexagram.lowerTrigram.englishName}`}
+              </p>
+            </div>
+            <p className="font-serif text-[17px] leading-snug text-ink">
+              {dailyHexagram.modern.oneLiner}
+            </p>
+            {dailyHexagram.modern.actionAdvice && (
+              <p className="border-t border-line pt-3 text-xs leading-relaxed text-ink-2">
+                <span className="type-label text-ink-3">
+                  {t.today.rhythmFocus} ·{' '}
+                </span>
+                {dailyHexagram.modern.actionAdvice.leanInto}
+              </p>
+            )}
+          </Card>
+        </Link>
+
+        <Card
+          surface="paper"
+          className="flex items-center justify-between gap-3 px-4 py-3.5"
+        >
+          <span className="type-label text-ink-3">{t.today.tideTitle}</span>
+          <span className="text-[13px] font-medium text-ink">
+            {t.today.moonPhases[moon.phaseKey]}
+            {' · '}
+            {locale === 'zh' ? `月光照亮 ${moonPct}%` : `${moonPct}% illuminated`}
+          </span>
+        </Card>
+
         {nextDue ? (
           <Link to={`/journal/${nextDue.id}`} className="block">
             <Card
@@ -97,6 +152,15 @@ export function TodayPage() {
         ) : (
           <Card surface="paper" className="px-4 py-3.5">
             <p className="text-xs leading-relaxed text-ink-3">{t.today.noEchoNote}</p>
+          </Card>
+        )}
+
+        {dailyHexagram.modern.actionAdvice && (
+          <Card surface="paper-2" className="space-y-1.5 p-5">
+            <span className="type-label text-ink-3">{t.today.reflectionTitle}</span>
+            <p className="font-serif text-[17px] leading-snug text-ink">
+              {dailyHexagram.modern.actionAdvice.reflectionPrompt}
+            </p>
           </Card>
         )}
       </div>

@@ -35,12 +35,18 @@ const BRANCHES = todayData.branches as Record<
   }
 >;
 
-/** Compute the daily sexagenary cycle (干支) purely via UTC day offset, avoiding tyme4ts in the initial bundle. */
-export function getDailyGanzhi(date = new Date()): DailyGanzhi {
+/** Day offset within the 60-day sexagenary cycle (0-59), the shared deterministic
+ * seed for everything date-derived on the Today page. */
+export function getDailyCycleIndex(date = new Date()): number {
   const days = Math.floor(
     Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000,
   );
-  const idx = (((days + 17) % 60) + 60) % 60;
+  return (((days + 17) % 60) + 60) % 60;
+}
+
+/** Compute the daily sexagenary cycle (干支) purely via UTC day offset, avoiding tyme4ts in the initial bundle. */
+export function getDailyGanzhi(date = new Date()): DailyGanzhi {
+  const idx = getDailyCycleIndex(date);
   const stemZh = STEMS_ORDER[idx % 10];
   const branchZh = BRANCHES_ORDER[idx % 12];
   const stemMeta = STEMS[stemZh];

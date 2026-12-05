@@ -53,6 +53,21 @@ export interface UiCopy {
     todaysQi: string;
     leanInto: string;
     holdBack: string;
+    rhythmTitle: string;
+    rhythmFocus: string;
+    viewFullReading: string;
+    tideTitle: string;
+    reflectionTitle: string;
+    moonPhases: {
+      newMoon: string;
+      waxingCrescent: string;
+      firstQuarter: string;
+      waxingGibbous: string;
+      fullMoon: string;
+      waningGibbous: string;
+      lastQuarter: string;
+      waningCrescent: string;
+    };
     echoDue: string;
     checkInReady: string;
     reflectCta: string;
@@ -376,6 +391,21 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       todaysQi: 'Today’s Qi',
       leanInto: 'Lean into',
       holdBack: 'Hold back',
+      rhythmTitle: 'Today’s Rhythm',
+      rhythmFocus: 'Focus',
+      viewFullReading: 'View full reading',
+      tideTitle: 'Tide',
+      reflectionTitle: 'Reflection',
+      moonPhases: {
+        newMoon: 'New Moon',
+        waxingCrescent: 'Waxing Crescent',
+        firstQuarter: 'First Quarter',
+        waxingGibbous: 'Waxing Gibbous',
+        fullMoon: 'Full Moon',
+        waningGibbous: 'Waning Gibbous',
+        lastQuarter: 'Last Quarter',
+        waningCrescent: 'Waning Crescent',
+      },
       echoDue: 'Echo Due',
       checkInReady: 'Check-in ready',
       reflectCta: 'Reflect →',
@@ -767,6 +797,21 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       todaysQi: '今日势能',
       leanInto: '今日宜进',
       holdBack: '今日宜守',
+      rhythmTitle: '今日之卦',
+      rhythmFocus: '宜专注',
+      viewFullReading: '查看完整解读',
+      tideTitle: '月相',
+      reflectionTitle: '今日一问',
+      moonPhases: {
+        newMoon: '新月',
+        waxingCrescent: '娥眉月',
+        firstQuarter: '上弦月',
+        waxingGibbous: '盈凸月',
+        fullMoon: '满月',
+        waningGibbous: '亏凸月',
+        lastQuarter: '下弦月',
+        waningCrescent: '残月',
+      },
       echoDue: 'Echo 到期',
       checkInReady: '可回访记录',
       reflectCta: '去复盘 →',

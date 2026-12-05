@@ -25,4 +25,11 @@ export {
   type FullHexagram,
 } from './dataLookup';
 export { getDailyGanzhi, type DailyGanzhi } from './dailyGanzhi';
+export {
+  MOON_PHASE_KEYS,
+  getDailyHexagram,
+  getMoonPhase,
+  type MoonPhase,
+  type MoonPhaseKey,
+} from './dailyRhythm';
 export type { BaziBlueprint, PillarInfo, ZiWeiBlueprint } from './calendar';

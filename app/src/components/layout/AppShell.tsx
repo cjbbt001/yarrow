@@ -181,7 +181,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
 
       <footer className="hidden mx-auto max-w-[1200px] items-center justify-between px-8 pb-6 text-xs text-ink-3 lg:flex">
-        <span>Yarrow — A Calm Mirror</span>
+        <span>Yarrow</span>
         <div className="flex items-center gap-6">
           <Link
             to="/privacy"

@@ -1,4 +1,4 @@
-# Yarrow — A Calm Mirror
+# Yarrow
 
 > 一款面向海外 20–45 岁群体的现代易经占卜与决策复盘 PWA Web 应用（Mobile-first + Desktop Showcase）。  
 > **GitHub**：https://github.com/cjbbt001/yarrow  

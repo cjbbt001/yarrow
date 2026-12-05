@@ -130,6 +130,11 @@ export interface UiCopy {
     mirror: string;
     followUpPlaceholder: string;
     askBtn: string;
+    followUpStop: string;
+    followUpRetry: string;
+    followUpError: string;
+    followUpLimitNotice: string;
+    followUpNewCastBtn: string;
   };
   journal: {
     archiveLabel: string;
@@ -401,6 +406,12 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       mirror: 'Mirror',
       followUpPlaceholder: 'Ask a follow-up...',
       askBtn: 'Ask',
+      followUpStop: 'Stop',
+      followUpRetry: 'Retry',
+      followUpError: 'Could not complete the reply. Please try again.',
+      followUpLimitNotice:
+        'This reflection session has reached its 10-turn limit. Start a new cast to explore a fresh question.',
+      followUpNewCastBtn: 'Start a New Cast',
     },
     journal: {
       archiveLabel: 'Reflection Archive',
@@ -704,6 +715,11 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       mirror: 'Mirror',
       followUpPlaceholder: '输入你的追问...',
       askBtn: '提问',
+      followUpStop: '停止',
+      followUpRetry: '重试',
+      followUpError: '回复生成中断，请稍后重试。',
+      followUpLimitNotice: '本次追问已达 10 轮上限，如需继续探讨，请开启新的起卦提问。',
+      followUpNewCastBtn: '开启新问题',
     },
     journal: {
       archiveLabel: '决策与情绪档案',

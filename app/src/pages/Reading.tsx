@@ -140,6 +140,9 @@ export function ReadingPage() {
         hexagramName={`${primary.base.id} ${
           locale === 'zh' ? primary.base.chineseName : primary.base.pinyin
         }`}
+        relatingId={relating?.base.id}
+        changingLines={record.changingLines}
+        question={record.question}
       />
 
       <Sheet

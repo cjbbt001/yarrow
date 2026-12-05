@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { getAIProvider, type AIContext, type AIMessage } from '../../ai';
 import { getFollowUpScript } from '../../engine';
-import { GENERIC_CUSTOM_REPLY_ZH, localizeFollowUp, useT } from '../../i18n';
+import { localizeFollowUp, useT } from '../../i18n';
 import { useEffectiveReducedMotion } from '../../store/useAppStore';
 import { Button, Card, Gate, Sheet } from '../ui';
 
@@ -9,6 +11,9 @@ export interface FollowUpSheetProps {
   onClose: () => void;
   hexagramId: number;
   hexagramName: string;
+  relatingId?: number;
+  changingLines?: number[];
+  question?: string;
 }
 
 interface ChatMessage {
@@ -17,79 +22,142 @@ interface ChatMessage {
   text: string;
 }
 
-const GENERIC_CUSTOM_REPLY_EN =
-  'Hold the next 72 hours lightly. Separate what is genuinely within your hands today—your attention, preparation, and honesty—from external timing you cannot rush.';
+const MAX_TURNS = 10;
 
 export function FollowUpSheet({
   open,
   onClose,
   hexagramId,
   hexagramName,
+  relatingId,
+  changingLines = [],
+  question = '',
 }: FollowUpSheetProps) {
   const { t, locale } = useT();
   const reducedMotion = useEffectiveReducedMotion();
   const script = localizeFollowUp(getFollowUpScript(hexagramId), locale);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [typingId, setTypingId] = useState<string | null>(null);
-  const [typedLength, setTypedLength] = useState(0);
+  const [streamingId, setStreamingId] = useState<string | null>(null);
+  const [errorState, setErrorState] = useState<{
+    message: string;
+    retryHistory: AIMessage[];
+  } | null>(null);
   const [customInput, setCustomInput] = useState('');
-  const timerRef = useRef<number | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const seqRef = useRef(0);
+
+  const cancelActiveStream = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+  };
 
   useEffect(() => {
+    cancelActiveStream();
     setMessages([]);
-    setTypingId(null);
-    setTypedLength(0);
+    setStreamingId(null);
+    setErrorState(null);
     setCustomInput('');
   }, [hexagramId, locale]);
 
   useEffect(() => {
-    if (!typingId) return;
-    const msg = messages.find((m) => m.id === typingId);
-    if (!msg) return;
-    if (reducedMotion || typedLength >= msg.text.length) {
-      setTypingId(null);
-      return;
+    if (!open) {
+      cancelActiveStream();
+      setStreamingId(null);
     }
-    timerRef.current = window.setTimeout(() => {
-      setTypedLength((n) => n + 2);
-    }, 25);
-    return () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    };
-  }, [messages, reducedMotion, typedLength, typingId]);
+  }, [open]);
 
-  const askPrompt = (prompt: string, reply: string) => {
-    const userMsg: ChatMessage = {
-      id: `u-${Date.now()}`,
-      role: 'user',
-      text: prompt,
+  useEffect(() => cancelActiveStream, []);
+
+  const userTurns = messages.filter((m) => m.role === 'user').length;
+  const isStreaming = streamingId !== null;
+  const atLimit = userTurns >= MAX_TURNS;
+
+  const streamAssistantTurn = async (historyForApi: AIMessage[]) => {
+    cancelActiveStream();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    seqRef.current += 1;
+    const assistantId = `a-${Date.now()}-${seqRef.current}`;
+    setErrorState(null);
+    setStreamingId(assistantId);
+    setMessages((prev) => [...prev, { id: assistantId, role: 'assistant', text: '' }]);
+
+    const ctx: AIContext = {
+      hexagramId,
+      relatingId,
+      changingLines,
+      question,
+      locale,
     };
-    const assistantId = `a-${Date.now() + 1}`;
-    const assistantMsg: ChatMessage = {
-      id: assistantId,
-      role: 'assistant',
-      text: reply,
-    };
-    setMessages((prev) => [...prev, userMsg, assistantMsg]);
-    if (reducedMotion) {
-      setTypingId(null);
-      setTypedLength(reply.length);
-    } else {
-      setTypingId(assistantId);
-      setTypedLength(0);
+
+    try {
+      const provider = getAIProvider();
+      for await (const delta of provider.followUp(ctx, historyForApi, controller.signal)) {
+        if (controller.signal.aborted) break;
+        setMessages((prev) =>
+          prev.map((m) => (m.id === assistantId ? { ...m, text: m.text + delta } : m)),
+        );
+      }
+    } catch (err) {
+      const isAbort =
+        controller.signal.aborted ||
+        (err instanceof Error && err.name === 'AbortError');
+
+      if (isAbort) {
+        setMessages((prev) =>
+          prev.filter((m) => !(m.id === assistantId && m.text.length === 0)),
+        );
+      } else {
+        setMessages((prev) =>
+          prev.filter((m) => !(m.id === assistantId && m.text.length === 0)),
+        );
+        setErrorState({
+          message: t.reading.followUpError,
+          retryHistory: historyForApi,
+        });
+      }
+    } finally {
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+      }
+      setStreamingId((curr) => (curr === assistantId ? null : curr));
     }
+  };
+
+  const askPrompt = (prompt: string) => {
+    const trimmed = prompt.trim();
+    if (!trimmed || isStreaming || atLimit) return;
+
+    seqRef.current += 1;
+    const userMsg: ChatMessage = {
+      id: `u-${Date.now()}-${seqRef.current}`,
+      role: 'user',
+      text: trimmed,
+    };
+
+    const nextMessages = [...messages, userMsg];
+    setMessages(nextMessages);
+
+    const historyForApi: AIMessage[] = nextMessages.map((m) => ({
+      role: m.role,
+      content: m.text,
+    }));
+    void streamAssistantTurn(historyForApi);
+  };
+
+  const handleRetry = () => {
+    if (!errorState || isStreaming) return;
+    void streamAssistantTurn(errorState.retryHistory);
   };
 
   const handleSubmitCustom = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = customInput.trim();
-    if (!trimmed) return;
+    if (!trimmed || isStreaming || atLimit) return;
     setCustomInput('');
-    askPrompt(
-      trimmed,
-      locale === 'zh' ? GENERIC_CUSTOM_REPLY_ZH : GENERIC_CUSTOM_REPLY_EN,
-    );
+    askPrompt(trimmed);
   };
 
   return (
@@ -100,63 +168,111 @@ export function FollowUpSheet({
     >
       <Gate feature="followUp">
         <div className="space-y-4">
-          <div className="max-h-[42vh] space-y-3 overflow-y-auto pr-1">
+          <div className="flex items-center justify-between text-[11px] text-ink-3">
+            <span>
+              {userTurns} / {MAX_TURNS}
+            </span>
+            {isStreaming && (
+              <button
+                type="button"
+                onClick={cancelActiveStream}
+                className="rounded-pill border border-cinnabar/50 px-2.5 py-0.5 text-[11px] font-medium text-cinnabar transition-colors hover:bg-cinnabar/5"
+              >
+                {t.reading.followUpStop}
+              </button>
+            )}
+          </div>
+
+          <div className="max-h-[40vh] space-y-3 overflow-y-auto pr-1">
             {messages.length === 0 ? (
               <p className="type-body text-ink-2">{t.reading.followUpIntro}</p>
             ) : (
               messages.map((m) => {
-                const isTyping = m.id === typingId;
-                const display = isTyping ? m.text.slice(0, typedLength) : m.text;
+                const isActiveStream = m.id === streamingId;
                 return (
                   <Card
                     key={m.id}
                     surface={m.role === 'user' ? 'paper-2' : 'paper'}
-                    onClick={() => {
-                      if (isTyping) {
-                        setTypedLength(m.text.length);
-                        setTypingId(null);
-                      }
-                    }}
-                    className={`p-3.5 ${isTyping ? 'cursor-pointer' : ''}`}
+                    className="p-3.5"
                   >
                     <p className="type-label text-ink-2">
                       {m.role === 'user' ? t.reading.you : t.reading.mirror}
                     </p>
-                    <p className="mt-1 text-sm leading-relaxed text-ink">
-                      {display}
-                      {isTyping && <span className="ml-0.5 text-cinnabar">|</span>}
+                    <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-ink">
+                      {m.text}
+                      {isActiveStream && (
+                        <span
+                          aria-hidden="true"
+                          className={`ml-0.5 inline-block h-3.5 w-0.5 bg-cinnabar align-middle ${
+                            reducedMotion ? '' : 'animate-pulse'
+                          }`}
+                        />
+                      )}
                     </p>
                   </Card>
                 );
               })
             )}
+
+            {errorState && !isStreaming && (
+              <div className="flex items-center justify-between gap-3 rounded-card border border-cinnabar/40 bg-paper-2 px-3.5 py-2.5">
+                <span className="text-xs text-cinnabar">{errorState.message}</span>
+                <Button variant="secondary" size="sm" onClick={handleRetry}>
+                  {t.reading.followUpRetry}
+                </Button>
+              </div>
+            )}
+
+            {atLimit && !isStreaming && (
+              <div className="space-y-2.5 rounded-card border border-line bg-paper-2 p-3.5">
+                <p className="text-xs leading-relaxed text-ink-2">
+                  {t.reading.followUpLimitNotice}
+                </p>
+                <Link to="/cast" onClick={onClose} className="inline-block">
+                  <Button variant="secondary" size="sm">
+                    {t.reading.followUpNewCastBtn}
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
-            {script.turns.map((turn, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => askPrompt(turn.userPrompt, turn.assistantReply)}
-                className="rounded-pill border border-line bg-paper-2 px-3 py-1.5 text-left text-xs text-ink hover:border-ink"
-              >
-                {turn.userPrompt}
-              </button>
-            ))}
-          </div>
+          {!atLimit && (
+            <>
+              <div className="flex flex-wrap gap-1.5">
+                {script.turns.map((turn, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    disabled={isStreaming}
+                    onClick={() => askPrompt(turn.userPrompt)}
+                    className="rounded-pill border border-line bg-paper-2 px-3 py-1.5 text-left text-xs text-ink transition-colors hover:border-ink disabled:opacity-50"
+                  >
+                    {turn.userPrompt}
+                  </button>
+                ))}
+              </div>
 
-          <form onSubmit={handleSubmitCustom} className="flex gap-2 border-t border-line pt-3">
-            <input
-              type="text"
-              value={customInput}
-              onChange={(e) => setCustomInput(e.target.value)}
-              placeholder={t.reading.followUpPlaceholder}
-              className="flex-1 border border-line bg-paper-2 px-3 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none rounded-card"
-            />
-            <Button type="submit" variant="primary" size="sm" disabled={!customInput.trim()}>
-              {t.reading.askBtn}
-            </Button>
-          </form>
+              <form onSubmit={handleSubmitCustom} className="flex gap-2 border-t border-line pt-3">
+                <input
+                  type="text"
+                  value={customInput}
+                  disabled={isStreaming}
+                  onChange={(e) => setCustomInput(e.target.value)}
+                  placeholder={t.reading.followUpPlaceholder}
+                  className="flex-1 rounded-card border border-line bg-paper-2 px-3 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none disabled:opacity-50"
+                />
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="sm"
+                  disabled={!customInput.trim() || isStreaming}
+                >
+                  {t.reading.askBtn}
+                </Button>
+              </form>
+            </>
+          )}
         </div>
       </Gate>
     </Sheet>

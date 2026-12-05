@@ -1,10 +1,10 @@
-import { getFollowUpScript } from '../engine';
-import { GENERIC_CUSTOM_REPLY_ZH, localizeFollowUp } from '../i18n';
-import { buildSchoolFallbackReading } from './schools';
+import { getFollowUpScript, getHexagramById } from '../engine';
+import { GENERIC_CUSTOM_REPLY_ZH, localizeFollowUp, localizeHexagram } from '../i18n';
+import { buildSchoolFallbackReading, computeSchoolMeta } from './schools';
 import type { AIContext, AIMessage, AIProvider, AIProviderOptions } from './types';
 
 const GENERIC_CUSTOM_REPLY_EN =
-  'Hold the next 72 hours lightly. Separate what is genuinely within your hands today—your attention, preparation, and honesty—from external timing you cannot rush.';
+  'By classical precedent, anchor your decision directly in the Primary Judgment and the moving line priority: act where the text states favorable progress, and halt where it warns of regret or peril.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice.';
 
 function makeAbortError(): Error {
   if (typeof DOMException !== 'undefined') {
@@ -59,6 +59,39 @@ function resolveReply(ctx: AIContext, history: AIMessage[]): string {
   );
   if (matched) {
     return matched.assistantReply;
+  }
+
+  const rawPrimary = getHexagramById(ctx.hexagramId);
+  if (rawPrimary) {
+    const primary = localizeHexagram(rawPrimary, ctx.locale);
+    const meta = computeSchoolMeta({
+      hexagramId: ctx.hexagramId,
+      relatingId: ctx.relatingId,
+      changingLines: ctx.changingLines,
+      school: ctx.school ?? 'zhuxi',
+      locale: ctx.locale,
+    });
+    const firstMovePos = ctx.changingLines[0];
+    const lineRef = firstMovePos
+      ? primary.base.lines.find((l) => l.position === firstMovePos)
+      : undefined;
+    const modLine = firstMovePos
+      ? primary.modern.lines?.find((l) => l.position === firstMovePos)
+      : undefined;
+
+    if (ctx.locale === 'zh') {
+      const ruleLine = `依${meta.label}（${meta.formula}）：本卦「${primary.base.chineseName}」卦辞曰「${primary.base.judgment.zh}」，${meta.focus}`;
+      const detailLine = lineRef
+        ? `第 ${firstMovePos} 爻原文「${lineRef.zh}」直指关键：${modLine?.modern ?? primary.modern.oneLiner}`
+        : `全局判义：${primary.modern.oneLiner}`;
+      return `${ruleLine}\n${detailLine}\n\n注：以上推演依传统易学典籍与符号规则析理，仅供参考，不构成医疗、法律、财务或心理专业建议。`;
+    }
+
+    const ruleEn = `Under ${meta.label} (${meta.formula}): Primary #${primary.base.id} ${primary.base.pinyin} states "${primary.base.judgment.legge}". ${meta.focus}`;
+    const detailEn = lineRef
+      ? `Moving Line ${firstMovePos} ("${lineRef.legge}") settles the focus: ${modLine?.modern ?? primary.modern.oneLiner}`
+      : `Core ruling: ${primary.modern.oneLiner}`;
+    return `${ruleEn}\n${detailEn}\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice.`;
   }
 
   return ctx.locale === 'zh' ? GENERIC_CUSTOM_REPLY_ZH : GENERIC_CUSTOM_REPLY_EN;

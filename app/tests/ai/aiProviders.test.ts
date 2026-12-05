@@ -89,6 +89,7 @@ describe('AI providers & prompts', () => {
     expect(promptEn).toContain('Never make fatalistic predictions');
     expect(promptEn).toContain('medical, legal, financial, or self-harm');
     expect(promptEn).toContain('Never use any Markdown syntax');
+    expect(promptEn).toContain('without hedging');
 
     const promptZh = buildSystemPrompt(BASE_CTX_ZH);
     expect(promptZh).toContain('第 49 卦 革');
@@ -97,6 +98,8 @@ describe('AI providers & prompts', () => {
     expect(promptZh).toContain('严禁宿命论断言');
     expect(promptZh).toContain('医疗诊断');
     expect(promptZh).toContain('不要使用任何 Markdown 语法');
+    expect(promptZh).toContain('绝不打太极');
+    expect(promptZh).toContain('结尾免责声明');
 
     expect(sanitizePlainAiText('### 重点\n- **第一步**：查看 `乾` 卦\n---')).toBe(
       '重点\n· 第一步：查看 乾 卦\n',

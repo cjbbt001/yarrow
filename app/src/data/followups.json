@@ -4,15 +4,15 @@
     "turns": [
       {
         "userPrompt": "Why does everything feel stalled right after I graduated?",
-        "assistantReply": "Zhun describes raw potential meeting thick soil—never absence of growth. In an AI hiring freeze, scattered applications burn energy fast. Pick one concrete skill or proof-of-work project and build root depth before chasing volume."
+        "assistantReply": "Zhun Judgment states '勿用有攸往' (do not press outward prematurely) and '利建侯' (establish local structure and allies first). The stall is structural: broad outbound applications lack leverage right now, so consolidate one concrete skill or proof-of-work asset before expanding.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       },
       {
         "userPrompt": "Should I keep applying broadly or pause to build a portfolio?",
-        "assistantReply": "With Line 1 moving toward 8 Bi (Holding Together), stay put locally rather than scattering. Spend two weeks building one sharp, verifiable artifact and reaching out directly to two peers or mentors who can vouch for your craft."
+        "assistantReply": "Line 1 moves ('磐桓，利居贞，利建侯') and shifts toward #8 Bi (Holding Together). By Zhu Xi's rule, this 1 moving line governs the verdict: pause mass applying, anchor locally ('居贞') to finish one verifiable portfolio piece, and enlist direct peers or mentors ('建侯' / Bi) rather than acting solo.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       },
       {
         "userPrompt": "What does the shift to Hexagram 8 ask of me this month?",
-        "assistantReply": "Hexagram 8 reframes solo hustle into intentional alignment. Stop treating the market as a solitary audition; ask who already shares your curiosity and build alongside them. One real conversation outweighs twenty cold portals."
+        "assistantReply": "Hexagram #8 Bi Judgment says '原筮元永贞，无咎；不宁方来，后夫凶'. The rule rewards early alignment with principled collaborators and warns against lagging behind out of hesitation. Commit cleanly to shared work with specific peers instead of waiting for solo certainty.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       }
     ]
   },
@@ -21,15 +21,15 @@
     "turns": [
       {
         "userPrompt": "How do I know if leaving now is courage or just burnout?",
-        "assistantReply": "Ge marks a season where the old skin genuinely no longer fits—yet Line 3 warns against bolting on impulse. Separate the exhaustion of Tuesday afternoon from the deeper truth that your current role cannot grow with you."
+        "assistantReply": "Ge Judgment reads '巳日乃孚' (trust holds only when conditions mature), and Line 3 warns '征凶，贞厉；革言三就，有孚'—impulsive departure brings trouble and peril. Do not quit on frustration; separate fatigue from structural mismatch and verify your plan before moving.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       },
       {
         "userPrompt": "What does 'wait through three deliberations' mean in practice?",
-        "assistantReply": "Test your next move in three grounded ways before handing in notice: verify your financial runway, talk candidly with two people doing the work you want, and ship one small external project to test real demand."
+        "assistantReply": "'革言三就' literally requires three concrete verifications before action: confirm financial runway, check actual role openings with two insiders, and validate demand through one tangible output. Only after all three hold can a resignation proceed without regret.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       },
       {
         "userPrompt": "Once I'm ready, how does Hexagram 17 (Following) guide the exit?",
-        "assistantReply": "17 Sui shifts the tone from rigid forcing to natural rhythm. Leave cleanly, preserve trust, and follow where live curiosity and genuine energy pull you next—without needing every milestone mapped five years out."
+        "assistantReply": "Relating Hexagram #17 Sui states '元亨利贞，无咎'—favorable progress only through upright, clean transitions. Hand over work cleanly to preserve goodwill, then follow validated external opportunities rather than forcing an artificial timetable.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       }
     ]
   },
@@ -38,15 +38,15 @@
     "turns": [
       {
         "userPrompt": "Why does my mind race hardest when I finally lie down?",
-        "assistantReply": "Gen is Stillness—two mountains stacked cleanly. When you outrun unprocessed tension all day, midnight becomes the only open room left. Your mind isn't sabotaging you; it is finally catching up with unpaused fatigue."
+        "assistantReply": "Gen Judgment states '艮其背，不获其身'—halting requires setting a clear boundary so action stops at the right limit. Daytime over-extension leaves unresolved tasks crossing into rest hours; the text treats uncontained boundary drift as the direct cause.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       },
       {
         "userPrompt": "How do I step out of looping thoughts without forcing sleep?",
-        "assistantReply": "Do not argue with tomorrow's checklist in the dark. Write down the single next action on paper beside the bed, close the notebook, and return attention to physical weight—breath, shoulders, feet on the floor."
+        "assistantReply": "Follow '君子以思不出其位' (Image of Gen): do not deliberate beyond what belongs to this hour. Write down tomorrow's single opening task on paper, close it, and keep nighttime strictly off-duty from planning.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       },
       {
         "userPrompt": "What changes when there are no moving lines here?",
-        "assistantReply": "A static hexagram means the situation is not asking for a dramatic pivot tonight. Stability is the work: protect small boundaries tomorrow so stillness happens during daylight, not only at 2 a.m."
+        "assistantReply": "By Zhu Xi's rule, 0 moving lines means read the Primary Judgment exclusively: there is no signal to pivot or initiate a new course right now. Holding your current line and resting at the proper boundary is the required decision.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       }
     ]
   },
@@ -55,15 +55,15 @@
     "turns": [
       {
         "userPrompt": "What is the single most grounded step I can take this week?",
-        "assistantReply": "Shrink the horizon to the next 72 hours. Identify one small conversation, boundary, or concrete deliverable you have been postponing, and finish only that before re-evaluating."
+        "assistantReply": "Follow the Primary Judgment and moving-line priority strictly: execute what the text marks favorable ('利'), and immediately halt or revise what the text marks cautionary ('厉' / '吝' / '有悔') before adding new commitments.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       },
       {
         "userPrompt": "Am I missing a blind spot in how I'm framing this?",
-        "assistantReply": "Notice whether you are treating a timing constraint as a personal flaw. Separate what you can steer today—your attention, preparation, and pace—from outcomes governed by external seasons."
+        "assistantReply": "Check whether your framing conflicts with the hexagram's Image ('大象') and timing: forcing speed during a 'Hold/Rest' structure creates needless friction, while stalling under 'Expand' misses the active window.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       },
       {
         "userPrompt": "How should I revisit this decision later?",
-        "assistantReply": "Set a 7-day or 30-day Echo check-in. When the dust settles, write down what you actually chose and what shifted—your own pattern over time is clearer than any single moment of doubt."
+        "assistantReply": "Log the exact choice you made and set a 7-day or 30-day Echo check-in to compare actual outcomes against the Relating Hexagram trajectory and moving-line criteria.\n\nNote: This reading is based on classical I Ching texts and traditional rule systems for reference only, and does not constitute medical, legal, financial, or professional advice."
       }
     ]
   }

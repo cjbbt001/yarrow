@@ -31,6 +31,18 @@ npm run dev     # 本地开发预览
 npm run build   # 构建生产包至 app/dist
 ```
 
+## AI 环境变量（通用 OpenAI 兼容接口，默认 DeepSeek）
+
+未配置 `AI_API_KEY` 或 `VITE_AI_MODE=mock` 时，追问自动降级为本地流式 Mock；配置环境变量并设置 `VITE_AI_MODE=remote` 即可切换为线上代理（见 `.env.example`）：
+
+```env
+VITE_AI_MODE=mock
+AI_BASE_URL=https://api.deepseek.com
+AI_API_KEY=
+AI_MODEL=deepseek-chat
+AI_MAX_TOKENS=600
+```
+
 ## 当前进度
 
 - [x] **v1 功能全链路闭环**：Today 干支、Cast 6 爻仪式（铜钱 / 蓍草）、Reading 变卦与 AI 追问、Journal & Echo 回访、Library 64 卦检索、Chart 八字/紫微排盘、全站 `EN / 中文` 实时切换

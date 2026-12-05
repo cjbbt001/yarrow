@@ -2,6 +2,11 @@ export interface UiCopy {
   common: {
     disclaimer: string;
   };
+  errorBoundary: {
+    title: string;
+    desc: string;
+    reloadBtn: string;
+  };
   a11y: {
     switchLanguage: string;
     primaryNav: string;
@@ -267,6 +272,11 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
     common: {
       disclaimer:
         'Yarrow is for self-reflection and does not constitute medical, legal, financial, or psychological advice.',
+    },
+    errorBoundary: {
+      title: 'Something interrupted this view.',
+      desc: 'Your local readings and journal remain safely stored on this device.',
+      reloadBtn: 'Reload Yarrow',
     },
     a11y: {
       switchLanguage: 'Switch language',
@@ -565,6 +575,11 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
   zh: {
     common: {
       disclaimer: 'Yarrow 用于自我反思，不构成医疗、法律、财务或心理专业建议。',
+    },
+    errorBoundary: {
+      title: '页面渲染遇到了一点意外',
+      desc: '你的本地记录与手记均安全保存在设备中，可以点击下方按钮重新加载。',
+      reloadBtn: '重新加载',
     },
     a11y: {
       switchLanguage: '切换语言',

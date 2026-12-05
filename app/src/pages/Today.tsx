@@ -115,7 +115,7 @@ export function TodayPage() {
             </span>
             <Link
               to={`/reading/${recentEntry.id}`}
-              className="shrink-0 font-medium text-ink hover:underline"
+              className="-mr-2 inline-flex min-h-[44px] shrink-0 items-center px-2 font-medium text-ink hover:underline"
             >
               {locale === 'zh' ? '查看 →' : 'Open →'}
             </Link>

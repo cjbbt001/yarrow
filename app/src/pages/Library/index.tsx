@@ -70,7 +70,7 @@ export function LibraryPage() {
               aria-label={t.library.upperLabel}
               value={upper}
               onChange={(e) => setUpper(e.target.value)}
-              className="w-full border border-line bg-paper px-2.5 py-2 text-xs text-ink focus:border-ink focus:outline-none rounded-card"
+              className="min-h-[44px] w-full rounded-card border border-line bg-paper px-2.5 py-2 text-base text-ink focus:border-ink focus:outline-none"
             >
               {trigrams.map((tr) => (
                 <option key={tr.binary} value={tr.binary}>
@@ -87,7 +87,7 @@ export function LibraryPage() {
               aria-label={t.library.lowerLabel}
               value={lower}
               onChange={(e) => setLower(e.target.value)}
-              className="w-full border border-line bg-paper px-2.5 py-2 text-xs text-ink focus:border-ink focus:outline-none rounded-card"
+              className="min-h-[44px] w-full rounded-card border border-line bg-paper px-2.5 py-2 text-base text-ink focus:border-ink focus:outline-none"
             >
               {trigrams.map((tr) => (
                 <option key={tr.binary} value={tr.binary}>
@@ -138,7 +138,7 @@ export function LibraryPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.library.searchPlaceholder}
-          className="w-full border border-line bg-paper-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none rounded-card"
+          className="min-h-[44px] w-full rounded-card border border-line bg-paper-2 px-3.5 py-2.5 text-base text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none"
         />
       </div>
 

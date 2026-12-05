@@ -11,7 +11,10 @@ export function ShowcasePage() {
 
   return (
     <div className="min-h-[100dvh] w-full bg-paper text-ink">
-      <header className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between border-b border-line px-6 lg:px-12">
+      <header
+        className="mx-auto flex min-h-[72px] w-full max-w-[1440px] items-center justify-between border-b border-line px-6 lg:px-12"
+        style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+      >
         <Link to="/showcase" className="inline-flex items-center gap-2.5">
           <span className="text-[18px] font-semibold tracking-[-0.01em] text-ink">
             Yarrow
@@ -37,14 +40,16 @@ export function ShowcasePage() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={toggleLocale}
             aria-label={t.a11y.switchLanguage}
-            className="rounded-pill border border-line bg-paper px-3 py-1 text-[11px] font-medium tracking-[0.06em] text-ink-2 transition-colors hover:border-ink hover:text-ink"
+            className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
           >
-            {locale === 'en' ? '中文' : 'EN'}
+            <span className="rounded-pill border border-line bg-paper px-3 py-1 text-[11px] font-medium tracking-[0.06em] text-ink-2 transition-colors group-hover:border-ink group-hover:text-ink">
+              {locale === 'en' ? '中文' : 'EN'}
+            </span>
           </button>
           <Link to="/today">
             <Button variant="primary" size="sm" className="px-4 py-2">

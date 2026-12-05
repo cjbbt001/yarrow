@@ -38,7 +38,13 @@ export function OnboardingPage() {
   };
 
   return (
-    <div className="flex min-h-[calc(100dvh-3rem)] flex-col justify-between py-4">
+    <div
+      className="flex min-h-[calc(100dvh-3rem)] flex-col justify-between py-4"
+      style={{
+        paddingTop: 'max(1rem, env(safe-area-inset-top, 0px))',
+        paddingBottom: 'max(1rem, env(safe-area-inset-bottom, 0px))',
+      }}
+    >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1.5">
           {[0, 1, 2].map((i) => (
@@ -50,18 +56,21 @@ export function OnboardingPage() {
             />
           ))}
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={toggleLocale}
-            className="rounded-pill border border-line bg-paper-2 px-2.5 py-1 text-[10px] font-medium tracking-[0.06em] text-ink-2 hover:border-ink hover:text-ink"
+            aria-label={t.a11y.switchLanguage}
+            className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
           >
-            {locale === 'en' ? '中文' : 'EN'}
+            <span className="rounded-pill border border-line bg-paper-2 px-2.5 py-1 text-[10px] font-medium tracking-[0.06em] text-ink-2 transition-colors group-hover:border-ink group-hover:text-ink">
+              {locale === 'en' ? '中文' : 'EN'}
+            </span>
           </button>
           <button
             type="button"
             onClick={() => finish(false)}
-            className="type-label text-ink-2 hover:text-ink"
+            className="type-label inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-ink-2 hover:text-ink"
           >
             {t.onboarding.skip}
           </button>
@@ -161,7 +170,7 @@ export function OnboardingPage() {
                   type="date"
                   value={birthDate}
                   onChange={(e) => setBirthDate(e.target.value)}
-                  className="w-full border border-line bg-paper px-3 py-2.5 text-sm text-ink rounded-card"
+                  className="min-h-[44px] w-full rounded-card border border-line bg-paper px-3 py-2.5 text-base text-ink"
                 />
               </label>
 
@@ -172,11 +181,11 @@ export function OnboardingPage() {
                   disabled={unknownTime}
                   value={unknownTime ? '' : birthTime}
                   onChange={(e) => setBirthTime(e.target.value)}
-                  className="w-full border border-line bg-paper px-3 py-2.5 text-sm text-ink disabled:opacity-40 rounded-card"
+                  className="min-h-[44px] w-full rounded-card border border-line bg-paper px-3 py-2.5 text-base text-ink disabled:opacity-40"
                 />
               </label>
 
-              <label className="flex cursor-pointer items-center gap-2.5 text-xs text-ink-2">
+              <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 text-xs text-ink-2">
                 <input
                   type="checkbox"
                   checked={unknownTime}

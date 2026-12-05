@@ -68,7 +68,7 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
             <button
               type="button"
               onClick={clearActiveCast}
-              className="text-[11px] uppercase tracking-[0.06em] text-ink-2 hover:text-ink"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-[11px] uppercase tracking-[0.06em] text-ink-2 hover:text-ink"
             >
               {t.cast.discard}
             </button>
@@ -101,7 +101,7 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
             }
           }}
           placeholder={t.cast.placeholder}
-          className="w-full resize-none border border-line bg-paper-2 px-4 py-3.5 text-[15px] leading-relaxed text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none rounded-card"
+          className="w-full resize-none rounded-card border border-line bg-paper-2 px-4 py-3.5 text-base leading-relaxed text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none"
         />
 
         <div className="flex flex-col gap-2">
@@ -116,7 +116,7 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
           <button
             type="button"
             onClick={() => handleStart(true)}
-            className="py-1.5 text-center text-xs tracking-[0.04em] text-ink-2 underline underline-offset-4 hover:text-ink"
+            className="inline-flex min-h-[44px] items-center justify-center py-2 text-center text-xs tracking-[0.04em] text-ink-2 underline underline-offset-4 hover:text-ink"
           >
             {t.cast.castWithoutQuestion}
           </button>
@@ -136,7 +136,7 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
                 key={sc.id}
                 type="button"
                 onClick={() => handleSelectScenario(sc)}
-                className={`inline-flex items-center gap-1.5 rounded-pill border px-3.5 py-2 text-left text-xs transition-colors ${
+                className={`inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-pill border px-3.5 py-2 text-left text-xs transition-colors ${
                   isSelected
                     ? 'border-ink bg-ink text-paper'
                     : 'border-line bg-paper-2 text-ink hover:border-ink'

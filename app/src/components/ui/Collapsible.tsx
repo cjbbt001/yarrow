@@ -28,7 +28,7 @@ export function Collapsible({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between py-4 text-left"
+        className="flex min-h-[44px] w-full items-center justify-between py-4 text-left"
       >
         <div>
           <span className="type-label text-ink">{title}</span>

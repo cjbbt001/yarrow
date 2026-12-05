@@ -78,7 +78,7 @@ export function ChartPage() {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full border border-line bg-paper px-2.5 py-2 text-xs text-ink rounded-card"
+                className="min-h-[44px] w-full rounded-card border border-line bg-paper px-2.5 py-2 text-base text-ink"
               />
             </label>
 
@@ -89,13 +89,13 @@ export function ChartPage() {
                 disabled={unknownTime}
                 value={unknownTime ? '' : time}
                 onChange={(e) => setTime(e.target.value)}
-                className="w-full border border-line bg-paper px-2.5 py-2 text-xs text-ink disabled:opacity-40 rounded-card"
+                className="min-h-[44px] w-full rounded-card border border-line bg-paper px-2.5 py-2 text-base text-ink disabled:opacity-40"
               />
             </label>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="flex cursor-pointer items-center gap-2 text-xs text-ink-2">
+            <label className="flex min-h-[44px] cursor-pointer items-center gap-2 text-xs text-ink-2">
               <input
                 type="checkbox"
                 checked={unknownTime}
@@ -130,7 +130,7 @@ export function ChartPage() {
                       });
                     }
                   }}
-                  className={`border px-2.5 py-1 type-label rounded-card ${
+                  className={`type-label min-h-[44px] min-w-[44px] rounded-card border px-3.5 py-2 ${
                     gender === g
                       ? 'border-ink bg-ink text-paper'
                       : 'border-line bg-paper text-ink-2'

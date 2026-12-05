@@ -176,14 +176,14 @@ export function FollowUpSheet({
               <button
                 type="button"
                 onClick={cancelActiveStream}
-                className="rounded-pill border border-cinnabar/50 px-2.5 py-0.5 text-[11px] font-medium text-cinnabar transition-colors hover:bg-cinnabar/5"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-pill border border-cinnabar/50 px-3 text-[11px] font-medium text-cinnabar transition-colors hover:bg-cinnabar/5"
               >
                 {t.reading.followUpStop}
               </button>
             )}
           </div>
 
-          <div className="max-h-[40vh] space-y-3 overflow-y-auto pr-1">
+          <div className="max-h-[40dvh] space-y-3 overflow-y-auto pr-1">
             {messages.length === 0 ? (
               <p className="type-body text-ink-2">{t.reading.followUpIntro}</p>
             ) : (
@@ -246,7 +246,7 @@ export function FollowUpSheet({
                     type="button"
                     disabled={isStreaming}
                     onClick={() => askPrompt(turn.userPrompt)}
-                    className="rounded-pill border border-line bg-paper-2 px-3 py-1.5 text-left text-xs text-ink transition-colors hover:border-ink disabled:opacity-50"
+                    className="min-h-[44px] rounded-pill border border-line bg-paper-2 px-3.5 py-2 text-left text-xs text-ink transition-colors hover:border-ink disabled:opacity-50"
                   >
                     {turn.userPrompt}
                   </button>
@@ -260,7 +260,7 @@ export function FollowUpSheet({
                   disabled={isStreaming}
                   onChange={(e) => setCustomInput(e.target.value)}
                   placeholder={t.reading.followUpPlaceholder}
-                  className="flex-1 rounded-card border border-line bg-paper-2 px-3 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none disabled:opacity-50"
+                  className="min-h-[44px] flex-1 rounded-card border border-line bg-paper-2 px-3 py-2 text-base text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none disabled:opacity-50"
                 />
                 <Button
                   type="submit"

@@ -125,7 +125,7 @@ export function ReadingPage() {
             <button
               type="button"
               onClick={() => navigate(`/journal/${record.id}`)}
-              className="type-label text-ink underline underline-offset-4"
+              className="type-label -mr-2 inline-flex min-h-[44px] min-w-[44px] items-center px-2 text-ink underline underline-offset-4"
             >
               {t.reading.openInJournal}
             </button>

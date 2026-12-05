@@ -105,14 +105,21 @@ export function AppShell({ children }: { children: ReactNode }) {
         <PaperTexture />
 
         {!isOnboarding && (
-          <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-paper/95 px-6 backdrop-blur-sm">
-            <div className="flex items-center gap-3">
+          <header
+            className="sticky top-0 z-20 flex min-h-14 items-center justify-between border-b border-line bg-paper/95 px-6 backdrop-blur-sm"
+            style={{
+              paddingTop: 'env(safe-area-inset-top, 0px)',
+              paddingLeft: 'max(1.5rem, env(safe-area-inset-left, 0px))',
+              paddingRight: 'max(1.5rem, env(safe-area-inset-right, 0px))',
+            }}
+          >
+            <div className="flex items-center gap-2">
               {showBack && (
                 <button
                   type="button"
                   onClick={() => navigate(-1)}
                   aria-label={t.header.goBack}
-                  className="-ml-1.5 flex h-8 w-8 items-center justify-center text-ink-2 transition-colors hover:text-ink"
+                  className="-ml-3 flex h-11 w-11 items-center justify-center text-ink-2 transition-colors hover:text-ink"
                 >
                   <BackArrowIcon />
                 </button>
@@ -120,20 +127,22 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span className="type-label text-ink-2">{title}</span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={toggleLocale}
                 aria-label={t.a11y.switchLanguage}
-                className="rounded-pill border border-line bg-paper-2 px-2.5 py-1 text-[10px] font-medium tracking-[0.06em] text-ink-2 transition-colors hover:border-ink hover:text-ink"
+                className="group inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
               >
-                {locale === 'en' ? '中文' : 'EN'}
+                <span className="rounded-pill border border-line bg-paper-2 px-2.5 py-1 text-[10px] font-medium tracking-[0.06em] text-ink-2 transition-colors group-hover:border-ink group-hover:text-ink">
+                  {locale === 'en' ? '中文' : 'EN'}
+                </span>
               </button>
 
               <Link
                 to="/settings"
                 aria-label={t.header.settings}
-                className={`-mr-1.5 flex h-8 w-8 items-center justify-center transition-colors ${
+                className={`-mr-3 flex h-11 w-11 items-center justify-center transition-colors ${
                   pathname.startsWith('/settings')
                     ? 'text-cinnabar'
                     : 'text-ink-2 hover:text-ink'

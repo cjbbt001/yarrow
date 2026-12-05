@@ -139,7 +139,7 @@ export function SettingsPage() {
                 key={lang.value}
                 type="button"
                 onClick={() => updateSettings({ locale: lang.value })}
-                className={`border py-2.5 text-xs font-medium tracking-[0.06em] rounded-card ${
+                className={`min-h-[44px] rounded-card border py-2.5 text-xs font-medium tracking-[0.06em] ${
                   active ? 'border-ink bg-ink text-paper' : 'border-line text-ink-2'
                 }`}
               >
@@ -160,7 +160,7 @@ export function SettingsPage() {
                 key={m.value}
                 type="button"
                 onClick={() => updateSettings({ castMethod: m.value })}
-                className={`flex w-full items-center justify-between border px-4 py-3 text-left rounded-card transition-colors ${
+                className={`flex min-h-[44px] w-full items-center justify-between rounded-card border px-4 py-3 text-left transition-colors ${
                   active
                     ? 'border-ink bg-paper-2 text-ink'
                     : 'border-line bg-paper text-ink-2 hover:text-ink'
@@ -191,7 +191,7 @@ export function SettingsPage() {
                 key={mode.value}
                 type="button"
                 onClick={() => updateSettings({ reducedMotion: mode.value })}
-                className={`border py-2 text-xs font-medium uppercase tracking-[0.08em] rounded-card ${
+                className={`min-h-[44px] rounded-card border py-2 text-xs font-medium uppercase tracking-[0.08em] ${
                   active ? 'border-ink bg-ink text-paper' : 'border-line text-ink-2'
                 }`}
               >
@@ -244,7 +244,7 @@ export function SettingsPage() {
         <button
           type="button"
           onClick={handleReset}
-          className="w-full border border-cinnabar/50 px-4 py-3 text-xs font-medium uppercase tracking-[0.08em] text-cinnabar rounded-card hover:bg-cinnabar/5"
+          className="min-h-[44px] w-full rounded-card border border-cinnabar/50 px-4 py-3 text-xs font-medium uppercase tracking-[0.08em] text-cinnabar hover:bg-cinnabar/5"
         >
           {t.settings.resetData}
         </button>

@@ -88,7 +88,7 @@ export function TabBar() {
       <Link
         key={item.to}
         to={item.to}
-        className={`flex flex-col items-center justify-center gap-1 py-1.5 transition-colors ${
+        className={`flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1 py-1.5 transition-colors ${
           active ? 'text-cinnabar' : 'text-ink-2 hover:text-ink'
         }`}
       >
@@ -106,7 +106,11 @@ export function TabBar() {
     <nav
       aria-label={t.a11y.primaryNav}
       className="sticky bottom-0 z-30 w-full overflow-visible border-t border-line bg-paper/95 backdrop-blur-sm"
-      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      style={{
+        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
+        paddingLeft: 'env(safe-area-inset-left, 0px)',
+        paddingRight: 'env(safe-area-inset-right, 0px)',
+      }}
     >
       <div className="grid h-16 grid-cols-5 items-center overflow-visible px-2">
         {leftItems.map(renderTab)}

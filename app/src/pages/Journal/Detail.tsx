@@ -94,7 +94,7 @@ export function JournalDetailPage() {
                   setSavedBanner(false);
                 }}
                 placeholder={t.journal.decisionPlaceholder}
-                className="w-full resize-none border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none rounded-card"
+                className="w-full resize-none rounded-card border border-line bg-paper px-3 py-2.5 text-base text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none"
               />
             </div>
 
@@ -111,7 +111,7 @@ export function JournalDetailPage() {
                   setSavedBanner(false);
                 }}
                 placeholder={t.journal.outcomePlaceholder}
-                className="w-full resize-none border border-line bg-paper px-3 py-2.5 text-sm text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none rounded-card"
+                className="w-full resize-none rounded-card border border-line bg-paper px-3 py-2.5 text-base text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none"
               />
             </div>
 

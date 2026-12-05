@@ -259,7 +259,7 @@ export function RitualStep({
           <button
             type="button"
             onClick={onStartOver}
-            className="type-label text-ink-3 hover:text-ink"
+            className="type-label -mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-end px-2 text-ink-3 hover:text-ink"
           >
             {t.cast.startOver}
           </button>
@@ -365,7 +365,7 @@ export function RitualStep({
               onPointerDown={handlePointerDown}
               onPointerUp={releaseHold}
               onPointerCancel={releaseHold}
-              className={`pointer-events-auto touch-none select-none relative overflow-hidden rounded-card border px-5 py-2.5 text-xs font-medium uppercase tracking-[0.06em] transition-all duration-150 focus:outline-none disabled:opacity-60 ${
+              className={`pointer-events-auto relative min-h-[44px] min-w-[44px] touch-none select-none overflow-hidden rounded-card border px-5 py-2.5 text-xs font-medium uppercase tracking-[0.06em] transition-all duration-150 focus:outline-none disabled:opacity-60 ${
                 holdArmed
                   ? 'border-cinnabar bg-cinnabar text-paper'
                   : shortHint

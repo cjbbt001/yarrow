@@ -23,6 +23,52 @@ export interface ActiveCastSession {
   lines: LineCast[];
 }
 
+export function migrateAppState(persistedState: unknown, version: number): unknown {
+  if (!persistedState || typeof persistedState !== 'object') {
+    return persistedState;
+  }
+  if (version >= 2) {
+    return persistedState;
+  }
+
+  const raw = persistedState as Record<string, unknown>;
+  const rawSettings =
+    raw.settings && typeof raw.settings === 'object'
+      ? { ...(raw.settings as Record<string, unknown>) }
+      : {};
+  delete rawSettings.demoMode;
+  delete rawSettings.simulateSubscribed;
+
+  const rawJournal = Array.isArray(raw.journal) ? raw.journal : [];
+  const cleanedJournal = rawJournal.filter((entry) => {
+    if (!entry || typeof entry !== 'object') return false;
+    const item = entry as Record<string, unknown>;
+    if (item.isDemoSeed === true) return false;
+    if (typeof item.id === 'string' && item.id.startsWith('seed-')) return false;
+    return true;
+  });
+
+  let cleanedActiveCast = raw.activeCast;
+  if (cleanedActiveCast && typeof cleanedActiveCast === 'object') {
+    const castCopy = { ...(cleanedActiveCast as Record<string, unknown>) };
+    delete castCopy.seededValues;
+    cleanedActiveCast = castCopy;
+  }
+
+  const nextState: Record<string, unknown> = {
+    ...raw,
+    settings: {
+      ...DEFAULT_SETTINGS,
+      ...rawSettings,
+    },
+    journal: cleanedJournal,
+    activeCast: cleanedActiveCast,
+  };
+  delete nextState.journalSeeded;
+
+  return nextState;
+}
+
 export function resolveEchoStatus(
   echo: DivinationRecord['echo'],
   nowMs = Date.now(),
@@ -169,6 +215,9 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'yarrow-store',
+      version: 2,
+      migrate: (persistedState, version) =>
+        migrateAppState(persistedState, version) as AppState,
     },
   ),
 );

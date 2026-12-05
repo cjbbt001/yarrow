@@ -13,12 +13,30 @@
       "reflectionPrompt": "Where can I channel high energy into one durable structure instead of five scattered sprints?"
     },
     "lines": [
-      { "position": 1, "modern": "Potential is still underground. Prepare quietly and resist the urge to announce plans prematurely." },
-      { "position": 2, "modern": "Your work is ready to be seen. Share it with a grounded mentor or peer who sharpens your thinking." },
-      { "position": 3, "modern": "High output brings subtle strain. Stay alert and review your commitments before fatigue blurs your judgment." },
-      { "position": 4, "modern": "You are hovering at a threshold between staying safe and leaping. Test the water deliberately." },
-      { "position": 5, "modern": "Clarity and capability align. Step forward fully and connect with allies who share the vision." },
-      { "position": 6, "modern": "Pushing past the peak invites unnecessary friction. Know when enough is built and leave room to breathe." }
+      {
+        "position": 1,
+        "modern": "Potential is still underground. Prepare quietly and resist the urge to announce plans prematurely."
+      },
+      {
+        "position": 2,
+        "modern": "Your work is ready to be seen. Share it with a grounded mentor or peer who sharpens your thinking."
+      },
+      {
+        "position": 3,
+        "modern": "High output brings subtle strain. Stay alert and review your commitments before fatigue blurs your judgment."
+      },
+      {
+        "position": 4,
+        "modern": "You are hovering at a threshold between staying safe and leaping. Test the water deliberately."
+      },
+      {
+        "position": 5,
+        "modern": "Clarity and capability align. Step forward fully and connect with allies who share the vision."
+      },
+      {
+        "position": 6,
+        "modern": "Pushing past the peak invites unnecessary friction. Know when enough is built and leave room to breathe."
+      }
     ]
   },
   {
@@ -35,12 +53,30 @@
       "reflectionPrompt": "What signal becomes obvious the moment I stop trying to control the room?"
     },
     "lines": [
-      { "position": 1, "modern": "Early frost signals a larger shift ahead. Pay attention to small patterns before they compound." },
-      { "position": 2, "modern": "Keep things simple, honest, and unforced. Natural alignment carries farther than clever tactics." },
-      { "position": 3, "modern": "Do reliable work without chasing immediate credit. Substance speaks when the timing opens." },
-      { "position": 4, "modern": "Keep your cards close for now. Quiet discretion protects space while conditions settle." },
-      { "position": 5, "modern": "Restraint paired with calm dignity brings trust. Let substance outweigh spectacle." },
-      { "position": 6, "modern": "Resisting a natural transition turns stubbornness into unnecessary friction. Soften and yield." }
+      {
+        "position": 1,
+        "modern": "Early frost signals a larger shift ahead. Pay attention to small patterns before they compound."
+      },
+      {
+        "position": 2,
+        "modern": "Keep things simple, honest, and unforced. Natural alignment carries farther than clever tactics."
+      },
+      {
+        "position": 3,
+        "modern": "Do reliable work without chasing immediate credit. Substance speaks when the timing opens."
+      },
+      {
+        "position": 4,
+        "modern": "Keep your cards close for now. Quiet discretion protects space while conditions settle."
+      },
+      {
+        "position": 5,
+        "modern": "Restraint paired with calm dignity brings trust. Let substance outweigh spectacle."
+      },
+      {
+        "position": 6,
+        "modern": "Resisting a natural transition turns stubbornness into unnecessary friction. Soften and yield."
+      }
     ]
   },
   {
@@ -57,19 +93,71 @@
       "reflectionPrompt": "If I stopped trying to solve the next two years tonight, what single thread could I untangle tomorrow?"
     },
     "lines": [
-      { "position": 1, "modern": "Pause before rushing forward. Stay rooted where you are and enlist steady allies before making a big move." },
-      { "position": 2, "modern": "Progress feels knotted and external offers seem tempting, yet premature compromise costs focus. Wait until clarity matures." },
-      { "position": 3, "modern": "Chasing opportunities without a guide leads into thickets. Pause and recalibrate rather than pushing deeper blind." },
-      { "position": 4, "modern": "Do not shoulder everything solo. Reach out to someone who genuinely complements your skills and move together." },
-      { "position": 5, "modern": "Goodwill is present, though your reach is still limited. Invest carefully in small, meaningful steps rather than grand promises." },
-      { "position": 6, "modern": "Spinning in place brings exhaustion. Step back from dead-end effort and reassess what actually deserves your energy." }
+      {
+        "position": 1,
+        "modern": "Pause before rushing forward. Stay rooted where you are and enlist steady allies before making a big move."
+      },
+      {
+        "position": 2,
+        "modern": "Progress feels knotted and external offers seem tempting, yet premature compromise costs focus. Wait until clarity matures."
+      },
+      {
+        "position": 3,
+        "modern": "Chasing opportunities without a guide leads into thickets. Pause and recalibrate rather than pushing deeper blind."
+      },
+      {
+        "position": 4,
+        "modern": "Do not shoulder everything solo. Reach out to someone who genuinely complements your skills and move together."
+      },
+      {
+        "position": 5,
+        "modern": "Goodwill is present, though your reach is still limited. Invest carefully in small, meaningful steps rather than grand promises."
+      },
+      {
+        "position": 6,
+        "modern": "Spinning in place brings exhaustion. Step back from dead-end effort and reassess what actually deserves your energy."
+      }
     ]
   },
   {
     "id": 4,
     "modernTitle": "Beginner's Clarity",
     "oneLiner": "Drop the pressure to already know; honest questions unlock better guidance than performing certainty.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Not knowing yet is a natural starting point, not a flaw. Sincere curiosity invites the right guidance when you are ready to listen.",
+    "modernSummary": "Like a spring emerging beneath a mountain, early understanding needs patience and clear boundaries to find its course. You do not have to perform expertise or force rapid answers. Ask one honest question, listen closely to the response, and let steady, principled practice turn uncertainty into quiet capability.",
+    "actionAdvice": {
+      "leanInto": "Asking one sincere, well-considered question and practicing what you learn before seeking more.",
+      "stepBackFrom": "Repeating the same demand for reassurance or pretending certainty when you are still learning.",
+      "reflectionPrompt": "Where can I trade the pressure to look capable for the freedom to be a sincere beginner?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Gentle structure helps clear confusion early, like loosening stiff constraints so you can learn. Use firm boundaries to get oriented, then ease off before discipline turns harsh."
+      },
+      {
+        "position": 2,
+        "modern": "Patience with inexperience creates real stability. Holding space for others while they learn—and welcoming unexpected perspectives—builds a steady foundation everyone can rely on."
+      },
+      {
+        "position": 3,
+        "modern": "Be careful not to hand over your judgment just because something looks polished or prosperous. Stay anchored in your own values rather than chasing external validation."
+      },
+      {
+        "position": 4,
+        "modern": "Feeling stuck in your own assumptions can make growth uncomfortable. Notice where pride or isolation is keeping you from asking for the perspective you need."
+      },
+      {
+        "position": 5,
+        "modern": "Meeting the moment with an open, unpretentious mind works in your favor. Willingness to learn without ego keeps the path clear and welcoming."
+      },
+      {
+        "position": 6,
+        "modern": "Correction works best when it protects rather than punishes. Set firm boundaries to prevent harm, not to overpower someone who is still finding their footing."
+      }
+    ]
   },
   {
     "id": 5,
@@ -85,25 +173,111 @@
       "reflectionPrompt": "How would I spend this waiting week if I trusted the answer would arrive in its own time?"
     },
     "lines": [
-      { "position": 1, "modern": "Stay back from the edge of urgency. Keep your normal rhythm while ambiguity sits on the horizon." },
-      { "position": 2, "modern": "Minor chatter or mixed feedback may test your nerves. Stay steady and avoid reactive replies." },
-      { "position": 3, "modern": "Hovering too close to a tense situation invites friction. Step back into calmer territory." },
-      { "position": 4, "modern": "Uncertainty feels close now. Hold your nerve, acknowledge the discomfort, and let space open." },
-      { "position": 5, "modern": "Keep taking care of your body and everyday joy while waiting. Steadiness keeps your judgment clear." },
-      { "position": 6, "modern": "An unexpected helper or shift arrives out of the pause. Greet the opening with respect and openness." }
+      {
+        "position": 1,
+        "modern": "Stay back from the edge of urgency. Keep your normal rhythm while ambiguity sits on the horizon."
+      },
+      {
+        "position": 2,
+        "modern": "Minor chatter or mixed feedback may test your nerves. Stay steady and avoid reactive replies."
+      },
+      {
+        "position": 3,
+        "modern": "Hovering too close to a tense situation invites friction. Step back into calmer territory."
+      },
+      {
+        "position": 4,
+        "modern": "Uncertainty feels close now. Hold your nerve, acknowledge the discomfort, and let space open."
+      },
+      {
+        "position": 5,
+        "modern": "Keep taking care of your body and everyday joy while waiting. Steadiness keeps your judgment clear."
+      },
+      {
+        "position": 6,
+        "modern": "An unexpected helper or shift arrives out of the pause. Greet the opening with respect and openness."
+      }
     ]
   },
   {
     "id": 6,
     "modernTitle": "Untangling Friction",
     "oneLiner": "Escalating an argument rarely solves it; seek a neutral third view and settle halfway.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Tension does not mean you have to fight to the bitter end. Stepping back early protects your energy and opens a fairer resolution.",
+    "modernSummary": "When sky and water pull in opposite directions, pushing harder only deepens the deadlock. Even when your intentions are sincere, forcing a dispute all the way to an extreme leaves everyone drained. Pause before committing to conflict, consult a grounded neutral perspective, and aim for a balanced middle ground rather than a total win.",
+    "actionAdvice": {
+      "leanInto": "Checking your opening assumptions, seeking a fair third-party view, and settling at a reasonable midpoint.",
+      "stepBackFrom": "Escalating an argument to prove a point or launching big, risky moves while trust is strained.",
+      "reflectionPrompt": "Am I seeking real resolution here, or am I trying to win an argument at the cost of my peace?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Letting a disagreement drop early spares you a long entanglement. A few passing remarks may sting briefly, yet stepping away brings a calm outcome."
+      },
+      {
+        "position": 2,
+        "modern": "When the odds are clearly uneven, quietly stepping back to smaller, safer ground is wisdom, not defeat. Protecting your base keeps unnecessary trouble away."
+      },
+      {
+        "position": 3,
+        "modern": "Anchor yourself in steady, proven commitments rather than chasing contested credit. Even in a tense spot, quiet integrity sees you through without claiming spotlight."
+      },
+      {
+        "position": 4,
+        "modern": "Realizing a fight is unwinnable lets you return to what truly matters. Letting go of the urge to contend restores clarity and steady peace."
+      },
+      {
+        "position": 5,
+        "modern": "When a dispute is brought before fair, impartial judgment and grounded in truth, clarity prevails and the outcome settles cleanly."
+      },
+      {
+        "position": 6,
+        "modern": "A victory won through relentless contention rarely stays intact for long. What is seized through friction can easily slip away again."
+      }
+    ]
   },
   {
     "id": 7,
     "modernTitle": "Disciplined Focus",
     "oneLiner": "Rally scattered attention behind one clear standard and accountable leadership.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Scattered effort softens when given clear structure. Steady, experienced leadership—starting with how you organize yourself—turns pressure into poise.",
+    "modernSummary": "Like groundwater held beneath the earth, real strength needs containment and discipline to be useful. This is a moment to rally around one clear purpose, establish fair rules from the start, and rely on seasoned judgment. Avoid competing agendas or impulsive shortcuts; patient, well-ordered coordination builds lasting momentum.",
+    "actionAdvice": {
+      "leanInto": "Setting clear ground rules, aligning behind one capable lead, and channeling energy with discipline.",
+      "stepBackFrom": "Divided decision-making, vague expectations, or rewarding short-term opportunism.",
+      "reflectionPrompt": "Where does my current effort need clearer structure and a single accountable standard?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "How you begin sets the tone for everything that follows. Ground your launch in clear, sound principles so discipline supports the work instead of faltering."
+      },
+      {
+        "position": 2,
+        "modern": "Staying right in the thick of the effort with calm accountability earns real trust. Steady presence at the center keeps the whole effort aligned."
+      },
+      {
+        "position": 3,
+        "modern": "Too many uncoordinated voices pull the work off course. Clear single-point ownership prevents confusion and wasted energy."
+      },
+      {
+        "position": 4,
+        "modern": "Pulling back to regroup is not a failure; it is sound strategy. Stepping aside when conditions are off preserves strength without regret."
+      },
+      {
+        "position": 5,
+        "modern": "When action is clearly warranted, speak plainly and commit. Just make sure responsibility rests with seasoned leadership rather than divided amateurs."
+      },
+      {
+        "position": 6,
+        "modern": "As the effort wraps up, distribute roles and recognition thoughtfully. Entrust lasting responsibilities to people of integrity, not self-serving opportunists."
+      }
+    ]
   },
   {
     "id": 8,
@@ -119,25 +293,111 @@
       "reflectionPrompt": "Who are two people whose perspective would make this decision feel less lonely today?"
     },
     "lines": [
-      { "position": 1, "modern": "Sincerity beats polish. Show up honestly in relationships and trust grows naturally." },
-      { "position": 2, "modern": "Build connection from self-respect, not people-pleasing. Keep your own center intact." },
-      { "position": 3, "modern": "Notice when you are investing energy in people whose values pull away from yours. Adjust quietly." },
-      { "position": 4, "modern": "Open alignment with capable allies strengthens both sides. Step forward without hedging." },
-      { "position": 5, "modern": "Keep doors open without clinging. Those who resonate will stay; let others pass freely." },
-      { "position": 6, "modern": "Waiting too long to commit misses the moment of connection. Choose who you stand with." }
+      {
+        "position": 1,
+        "modern": "Sincerity beats polish. Show up honestly in relationships and trust grows naturally."
+      },
+      {
+        "position": 2,
+        "modern": "Build connection from self-respect, not people-pleasing. Keep your own center intact."
+      },
+      {
+        "position": 3,
+        "modern": "Notice when you are investing energy in people whose values pull away from yours. Adjust quietly."
+      },
+      {
+        "position": 4,
+        "modern": "Open alignment with capable allies strengthens both sides. Step forward without hedging."
+      },
+      {
+        "position": 5,
+        "modern": "Keep doors open without clinging. Those who resonate will stay; let others pass freely."
+      },
+      {
+        "position": 6,
+        "modern": "Waiting too long to commit misses the moment of connection. Choose who you stand with."
+      }
     ]
   },
   {
     "id": 9,
     "modernTitle": "Small Accumulations",
     "oneLiner": "Big breakthroughs are blocked for now; win through tiny, patient refinements.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "A pause before the rain is not a dead end. Quiet, steady refinements now are gathering the momentum you cannot yet see.",
+    "modernSummary": "Dense clouds gather without breaking into rain—conditions are building, yet big breakthroughs are not quite ripe. Like wind gently shaping the sky, this is a season for small, thoughtful adjustments rather than sweeping leaps. Tend to your daily craft, build sincere rapport with those nearby, and let readiness mature naturally.",
+    "actionAdvice": {
+      "leanInto": "Small, consistent improvements, clear communication, and refining how you present your work.",
+      "stepBackFrom": "Forcing a dramatic breakthrough before conditions are ripe or letting minor friction spark resentment.",
+      "reflectionPrompt": "What small, patient adjustment can I make today while the larger picture is still taking shape?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Returning smoothly to your own natural path keeps things uncomplicated. When you stay true to your pace, progress unfolds cleanly."
+      },
+      {
+        "position": 2,
+        "modern": "Being gently drawn back onto a steady course alongside trusted peers brings quiet reassurance and solid footing."
+      },
+      {
+        "position": 3,
+        "modern": "Trying to force speed when the structure is not ready creates friction—wheels slip and close allies pull apart. Slow down and check the alignment."
+      },
+      {
+        "position": 4,
+        "modern": "Sincerity dissolves tension before it turns into conflict. Speaking honestly calms anxiety and clears away unnecessary fear."
+      },
+      {
+        "position": 5,
+        "modern": "Wholehearted trust binds people together. When you share resources and goodwill openly with those beside you, everyone moves further."
+      },
+      {
+        "position": 6,
+        "modern": "The rain finally arrives and accumulation reaches its peak. Pause here and honor what has been built rather than pushing past fullness."
+      }
+    ]
   },
   {
     "id": 10,
     "modernTitle": "Careful Footing",
     "oneLiner": "Walk into high-stakes terrain with courtesy, poise, and clear awareness of boundaries.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Walking near high stakes calls for steadiness, not fear. Courtesy, clarity, and mindful footing carry you safely through.",
+    "modernSummary": "Even when stepping into sensitive territory—like treading near a tiger's tail—poise and respect keep harm at bay. Heaven above and marsh below remind us that clear roles and grounded manners settle everyone's nerves. Move step by step with self-awareness, neither overreaching nor shrinking back.",
+    "actionAdvice": {
+      "leanInto": "Measured pacing, genuine courtesy, and knowing your exact role before speaking or acting.",
+      "stepBackFrom": "Bluffing beyond your actual capability or charging ahead without reading the room.",
+      "reflectionPrompt": "Where does this situation ask for extra tact, humility, and careful attention to boundaries?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Begin simply and without pretension. Walking forward with plain sincerity keeps your footing clean and free of unnecessary complications."
+      },
+      {
+        "position": 2,
+        "modern": "A quiet, uncluttered path lies open when you stay centered and unhurried. Contentment with steady progress brings lasting peace."
+      },
+      {
+        "position": 3,
+        "modern": "Overestimating your readiness invites trouble. Forcing a role you are not equipped for leads to avoidable friction—pause and assess honestly."
+      },
+      {
+        "position": 4,
+        "modern": "Healthy caution in a delicate situation is your best ally. Respecting the risks sharpens your focus and leads to a safe outcome."
+      },
+      {
+        "position": 5,
+        "modern": "Decisive action in a high-stakes spot requires extra awareness. Even when you are right, stay alert to how power and pressure affect others."
+      },
+      {
+        "position": 6,
+        "modern": "Look back over the path you have walked and check its pattern. When your steps have been consistent and whole, the cycle closes well."
+      }
+    ]
   },
   {
     "id": 11,
@@ -153,43 +413,231 @@
       "reflectionPrompt": "What steady foundation can I lock in during this good window so future dips feel manageable?"
     },
     "lines": [
-      { "position": 1, "modern": "Momentum spreads across connected efforts. Move with your peers; one good step pulls others along." },
-      { "position": 2, "modern": "Hold generous patience for imperfect realities while keeping clear personal standards." },
-      { "position": 3, "modern": "Smooth seasons naturally ripple into tests later. Stay grounded and appreciate stability without panic." },
-      { "position": 4, "modern": "Drop guarded status games and connect candidly with the people around you." },
-      { "position": 5, "modern": "Quiet humility creates lasting goodwill and strengthens shared purpose." },
-      { "position": 6, "modern": "When an old structure reaches its limit, do not force restoration through pride—adapt cleanly." }
+      {
+        "position": 1,
+        "modern": "Momentum spreads across connected efforts. Move with your peers; one good step pulls others along."
+      },
+      {
+        "position": 2,
+        "modern": "Hold generous patience for imperfect realities while keeping clear personal standards."
+      },
+      {
+        "position": 3,
+        "modern": "Smooth seasons naturally ripple into tests later. Stay grounded and appreciate stability without panic."
+      },
+      {
+        "position": 4,
+        "modern": "Drop guarded status games and connect candidly with the people around you."
+      },
+      {
+        "position": 5,
+        "modern": "Quiet humility creates lasting goodwill and strengthens shared purpose."
+      },
+      {
+        "position": 6,
+        "modern": "When an old structure reaches its limit, do not force restoration through pride—adapt cleanly."
+      }
     ]
   },
   {
     "id": 12,
     "modernTitle": "Temporary Gridlock",
     "oneLiner": "Channels feel closed externally; protect your inner values and wait out the blockage.",
-    "energyTag": "Rest"
+    "energyTag": "Rest",
+    "curated": true,
+    "reassurance": "A stalled season is not permanent. When external channels close, protecting your integrity and energy prepares you for the turn.",
+    "modernSummary": "Heaven and earth seem to drift apart without connecting—conversations stall and shared momentum thins out. Rather than forcing breakthroughs against a closed door, conserve your strength, keep your values quiet and intact, and refuse tempting compromises. Gridlock eventually loosens from the top down; stay alert and ready for renewal.",
+    "actionAdvice": {
+      "leanInto": "Quiet self-preservation, staying aligned with trusted peers, and keeping your standards intact.",
+      "stepBackFrom": "Chasing hollow status or pouring energy into unresponsive systems.",
+      "reflectionPrompt": "What deserves to be quietly protected while external momentum is temporarily paused?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Like pulling grass whose roots are intertwined, your choices ripple through your circle. Staying steady and principled keeps your group grounded."
+      },
+      {
+        "position": 2,
+        "modern": "Patience and composure help you weather a dry spell. Accept the temporary limits gracefully without compromising your deeper direction."
+      },
+      {
+        "position": 3,
+        "modern": "Notice any quiet discomfort about misaligned motives or compromises. Acknowledging that unease honestly is the first step back to clarity."
+      },
+      {
+        "position": 4,
+        "modern": "When timing and purpose finally align, action flows cleanly again. Trusted companions gather around shared, grounded work."
+      },
+      {
+        "position": 5,
+        "modern": "As gridlock begins to lift, stay humble and vigilant—like tying yourself firmly to deep-rooted mulberry trees so progress holds."
+      },
+      {
+        "position": 6,
+        "modern": "Stagnation gives way at last. What felt heavy and closed opens into genuine relief and renewed joy."
+      }
+    ]
   },
   {
     "id": 13,
     "modernTitle": "Shared Purpose",
     "oneLiner": "Step outside private circles and collaborate transparently around a common goal.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "True connection grows in the open air, beyond narrow cliques. Shared purpose builds bridges across differences.",
+    "modernSummary": "Like fire rising to meet the open sky, genuine fellowship thrives on transparency and broad perspective. Step outside familiar echo chambers and invite diverse strengths around a common goal. Organize roles clearly so everyone's contribution fits, and cross-boundary collaboration will carry you across big challenges.",
+    "actionAdvice": {
+      "leanInto": "Open, inclusive collaboration and clear organization across different backgrounds.",
+      "stepBackFrom": "Clinging to narrow cliques, hidden agendas, or needless turf battles.",
+      "reflectionPrompt": "Who outside my usual circle shares this goal, and how can I invite them in openly?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Stepping right outside your front gate to greet others in the open sets an honest, welcoming tone with no hidden walls."
+      },
+      {
+        "position": 2,
+        "modern": "Limiting cooperation only to your inner circle feels comfortable at first, yet narrows your reach and brings quiet regret later."
+      },
+      {
+        "position": 3,
+        "modern": "Guarding yourself in silence and watching from a high ridge keeps everyone stuck in mistrust. Waiting indefinitely solves nothing."
+      },
+      {
+        "position": 4,
+        "modern": "Even when you are poised to push back from a strong position, choosing restraint over attack opens the door to goodwill."
+      },
+      {
+        "position": 5,
+        "modern": "True alignment sometimes follows real struggle and honest emotion. Once misunderstandings clear, genuine reunion feels deeply earned."
+      },
+      {
+        "position": 6,
+        "modern": "Meeting others on neutral, open ground—even without total uniformity—leaves no room for regret and keeps peace intact."
+      }
+    ]
   },
   {
     "id": 14,
     "modernTitle": "Abundant Clarity",
     "oneLiner": "Resources and visibility are plentiful; steward them with generosity and restraint.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Abundance is flowing your way. Pairing visible success with humility and generosity turns good timing into lasting trust.",
+    "modernSummary": "Fire shining high in the sky illuminates everything clearly—resources, talent, and support are plentiful right now. True prosperity is measured not by hoarding, but by how wisely you steward it: lift up what is constructive, curb what harms, and carry yourself with calm dignity rather than flashiness.",
+    "actionAdvice": {
+      "leanInto": "Generous stewardship, backing worthy people, and staying grounded amid visibility.",
+      "stepBackFrom": "Showing off excess, taking smooth conditions for granted, or neglecting quiet risks.",
+      "reflectionPrompt": "How can I use the resources and goodwill I currently hold to create lasting value for others too?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Right now there is no harm in sight, yet staying mindful of potential pitfalls keeps your footing secure from day one."
+      },
+      {
+        "position": 2,
+        "modern": "Like a sturdy wagon built to carry a heavy load, your capacity matches the task. Move forward confidently with what you have built."
+      },
+      {
+        "position": 3,
+        "modern": "A generous leader shares abundance for the wider good rather than clinging to it privately—a level of trust only maturity can hold."
+      },
+      {
+        "position": 4,
+        "modern": "Keeping your own success understated and restrained protects you from envy and excess. Knowing how to dial back keeps everything steady."
+      },
+      {
+        "position": 5,
+        "modern": "Sincerity inspires mutual trust across the board. Pair that warmth with clear, quiet dignity so respect stays natural."
+      },
+      {
+        "position": 6,
+        "modern": "When humility, generosity, and right action align, support arrives naturally from every direction, bringing smooth, all-around ease."
+      }
+    ]
   },
   {
     "id": 15,
     "modernTitle": "Quiet Modesty",
     "oneLiner": "Understate your ego and level out extremes; steady fairness earns enduring respect.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Quiet steadiness outlasts loud display. Leveling out extremes and staying grounded brings every effort to a good finish.",
+    "modernSummary": "A mountain resting quietly beneath the earth—true strength does not need to tower over anyone. Modesty here is not shrinking yourself; it is balancing excess with what is lacking so relationships and work feel fair and sustainable. Keep your ego light, honor others' contributions, and you will see things through cleanly.",
+    "actionAdvice": {
+      "leanInto": "Fairness, understated confidence, and sharing credit generously with those who helped.",
+      "stepBackFrom": "Inflating your own importance or letting imbalance build up unaddressed.",
+      "reflectionPrompt": "Where can I soften my ego a notch and bring more fairness into how effort and credit are shared?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Double humility at the very start gives you remarkable calm. Even major challenges can be crossed smoothly when ego stays out of the way."
+      },
+      {
+        "position": 2,
+        "modern": "Sincere modesty naturally makes itself felt without needing to advertise. Staying steady and genuine brings quiet, lasting good."
+      },
+      {
+        "position": 3,
+        "modern": "Carrying real responsibility while remaining humble is rare and deeply respected. Stay consistent, and your work reaches a rewarding finish."
+      },
+      {
+        "position": 4,
+        "modern": "Even when your position gives you room to act freely, choosing to express humility actively keeps every door open and harmonious."
+      },
+      {
+        "position": 5,
+        "modern": "Without relying on flashy wealth or status, sincerity rallies neighbors to your side—allowing decisive action to land cleanly."
+      },
+      {
+        "position": 6,
+        "modern": "When humility is genuine and recognized, firm corrective action stays focused close to home, putting your own house in order first."
+      }
+    ]
   },
   {
     "id": 16,
     "modernTitle": "Gathered Enthusiasm",
     "oneLiner": "Channel rising excitement into rhythmic preparation rather than fleeting hype.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Rising energy feels exciting, and it serves you best when paired with rhythm and foresight rather than fleeting hype.",
+    "modernSummary": "Thunder bursting from the earth stirs everything awake—vitality and enthusiasm are surging. This momentum can rally people and launch meaningful initiatives, provided you anchor it in preparation and shared purpose. Enjoy the spark without getting swept into complacency or empty applause.",
+    "actionAdvice": {
+      "leanInto": "Channeling excitement into clear planning, shared celebration, and steady readiness.",
+      "stepBackFrom": "Bragging early, chasing easy validation, or mistaking buzz for finished work.",
+      "reflectionPrompt": "How can I turn this burst of enthusiasm into a rhythmic, sustainable habit?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Boasting about early excitement before the work is done scatters your focus. Keep your energy grounded instead of performing success."
+      },
+      {
+        "position": 2,
+        "modern": "Staying firm as a rock—spotting shifts early and acting before things drag on—keeps you centered, clear, and well-protected."
+      },
+      {
+        "position": 3,
+        "modern": "Looking upward for favors while indulging in comfort delays your own growth. Wake up early to what needs doing before regret sets in."
+      },
+      {
+        "position": 4,
+        "modern": "When your enthusiasm is genuine and inspiring, people gather naturally like hairpins clasping together. Trust yourself and step forward without doubt."
+      },
+      {
+        "position": 5,
+        "modern": "A lingering constraint slows you down without breaking you. Steady care keeps you resilient while you work through it patiently."
+      },
+      {
+        "position": 6,
+        "modern": "Even if you have gotten carried away in comfort or distraction, waking up and changing course—even late—clears the slate cleanly."
+      }
+    ]
   },
   {
     "id": 17,
@@ -205,49 +653,271 @@
       "reflectionPrompt": "If I stopped forcing the old plan, what path already feels alive and welcoming?"
     },
     "lines": [
-      { "position": 1, "modern": "Your standards are shifting for the better. Step outside familiar routines and learn from fresh company." },
-      { "position": 2, "modern": "Notice where short-term comfort steals time from deeper growth. Choose the wiser commitment." },
-      { "position": 3, "modern": "Outgrowing an old habit or circle feels bittersweet, yet staying aligned with maturity brings steadiness." },
-      { "position": 4, "modern": "People are drawn to clear, unforced conviction. Stay honest about your motives as momentum gathers." },
-      { "position": 5, "modern": "Confidence in what is true creates natural resonance without heavy persuasion." },
-      { "position": 6, "modern": "Deep trust and commitment settle into place, anchoring the next chapter cleanly." }
+      {
+        "position": 1,
+        "modern": "Your standards are shifting for the better. Step outside familiar routines and learn from fresh company."
+      },
+      {
+        "position": 2,
+        "modern": "Notice where short-term comfort steals time from deeper growth. Choose the wiser commitment."
+      },
+      {
+        "position": 3,
+        "modern": "Outgrowing an old habit or circle feels bittersweet, yet staying aligned with maturity brings steadiness."
+      },
+      {
+        "position": 4,
+        "modern": "People are drawn to clear, unforced conviction. Stay honest about your motives as momentum gathers."
+      },
+      {
+        "position": 5,
+        "modern": "Confidence in what is true creates natural resonance without heavy persuasion."
+      },
+      {
+        "position": 6,
+        "modern": "Deep trust and commitment settle into place, anchoring the next chapter cleanly."
+      }
     ]
   },
   {
     "id": 18,
     "modernTitle": "Repairing Neglect",
     "oneLiner": "Address what quietly spoiled over time; clean repair sets up a fresh baseline.",
-    "energyTag": "Pivot"
+    "energyTag": "Pivot",
+    "curated": true,
+    "reassurance": "What has quietly worn down over time can be cleanly repaired. Honest care now resets the foundation for something healthier.",
+    "modernSummary": "Wind stirring beneath a mountain uncovers what has stagnated in the dark. Rather than ignoring old clutter, outdated habits, or inherited friction, face them directly with thoughtful planning—reviewing how things got here and mapping the next steps clearly. Careful repair revitalizes both your work and your peace of mind.",
+    "actionAdvice": {
+      "leanInto": "Tracing the root cause calmly, fixing neglected systems step by step, and planning before and after the turn.",
+      "stepBackFrom": "Sweeping old issues under the rug or attacking sensitive relationships with blunt force.",
+      "reflectionPrompt": "What neglected habit, commitment, or messy corner is quietly asking for honest repair right now?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Stepping up to mend inherited problems takes courage. The task feels delicate at first, yet capable care brings a clean, positive outcome."
+      },
+      {
+        "position": 2,
+        "modern": "When repairing sensitive, relational matters, avoid rigid perfectionism. Gentle flexibility heals far more effectively than sharp insistence."
+      },
+      {
+        "position": 3,
+        "modern": "Being a little too forceful during cleanup may leave minor friction, yet your willingness to take responsibility prevents any major harm."
+      },
+      {
+        "position": 4,
+        "modern": "Treating long-standing neglect too casually only lets it linger. Leaving it unaddressed eventually brings avoidable regret."
+      },
+      {
+        "position": 5,
+        "modern": "Tackling deep-rooted issues with capable support and sound methods earns genuine appreciation and restores lasting order."
+      },
+      {
+        "position": 6,
+        "modern": "Step back from outer obligations to tend your own higher craft and inner clarity—choosing quiet integrity over worldly acclaim."
+      }
+    ]
   },
   {
     "id": 19,
     "modernTitle": "Rising Approach",
     "oneLiner": "Supportive momentum is drawing closer; engage warmly while planning for eventual cycles.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Supportive momentum is moving closer. Engage warmly and generously now, while remembering that every tide eventually turns.",
+    "modernSummary": "Earth resting beside the marsh nourishes everything without exhaustion. Growth and connection are expanding right now, making this a fertile time to teach, collaborate, and show up with open-hearted leadership. Still, stay mindful of natural cycles—build habits and buffers today that will hold steady when the season eventually shifts.",
+    "actionAdvice": {
+      "leanInto": "Generous engagement, sharing knowledge openly, and building durable foundations while momentum is strong.",
+      "stepBackFrom": "Assuming peak conditions last forever or advancing just to please others without substance.",
+      "reflectionPrompt": "How can I make the most of today's rising momentum while keeping my footing steady for future cycles?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Stepping forward in sync with a trusted partner and staying grounded in your principles brings steady, welcome progress."
+      },
+      {
+        "position": 2,
+        "modern": "Shared momentum and mutual alignment open doors in every direction. Move ahead with quiet confidence."
+      },
+      {
+        "position": 3,
+        "modern": "Chasing smooth praise or easy sweetness without real substance leads nowhere. Yet noticing the gap early lets you course-correct cleanly."
+      },
+      {
+        "position": 4,
+        "modern": "Approaching others with genuine attentiveness and zero pretense creates effortless trust and keeps your path clear."
+      },
+      {
+        "position": 5,
+        "modern": "Leading with clear judgment and calm discernment—knowing when to empower and when to guide—brings lasting success."
+      },
+      {
+        "position": 6,
+        "modern": "Approaching life with wholehearted honesty and generosity enriches everyone around you and leaves no room for regret."
+      }
+    ]
   },
   {
     "id": 20,
     "modernTitle": "Wide Observation",
     "oneLiner": "Step onto higher ground and observe patterns calmly before making your next move.",
-    "energyTag": "Rest"
+    "energyTag": "Rest",
+    "curated": true,
+    "reassurance": "Pausing before action is not hesitation—it is clarity. Stepping back to observe deeply brings your next move into sharp focus.",
+    "modernSummary": "Like wind sweeping wide across the earth, this is a moment for broad, unhurried perspective rather than immediate action. Picture the quiet stillness before a ceremony begins: your sincerity and presence already speak volumes. Step back from narrow details, examine your own patterns alongside the wider landscape, and let insight mature naturally.",
+    "actionAdvice": {
+      "leanInto": "Stepping back to see the whole pattern, quiet self-reflection, and leading by calm example.",
+      "stepBackFrom": "Rushing into premature decisions or judging the whole picture from a tiny peephole.",
+      "reflectionPrompt": "If I step back and view my situation from higher ground, what pattern becomes clear that I missed up close?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Seeing only the surface like a casual bystander is fine for minor matters, yet falls short when deeper responsibility is yours."
+      },
+      {
+        "position": 2,
+        "modern": "Peeking through a narrow crack limits your understanding. Broaden your vantage point instead of settling for a cramped view."
+      },
+      {
+        "position": 3,
+        "modern": "Examine the actual course of your own life and energy. Letting honest self-awareness guide whether to advance or pause keeps you aligned."
+      },
+      {
+        "position": 4,
+        "modern": "Studying excellence and seeing how healthy systems thrive equips you to step onto larger stages with confidence."
+      },
+      {
+        "position": 5,
+        "modern": "Observing your own conduct and its impact on others keeps you grounded. Steady self-examination prevents avoidable missteps."
+      },
+      {
+        "position": 6,
+        "modern": "Stepping back to view your character with clear detachment helps you stay true to your highest standards without falling into error."
+      }
+    ]
   },
   {
     "id": 21,
     "modernTitle": "Cutting Through",
     "oneLiner": "Clear an obvious obstruction with direct, fair firmness rather than lingering ambiguity.",
-    "energyTag": "Pivot"
+    "energyTag": "Pivot",
+    "curated": true,
+    "reassurance": "A clear snag is ready to be addressed directly—fairness and calm resolve will restore natural flow.",
+    "modernSummary": "Thunder and lightning clear the air together, and Biting Through points to an obstruction that will not dissolve through avoidance. Like biting cleanly through something tough, progress comes from naming the issue plainly and applying fair, proportionate boundaries. You do not need harshness or drama—just clear standards, steady follow-through, and the willingness to resolve what has been left hanging.",
+    "actionAdvice": {
+      "leanInto": "Having the direct, fair conversation or setting the clear boundary you have been postponing.",
+      "stepBackFrom": "Letting resentment simmer in silence or overcorrecting with unnecessary harshness.",
+      "reflectionPrompt": "What lingering ambiguity would feel lighter the moment I address it with calm clarity?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "A small early check—like a stubbed toe—stops a habit before it hardens. Taking a gentle correction seriously now prevents a much heavier reckoning later."
+      },
+      {
+        "position": 2,
+        "modern": "Addressing an easy surface issue can still carry you too far if momentum turns into zeal. Be thorough, yet know where to stop."
+      },
+      {
+        "position": 3,
+        "modern": "Working through an old, tough disagreement feels unpleasant and leaves a bitter taste, yet facing it squarely clears the air without lasting harm."
+      },
+      {
+        "position": 4,
+        "modern": "Biting into the hardest part—meat on the bone—requires steady nerve. Acknowledge the difficulty, stay principled, and your effort will yield solid resolve."
+      },
+      {
+        "position": 5,
+        "modern": "Navigating a delicate knot reveals real value, like finding gold in tough work. Stay balanced, remain aware of the stakes, and act with quiet integrity."
+      },
+      {
+        "position": 6,
+        "modern": "Ignoring repeated feedback until you can no longer hear it leads to a painful impasse. Pause and listen before pride closes the door."
+      }
+    ]
   },
   {
     "id": 22,
     "modernTitle": "Quiet Form",
     "oneLiner": "Polish presentation in small matters, while letting substance carry major choices.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Quiet grace adds warmth to small moments while letting true substance guide the bigger choices.",
+    "modernSummary": "Fire glowing softly beneath a mountain gives Adornment its gentle light. This is a good moment to refine how you express, present, and care for daily details, without mistaking polish for the whole foundation. Let beauty and courtesy serve clarity in everyday matters, while keeping major decisions anchored in plain, unadorned truth.",
+    "actionAdvice": {
+      "leanInto": "Thoughtful presentation, warm courtesy, and bringing care to small daily details.",
+      "stepBackFrom": "Over-decorating a weak plan or deciding weighty matters by appearances alone.",
+      "reflectionPrompt": "Where does a touch of care elevate the moment, and where is plain simplicity stronger?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Choosing to walk with dignity rather than ride in borrowed style shows quiet self-respect. Integrity in how you move matters more than status."
+      },
+      {
+        "position": 2,
+        "modern": "Refining outer appearance works best when it follows and supports the inner frame, rather than trying to lead on its own."
+      },
+      {
+        "position": 3,
+        "modern": "When life feels richly graced and admired, stay grounded in steady values so appreciation deepens into lasting trust."
+      },
+      {
+        "position": 4,
+        "modern": "Stripping away ornate display reveals sincere connection—like arriving in simple white, not to compete, but to meet as an equal partner."
+      },
+      {
+        "position": 5,
+        "modern": "Offering a modest, heartfelt gift in a quiet setting may look understated, yet genuine sincerity brings warmth and lasting goodwill."
+      },
+      {
+        "position": 6,
+        "modern": "True elegance returns to plainness—white unadorned. When form and substance align effortlessly, nothing extra needs to be proved."
+      }
+    ]
   },
   {
     "id": 23,
     "modernTitle": "Stripping Back",
     "oneLiner": "Outworn structures are shedding away; do not prop up what has finished its cycle.",
-    "energyTag": "Rest"
+    "energyTag": "Rest",
+    "curated": true,
+    "reassurance": "Letting outworn forms fall away quietly protects your energy for what will endure.",
+    "modernSummary": "A mountain resting lightly on the earth reminds us that erosion is a natural part of cycles. Stripping Away signals a season where pushing forward drains more than it builds. Instead of propping up habits, roles, or plans that have run their course, fortify your base—rest, care for your foundation, and allow what is ready to shed to leave cleanly.",
+    "actionAdvice": {
+      "leanInto": "Reinforcing your core support, resting, and simplifying commitments down to essentials.",
+      "stepBackFrom": "Forcing new initiatives or clinging to structures that are visibly crumbling.",
+      "reflectionPrompt": "What am I working hard to prop up that is actually ready to be released?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Wear shows first at the base, like a bed frame loosening at the legs. Ignoring early signs of strain only weakens your footing further."
+      },
+      {
+        "position": 2,
+        "modern": "The wear reaches closer to the frame itself. Pause expansion and tend to structural stability before taking on more weight."
+      },
+      {
+        "position": 3,
+        "modern": "Even while surrounded by things unraveling, choosing to release what is outdated keeps you aligned with the shift without blame."
+      },
+      {
+        "position": 4,
+        "modern": "When strain touches daily comfort directly, resisting the change hurts more than accepting it. Step back and protect your well-being."
+      },
+      {
+        "position": 5,
+        "modern": "Guiding remaining resources in calm order—like a neat string of fish—brings quiet cooperation and turns a delicate phase into steady care."
+      },
+      {
+        "position": 6,
+        "modern": "A ripe fruit remains uneaten, holding the seed of the next season. Grounded integrity carries you forward, while forcing things only undoes shelter."
+      }
+    ]
   },
   {
     "id": 24,
@@ -263,37 +933,191 @@
       "reflectionPrompt": "What tiny daily habit quietly restores my clarity when I feel scattered?"
     },
     "lines": [
-      { "position": 1, "modern": "Notice when you drift off course early and return gently without harsh self-criticism." },
-      { "position": 2, "modern": "Letting go of ego makes resetting easy. Stay close to grounded, calming influences." },
-      { "position": 3, "modern": "Repeated back-and-forth creates fatigue, yet recognizing the pattern immediately puts you back in motion." },
-      { "position": 4, "modern": "Even in a noisy environment, choosing your own honest pace keeps you centered." },
-      { "position": 5, "modern": "Own your reset calmly and thoughtfully; steady self-reflection clears lingering doubt." },
-      { "position": 6, "modern": "Ignoring clear feedback to slow down invites deeper exhaustion. Pause while the lesson is light." }
+      {
+        "position": 1,
+        "modern": "Notice when you drift off course early and return gently without harsh self-criticism."
+      },
+      {
+        "position": 2,
+        "modern": "Letting go of ego makes resetting easy. Stay close to grounded, calming influences."
+      },
+      {
+        "position": 3,
+        "modern": "Repeated back-and-forth creates fatigue, yet recognizing the pattern immediately puts you back in motion."
+      },
+      {
+        "position": 4,
+        "modern": "Even in a noisy environment, choosing your own honest pace keeps you centered."
+      },
+      {
+        "position": 5,
+        "modern": "Own your reset calmly and thoughtfully; steady self-reflection clears lingering doubt."
+      },
+      {
+        "position": 6,
+        "modern": "Ignoring clear feedback to slow down invites deeper exhaustion. Pause while the lesson is light."
+      }
     ]
   },
   {
     "id": 25,
     "modernTitle": "Uncontrived Integrity",
     "oneLiner": "Act from clean intent without hidden agendas; drop over-calculating every angle.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Simplicity and honest intent keep you steadier than overthinking every possible outcome.",
+    "modernSummary": "Thunder rolling beneath the sky awakens all things in their natural, uncontrived rhythm. Innocence invites you to act from clean motives without schemes or hidden agendas. When you stop trying to engineer every result in advance, clarity returns. Stay true to what is right in front of you, and let unexpected bumps pass without overreacting.",
+    "actionAdvice": {
+      "leanInto": "Acting with straightforward honesty and letting results unfold naturally.",
+      "stepBackFrom": "Over-calculating outcomes, chasing guaranteed payoffs, or forcing a fix.",
+      "reflectionPrompt": "How would I handle this situation if I had nothing to prove and no angle to play?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Moving forward from pure, uncomplicated intent brings a clean start. Trust your honest impulse before doubt tangles it."
+      },
+      {
+        "position": 2,
+        "modern": "Do the work in front of you without obsessing over the harvest. When you release transactional expectations, effort flows freely."
+      },
+      {
+        "position": 3,
+        "modern": "Sometimes an unexpected mishap lands on your doorstep through no fault of yours—like losing a tethered ox. Accept the surprise calmly without blaming yourself."
+      },
+      {
+        "position": 4,
+        "modern": "Staying steady and true to your own path keeps you grounded. You do not need external validation to remain on solid footing."
+      },
+      {
+        "position": 5,
+        "modern": "A passing discomfort that arose without wrongdoing often heals on its own. Avoid over-treating or panicking; give it quiet time."
+      },
+      {
+        "position": 6,
+        "modern": "Even with good intent, pushing forward when timing has closed creates unnecessary friction. Pause instead of forcing an opening."
+      }
+    ]
   },
   {
     "id": 26,
     "modernTitle": "Stored Strength",
     "oneLiner": "Consolidate skills and energy inside before stepping into a larger public arena.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Holding your energy back right now is not delay—it is how lasting strength is built.",
+    "modernSummary": "Heaven held within a mountain symbolizes vast potential gathered in quiet discipline. Great Restraint asks you to store insight, refine your skills, and steady your impulses before stepping into a wider arena. When your preparation is deep and your character is calm, crossing major thresholds becomes natural rather than reckless.",
+    "actionAdvice": {
+      "leanInto": "Studying past lessons, practicing daily craft, and building quiet inner reserves.",
+      "stepBackFrom": "Rushing into the spotlight or spending your energy before it has matured.",
+      "reflectionPrompt": "What skill or understanding would make me genuinely ready if I gave it quiet focus now?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Notice the early friction ahead and choose to pause. Stopping before momentum carries you into trouble is a mark of wisdom."
+      },
+      {
+        "position": 2,
+        "modern": "Like a carriage with its axle straps unhooked, movement pauses on its own. Use the standstill to check your readiness rather than forcing speed."
+      },
+      {
+        "position": 3,
+        "modern": "With strong momentum and daily practice in discipline, you are ready to advance—just stay alert to the real demands of the road."
+      },
+      {
+        "position": 4,
+        "modern": "Setting gentle guardrails early—like capping a young calf's horns—prevents unruly habits before they ever cause friction."
+      },
+      {
+        "position": 5,
+        "modern": "When raw impulse has been softened into calm composure, potential becomes safe, reliable, and deeply constructive."
+      },
+      {
+        "position": 6,
+        "modern": "After long accumulation, the sky opens wide. What was patiently stored now moves freely into the world without obstruction."
+      }
+    ]
   },
   {
     "id": 27,
     "modernTitle": "Minding Nourishment",
     "oneLiner": "Notice what you feed your attention and body—and what quietly drains you.",
-    "energyTag": "Rest"
+    "energyTag": "Rest",
+    "curated": true,
+    "reassurance": "How you nourish your body, mind, and words quietly shapes everything you build next.",
+    "modernSummary": "Thunder stirring beneath a quiet mountain brings attention to what sustains us. Nourishment invites an honest look at both what you take in—food, media, company, beliefs—and what you put out through your speech. Care for your own vitality first instead of chasing external validation, and let calm moderation guide your daily rhythm.",
+    "actionAdvice": {
+      "leanInto": "Mindful speech, steady rest, and choosing inputs that genuinely restore you.",
+      "stepBackFrom": "Comparing yourself to others' appetites or draining yourself to feed everyone else.",
+      "reflectionPrompt": "What I have been feeding my attention lately—does it leave me steadier or more depleted?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Dropping your own quiet wisdom to envy what others have leaves you restless. Trust the nourishment already within your reach."
+      },
+      {
+        "position": 2,
+        "modern": "Looking in the wrong direction for sustenance—chasing status or leaning on unstable support—only unsettles your footing."
+      },
+      {
+        "position": 3,
+        "modern": "When habits go against what truly sustains you, pushing harder brings exhaustion. Pause long-term until your rhythm resets."
+      },
+      {
+        "position": 4,
+        "modern": "Seeking nourishment with focused, tiger-like clarity—knowing what you need and pursuing it steadily—brings healthy strength without excess."
+      },
+      {
+        "position": 5,
+        "modern": "When normal channels feel unfamiliar, stay steady where you are and tend to daily balance rather than taking big leaps."
+      },
+      {
+        "position": 6,
+        "modern": "Becoming a source of support for others carries real weight. Stay mindful of your own reserves, and you can cross major challenges well."
+      }
+    ]
   },
   {
     "id": 28,
     "modernTitle": "Heavy Load",
     "oneLiner": "Pressure on the beam is high; redistribute weight and move decisively before burnout.",
-    "energyTag": "Pivot"
+    "energyTag": "Pivot",
+    "curated": true,
+    "reassurance": "The load is heavy right now, and adjusting weight early will keep you whole.",
+    "modernSummary": "Water rising over trees signals an extraordinary strain on the central beam. Great Excess does not ask you to endure pressure silently until something snaps; it encourages decisive, thoughtful movement. Stand firm in your values without fear, lighten unnecessary burdens, and pair fresh energy with steady experience so the structure holds.",
+    "actionAdvice": {
+      "leanInto": "Redistributing heavy responsibilities and taking decisive action to relieve pressure.",
+      "stepBackFrom": "Heroically carrying everything alone until burnout sets in.",
+      "reflectionPrompt": "Which load on my shoulders can I set down or share before it bends my frame?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Laying soft white grass beneath fragile things shows gentle care. Taking extra precautions at the start prevents avoidable damage."
+      },
+      {
+        "position": 2,
+        "modern": "An old willow putting out fresh shoots brings unexpected renewal. Pairing seasoned steadiness with new vitality works surprisingly well."
+      },
+      {
+        "position": 3,
+        "modern": "A beam bent under too much weight cannot be fixed by sheer stubbornness. Ease the load before rigidity breaks it."
+      },
+      {
+        "position": 4,
+        "modern": "The ridgepole lifts cleanly when well supported from below. Rely on your primary anchor rather than scattering your trust."
+      },
+      {
+        "position": 5,
+        "modern": "A late bloom on an old willow looks lovely, though brief. Accept passing seasons gently without expecting more than they can give."
+      },
+      {
+        "position": 6,
+        "modern": "Wading into deep water overhead is brave yet perilous. Even when your motive is noble, respect your limits before going further."
+      }
+    ]
   },
   {
     "id": 29,
@@ -309,67 +1133,391 @@
       "reflectionPrompt": "What single steady practice keeps me afloat when external answers stay unclear?"
     },
     "lines": [
-      { "position": 1, "modern": "Do not let worry pull you deeper into rumination. Keep both hands on solid, concrete tasks." },
-      { "position": 2, "modern": "Challenges are real, so aim for modest, achievable wins today rather than sweeping rescues." },
-      { "position": 3, "modern": "Feeling boxed in on all sides calls for slowing down—rushing only burns traction." },
-      { "position": 4, "modern": "Drop polished armor and speak plainly; simple sincerity builds quick trust." },
-      { "position": 5, "modern": "The tide is leveling out. Hold your course without over-reaching beyond current capacity." },
-      { "position": 6, "modern": "Looping in fear keeps you tied up unnecessarily; step back and untangle one knot." }
+      {
+        "position": 1,
+        "modern": "Do not let worry pull you deeper into rumination. Keep both hands on solid, concrete tasks."
+      },
+      {
+        "position": 2,
+        "modern": "Challenges are real, so aim for modest, achievable wins today rather than sweeping rescues."
+      },
+      {
+        "position": 3,
+        "modern": "Feeling boxed in on all sides calls for slowing down—rushing only burns traction."
+      },
+      {
+        "position": 4,
+        "modern": "Drop polished armor and speak plainly; simple sincerity builds quick trust."
+      },
+      {
+        "position": 5,
+        "modern": "The tide is leveling out. Hold your course without over-reaching beyond current capacity."
+      },
+      {
+        "position": 6,
+        "modern": "Looping in fear keeps you tied up unnecessarily; step back and untangle one knot."
+      }
     ]
   },
   {
     "id": 30,
     "modernTitle": "Clear Awareness",
     "oneLiner": "Sustain clarity by anchoring your attention to steady, meaningful support.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Clarity lasts longest when your attention rests on something steady and grounded.",
+    "modernSummary": "Fire shining twice—brightness building on brightness—gives Radiance its luminous clarity. Yet fire cannot burn in midair; it needs fuel and a steady hearth. Cultivate a calm, receptive steadiness like a gentle cow, and let your insight illuminate your work without burning through your nerves or flaring into impulsive heat.",
+    "actionAdvice": {
+      "leanInto": "Anchoring your focus to steady routines and bringing warm clarity to others.",
+      "stepBackFrom": "Chasing constant intensity, dramatic highs, or reactive anger.",
+      "reflectionPrompt": "What steady anchor keeps my clarity bright without leaving me burned out?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Starting the day with scattered steps is normal; pausing to tread with quiet attentiveness quickly brings order without mistake."
+      },
+      {
+        "position": 2,
+        "modern": "Balanced, golden warmth in the middle of the path—clarity without glare—brings steady harmony and quiet confidence."
+      },
+      {
+        "position": 3,
+        "modern": "Like the afternoon sun, energy naturally dips. Fighting the passing hour with worry drains joy; meet the shift with ease and gratitude."
+      },
+      {
+        "position": 4,
+        "modern": "Flaring up abruptly burns out fast and pushes people away. Temper sudden intensity before it scorches what you care about."
+      },
+      {
+        "position": 5,
+        "modern": "Letting honest sorrow or concern surface clears the air. Genuine vulnerability softens tension and opens the way forward."
+      },
+      {
+        "position": 6,
+        "modern": "When firmness is needed, address only the root issue rather than sweeping up innocent bystanders. Fair precision leaves no regret."
+      }
+    ]
   },
   {
     "id": 31,
     "modernTitle": "Mutual Resonance",
     "oneLiner": "Lead with openness rather than persuasion; genuine attraction needs zero force.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "True connection grows effortlessly when you listen with an open, unhurried heart.",
+    "modernSummary": "A lake resting atop a mountain shows how stillness receives water naturally. Influence is about mutual resonance rather than persuasion or pressure. When you empty your mind of preconceptions and meet others with genuine curiosity, rapport forms on its own. Stay centered in your integrity instead of chasing every passing reaction.",
+    "actionAdvice": {
+      "leanInto": "Open listening, sincere warmth, and letting mutual resonance unfold at its own pace.",
+      "stepBackFrom": "Trying to convince, force chemistry, or react to every tiny ripple.",
+      "reflectionPrompt": "What might I hear if I set aside my prepared response and simply listened?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "A subtle stir at the toes—the earliest hint of interest. Notice the feeling quietly before deciding whether to act."
+      },
+      {
+        "position": 2,
+        "modern": "Restless fidgeting in the calves pushes you to move too soon. Staying calm and grounded brings far better harmony."
+      },
+      {
+        "position": 3,
+        "modern": "Following every impulse of the crowd leaves you off-balance. Check whether you are moving from your own center or just tagging along."
+      },
+      {
+        "position": 4,
+        "modern": "Steady sincerity resolves doubt, while restless overthinking only draws a narrow circle. Keep your heart open and unhurried."
+      },
+      {
+        "position": 5,
+        "modern": "Steadiness in the upper back—calm, quiet resolve above passing emotion—keeps you anchored with nothing to regret."
+      },
+      {
+        "position": 6,
+        "modern": "All talk in the jaws and tongue carries little weight when actions are missing. Let sincerity speak louder than clever words."
+      }
+    ]
   },
   {
     "id": 32,
     "modernTitle": "Quiet Endurance",
     "oneLiner": "Lasting consistency comes from adaptable daily rhythm, not rigid stubbornness.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Lasting consistency grows from a steady, livable rhythm rather than rigid force.",
+    "modernSummary": "Thunder and wind moving in enduring harmony show that true constancy is alive, not frozen. Duration encourages you to stay anchored in your core direction while adapting gracefully to daily realities. Sustainable commitment comes from balanced habits you can keep over time, not from demanding perfection or forcing instant permanence.",
+    "actionAdvice": {
+      "leanInto": "Keeping a steady, sustainable daily rhythm aligned with your core values.",
+      "stepBackFrom": "Forcing rigid rules, demanding instant results, or swinging into restless agitation.",
+      "reflectionPrompt": "What small, repeatable habit can I sustain calmly without burning out?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Demanding deep permanence right at the start creates unnecessary pressure. Give new commitments time to take root naturally."
+      },
+      {
+        "position": 2,
+        "modern": "Finding a balanced middle ground settles earlier doubts. Steady moderation quietly clears away regret."
+      },
+      {
+        "position": 3,
+        "modern": "Drifting inconsistently whenever moods shift undermines trust—both with others and yourself. Anchor your daily choices."
+      },
+      {
+        "position": 4,
+        "modern": "Searching tirelessly in the wrong field yields nothing. Persistence works only when placed where growth is actually possible."
+      },
+      {
+        "position": 5,
+        "modern": "Gentle, receptive consistency suits a supportive role, while situations calling for initiative need active judgment rather than passive routine."
+      },
+      {
+        "position": 6,
+        "modern": "Constant restlessness—shaking things up in the name of keeping going—exhausts everyone. Stillness is part of endurance."
+      }
+    ]
   },
   {
     "id": 33,
     "modernTitle": "Strategic Retreat",
     "oneLiner": "Stepping back cleanly preserves strength and dignity when timing tilts against forcing.",
-    "energyTag": "Rest"
+    "energyTag": "Rest",
+    "curated": true,
+    "reassurance": "Stepping back cleanly is an act of quiet strength, not defeat.",
+    "modernSummary": "A mountain standing beneath the wide sky shows distance maintained with dignity. Retreat invites you to recognize when timing favors stepping back rather than locking horns. You do not need resentment or drama to create healthy space—simply withdraw your energy with calm self-respect, protect what matters, and keep your inner clarity intact.",
+    "actionAdvice": {
+      "leanInto": "Creating clean, dignified distance and protecting your peace without bitterness.",
+      "stepBackFrom": "Arguing to prove a point or lingering in draining dynamics out of habit.",
+      "reflectionPrompt": "Where would a calm, respectful step back protect my energy better than staying engaged?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Lagging behind at the tail of a retreat feels tense. Stay still and avoid stirring new complications until the air clears."
+      },
+      {
+        "position": 2,
+        "modern": "Holding your resolve as steadily as yellow oxhide—firm, quiet, and unshakeable—keeps you grounded amidst pressure."
+      },
+      {
+        "position": 3,
+        "modern": "Trying to pull away while still entangled drains your strength. Handle lingering ties gently and practically so you can disengage cleanly."
+      },
+      {
+        "position": 4,
+        "modern": "Stepping back gracefully even from things you are fond of takes maturity. Clear judgment sets you free."
+      },
+      {
+        "position": 5,
+        "modern": "Retreating at the right moment with poise and fairness earns quiet respect and leaves you firmly centered."
+      },
+      {
+        "position": 6,
+        "modern": "Stepping back completely with a light, unburdened heart opens wide horizons. Nothing holds you down when release is whole."
+      }
+    ]
   },
   {
     "id": 34,
     "modernTitle": "Directed Power",
     "oneLiner": "Strength is high—keep it aligned with fairness rather than brute force.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "You have real strength available—pair it with fairness and restraint so it serves you well.",
+    "modernSummary": "Thunder rolling high above heaven speaks of abundant energy and momentum. Great Strength reminds us that power is most effective when guided by respect and proportion. Do not confuse force with authority, or rush forward just because you can. When your strength stays aligned with courtesy and self-command, obstacles give way naturally.",
+    "actionAdvice": {
+      "leanInto": "Channeling strong momentum into principled, respectful action.",
+      "stepBackFrom": "Pushing aggressively, proving dominance, or charging ahead before checking the terrain.",
+      "reflectionPrompt": "Where can I express strength through calm restraint instead of pushing harder?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Charging ahead on raw impulse—all strength in the toes—invites unnecessary friction. Pause and gather perspective before moving."
+      },
+      {
+        "position": 2,
+        "modern": "Steady, centered confidence needs no display. Staying grounded and fair brings natural progress."
+      },
+      {
+        "position": 3,
+        "modern": "Forcing your way like a ram charging a fence only gets your horns tangled. Restraint protects your strength from self-made jams."
+      },
+      {
+        "position": 4,
+        "modern": "When force gives way to steady, principled alignment, the fence opens cleanly. Real power moves like sturdy wagon wheels—smooth and reliable."
+      },
+      {
+        "position": 5,
+        "modern": "Letting go of stubbornness in an easy moment costs you nothing and prevents needless friction."
+      },
+      {
+        "position": 6,
+        "modern": "Stuck neither able to advance nor retreat, forcing harder only tightens the knot. Respect the difficulty, soften your stance, and clarity returns."
+      }
+    ]
   },
   {
     "id": 35,
     "modernTitle": "Daybreak Progress",
     "oneLiner": "Visibility and goodwill are rising naturally; let steady merit shine outward.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Steady goodwill and visible merit are rising naturally—let your work speak in the light.",
+    "modernSummary": "The bright sun rising above the earth brings Daybreak Progress. Recognition and momentum grow organically when you cultivate clear, honest character and let your contribution be seen. Move forward without anxiously obsessing over wins or losses; trust built through consistency will carry you further than aggressive self-promotion.",
+    "actionAdvice": {
+      "leanInto": "Showing up generously, letting steady merit shine, and trusting earned goodwill.",
+      "stepBackFrom": "Anxiously micromanaging outcomes, hoarding credit, or acting out of fear.",
+      "reflectionPrompt": "How can I let my genuine work be seen clearly without worrying about every reaction?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Even if your first step meets hesitation or doubt, stay generous and steady. Broad-mindedness keeps the path open."
+      },
+      {
+        "position": 2,
+        "modern": "Moving forward while carrying quiet worry still brings good results when you stay true—support and kindness from roots run deep."
+      },
+      {
+        "position": 3,
+        "modern": "Shared trust from those around you dissolves earlier doubts. Cooperation flows smoothly when people know where you stand."
+      },
+      {
+        "position": 4,
+        "modern": "Scuttling ahead timidly or greedily—like a nervous marmot—creates strain. Step into the open with transparent intent instead."
+      },
+      {
+        "position": 5,
+        "modern": "Release anxious scorekeeping over success or failure. When you act freely without grasping, forward movement is bright and rewarding."
+      },
+      {
+        "position": 6,
+        "modern": "Pushing with sharp horns should be reserved only for correcting your own ground, not picking battles outward—even then, stay gentle."
+      }
+    ]
   },
   {
     "id": 36,
     "modernTitle": "Guarding the Light",
     "oneLiner": "Protect your clarity quietly in an unreceptive room until conditions open up.",
-    "energyTag": "Rest"
+    "energyTag": "Rest",
+    "curated": true,
+    "reassurance": "Your clarity is intact even when the room is not ready to receive it. Stay steady and protect your inner light.",
+    "modernSummary": "Sometimes the wisest move is to keep your insight quiet rather than forcing it onto an unreceptive environment. Grounded in the image of the sun resting beneath the earth, this moment favors discreet integrity, careful observation, and steady self-preservation. You do not need to dim your standards internally—only shield them from unnecessary friction until conditions open up again.",
+    "actionAdvice": {
+      "leanInto": "Quiet discernment, discreet preparation, and preserving your energy for the right audience.",
+      "stepBackFrom": "Explaining yourself to closed minds or trying to fix everything at once.",
+      "reflectionPrompt": "Where can I protect my clarity today without needing immediate external validation?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "You sense the shift early and pull back quietly. Others may misunderstand your restraint or talk, but conserving your energy now is wiser than forcing movement."
+      },
+      {
+        "position": 2,
+        "modern": "A setback slows your stride, yet you still have swift resources to recover. Lean on practical support and steady your footing before taking the next step."
+      },
+      {
+        "position": 3,
+        "modern": "You see the root of the difficulty clearly, but resist the urge to overhaul everything overnight. Lasting repair unfolds through patient, measured follow-through."
+      },
+      {
+        "position": 4,
+        "modern": "Once you understand the true dynamics behind a closed environment, step back cleanly. You do not need to stay entangled in what no longer aligns."
+      },
+      {
+        "position": 5,
+        "modern": "Hold onto your principles quietly without making yourself a target. Calm, consistent integrity carries you through pressure until the atmosphere shifts."
+      },
+      {
+        "position": 6,
+        "modern": "Unchecked pride or blindness eventually collapses under its own weight. Stay grounded and self-aware so you do not mistake noise for real light."
+      }
+    ]
   },
   {
     "id": 37,
     "modernTitle": "Home Base",
     "oneLiner": "Order begins close to home—clean boundaries and honest warmth stabilize everything outward.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Stability radiates outward from how you tend your closest space. Small, honest consistencies are enough today.",
+    "modernSummary": "Lasting order begins close to home—in your daily habits, your tone with loved ones, and the boundaries that keep your inner circle safe. Like wind rising from a steady hearth fire, your words carry weight when they match your actions. Tend to what is right in front of you with warmth, clarity, and reliability.",
+    "actionAdvice": {
+      "leanInto": "Consistent follow-through, clear household or team norms, and grounded warmth.",
+      "stepBackFrom": "Sweeping promises or letting small daily friction go unspoken.",
+      "reflectionPrompt": "What simple, consistent habit would make my closest relationships or workspace feel steadier?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Set clear, kind boundaries early before habits drift. Establishing simple structure at the start prevents avoidable friction later on."
+      },
+      {
+        "position": 2,
+        "modern": "Focus on steady, everyday care rather than chasing spotlight roles. Quiet reliability at the center keeps everything running smoothly."
+      },
+      {
+        "position": 3,
+        "modern": "Firm standards may feel strict at first, yet they protect trust. Too much casualness without boundaries eventually leaves everyone unsettled."
+      },
+      {
+        "position": 4,
+        "modern": "Generous, thoughtful stewardship enriches everyone around you. Investing care into your core circle brings lasting mutual benefit."
+      },
+      {
+        "position": 5,
+        "modern": "When leadership is rooted in genuine care, anxiety naturally fades. Presence and warmth unite people far better than control."
+      },
+      {
+        "position": 6,
+        "modern": "Sincerity paired with quiet self-respect earns lasting trust. When your conduct stays steady, others feel safe following your lead."
+      }
+    ]
   },
   {
     "id": 38,
     "modernTitle": "Constructive Contrast",
     "oneLiner": "Differences look sharp right now; stay curious on small matters and avoid sweeping splits.",
-    "energyTag": "Pivot"
+    "energyTag": "Pivot",
+    "curated": true,
+    "reassurance": "Differences do not have to mean division. Stay curious in small steps and let big tensions breathe.",
+    "modernSummary": "When perspectives pull in opposite directions, trying to force sweeping agreement only sharpens the edge. Like fire rising above a quiet marsh, contrasting natures can coexist when you focus on small, workable steps. Hold your shared purpose lightly, respect differences in style, and let misunderstandings unwind naturally.",
+    "actionAdvice": {
+      "leanInto": "Small, practical points of cooperation and calm curiosity about another view.",
+      "stepBackFrom": "All-or-nothing ultimatums or assuming worst-case motives.",
+      "reflectionPrompt": "Where can I allow difference without turning it into a personal standoff?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Do not chase what is pulling away; what belongs with you will return in time. Stay composed even if you cross paths with difficult people."
+      },
+      {
+        "position": 2,
+        "modern": "A formal setting may feel blocked, so try an informal, human conversation. Meeting someone halfway in a side channel opens the door."
+      },
+      {
+        "position": 3,
+        "modern": "Progress feels stalled and awkward right now, as if everything is dragging. Stay patient—a rough beginning can still settle into a constructive finish."
+      },
+      {
+        "position": 4,
+        "modern": "Feeling out of place is temporary when you meet one sincere ally. Shared honesty turns isolation into steady mutual support."
+      },
+      {
+        "position": 5,
+        "modern": "Beneath surface friction, real common ground is closer than it looks. Stepping forward with openness dissolves old hesitation quickly."
+      },
+      {
+        "position": 6,
+        "modern": "Exhaustion can make an ally look like a threat. Lower your defenses and look again—what seemed hostile may actually be a welcome relief."
+      }
+    ]
   },
   {
     "id": 39,
@@ -385,67 +1533,391 @@
       "reflectionPrompt": "If the direct route is temporarily blocked, what adjacent skill or alliance strengthens me while I wait?"
     },
     "lines": [
-      { "position": 1, "modern": "Advancing now meets immediate resistance; pausing deliberately preserves clarity and momentum." },
-      { "position": 2, "modern": "The obstacle is systemic rather than personal—do your best honestly without blaming yourself." },
-      { "position": 3, "modern": "Pushing forward gets sticky; returning to your core base restores confidence for others too." },
-      { "position": 4, "modern": "Do not climb alone. Join forces with people whose strengths balance the terrain." },
-      { "position": 5, "modern": "Just when the climb peaks, reliable support steps in to lighten the crossing." },
-      { "position": 6, "modern": "Stop forcing distant outcomes; collaborate closely with grounded mentors right beside you." }
+      {
+        "position": 1,
+        "modern": "Advancing now meets immediate resistance; pausing deliberately preserves clarity and momentum."
+      },
+      {
+        "position": 2,
+        "modern": "The obstacle is systemic rather than personal—do your best honestly without blaming yourself."
+      },
+      {
+        "position": 3,
+        "modern": "Pushing forward gets sticky; returning to your core base restores confidence for others too."
+      },
+      {
+        "position": 4,
+        "modern": "Do not climb alone. Join forces with people whose strengths balance the terrain."
+      },
+      {
+        "position": 5,
+        "modern": "Just when the climb peaks, reliable support steps in to lighten the crossing."
+      },
+      {
+        "position": 6,
+        "modern": "Stop forcing distant outcomes; collaborate closely with grounded mentors right beside you."
+      }
     ]
   },
   {
     "id": 40,
     "modernTitle": "Clean Release",
     "oneLiner": "Tension is breaking; forgive old friction quickly and move lightly into open space.",
-    "energyTag": "Pivot"
+    "energyTag": "Pivot",
+    "curated": true,
+    "reassurance": "The knot is loosening. Forgive what is past, move lightly, and address only what truly matters.",
+    "modernSummary": "Like thunder and rain clearing heavy air, prolonged tension is finally breaking up. If no further action is needed, return to your calm baseline and rest. If something still needs handling, take care of it promptly and cleanly. Let go of old grudges so your energy flows into open ground.",
+    "actionAdvice": {
+      "leanInto": "Prompt, clean follow-through on remaining tasks and genuine forgiveness.",
+      "stepBackFrom": "Rehashing solved arguments or carrying baggage that is no longer yours.",
+      "reflectionPrompt": "What lingering tension am I ready to release today so I can move lightly?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "The pressure is easing naturally. Keep things simple and avoid overcomplicating a clean slate."
+      },
+      {
+        "position": 2,
+        "modern": "Clear out subtle distractions and stay centered on what is true. Straightforward integrity brings steady clarity."
+      },
+      {
+        "position": 3,
+        "modern": "Holding onto a role or image that does not fit only invites unnecessary trouble. Step out of pretense and lighten your load."
+      },
+      {
+        "position": 4,
+        "modern": "Let go of petty attachments or unhelpful habits clinging to your heels. Once you clear space, trustworthy allies step forward."
+      },
+      {
+        "position": 5,
+        "modern": "Real release shows in calm, decisive action rather than empty talk. When you resolve issues fairly, even skeptics feel reassured."
+      },
+      {
+        "position": 6,
+        "modern": "Take clean, accurate aim at the last lingering obstacle and finish it well. Decisive closure opens the path forward."
+      }
+    ]
   },
   {
     "id": 41,
     "modernTitle": "Intentional Simplifying",
     "oneLiner": "Trim excess commitments now so essential priorities can breathe and thrive.",
-    "energyTag": "Pivot"
+    "energyTag": "Pivot",
+    "curated": true,
+    "reassurance": "Doing less with full sincerity is more than enough right now. Simplicity restores your strength.",
+    "modernSummary": "Trimming back excess commitments is not a loss—it is how you give your core priorities room to breathe. Like a quiet lake beneath a mountain, restraint cools impulsive reactions and frees up real vitality. Even a modest, heartfelt gesture carries far more weight today than an elaborate show.",
+    "actionAdvice": {
+      "leanInto": "Intentional simplification, emotional steadiness, and sincere, modest gestures.",
+      "stepBackFrom": "Overcommitting out of guilt or trying to impress with grand displays.",
+      "reflectionPrompt": "What non-essential obligation can I trim today so my core focus can thrive?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Pause your own busyness to help someone in need, while gauging what you can sustainably give. Thoughtful generosity stays balanced."
+      },
+      {
+        "position": 2,
+        "modern": "Stay grounded rather than rushing into overextension. You can genuinely uplift others without draining your own foundation."
+      },
+      {
+        "position": 3,
+        "modern": "Too many competing voices dilute focus; stepping away from the crowd helps you find the one true companion or priority."
+      },
+      {
+        "position": 4,
+        "modern": "Reduce an unnecessary burden by welcoming timely support. Letting someone help brings mutual relief and warmth."
+      },
+      {
+        "position": 5,
+        "modern": "When you simplify with sincerity, meaningful support arrives naturally. Receive good help gracefully without overthinking it."
+      },
+      {
+        "position": 6,
+        "modern": "True abundance lets you support others without depleting yourself. Clear, generous steadiness draws wide goodwill."
+      }
+    ]
   },
   {
     "id": 42,
     "modernTitle": "Generous Expansion",
     "oneLiner": "Tailwinds favor bold, constructive action and sharing gains outward.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Momentum is on your side. Move toward what is constructive and share the lift generously.",
+    "modernSummary": "Wind and thunder amplify each other, signaling a window of healthy momentum and growth. It is a good time to take meaningful initiative, learn quickly, and adjust course the moment you spot an error. When gains are shared outward with sincerity, trust multiplies and progress lasts.",
+    "actionAdvice": {
+      "leanInto": "Constructive initiative, fast course-correction, and sharing credit or resources.",
+      "stepBackFrom": "Hoarding wins for yourself or ignoring early feedback.",
+      "reflectionPrompt": "How can I use today's momentum to create value that lifts others too?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "You are well positioned to launch something meaningful. Act with generous purpose and you will build strong momentum."
+      },
+      {
+        "position": 2,
+        "modern": "Valuable support arrives naturally when your intentions remain steady. Stay consistent and grounded as opportunities grow."
+      },
+      {
+        "position": 3,
+        "modern": "Even a tough, demanding experience can become real growth if you stay sincere and balanced. Let challenges sharpen your clarity."
+      },
+      {
+        "position": 4,
+        "modern": "Balanced, thoughtful counsel is heard and trusted. You can guide an important transition smoothly when you stay centered."
+      },
+      {
+        "position": 5,
+        "modern": "When your genuine wish is to benefit others, you do not need to force recognition—trust flows back naturally."
+      },
+      {
+        "position": 6,
+        "modern": "Trying only to take while staying inconsistent pushes support away. Steady fairness keeps goodwill alive."
+      }
+    ]
   },
   {
     "id": 43,
     "modernTitle": "Clear Resolution",
     "oneLiner": "Name the lingering issue candidly and decisively without escalating into drama.",
-    "energyTag": "Pivot"
+    "energyTag": "Pivot",
+    "curated": true,
+    "reassurance": "Speak the truth clearly and calmly, without turning resolution into a battlefield.",
+    "modernSummary": "A lingering issue is ready to be named openly and resolved. Like water rising cleanly to overflow, clarity works best when it is candid, grounded, and free of theatrics. Share resources generously, state your position with steady conviction, and avoid heavy-handed force—calm resolve carries far more weight.",
+    "actionAdvice": {
+      "leanInto": "Candid communication, steady resolve, and sharing support rather than hoarding it.",
+      "stepBackFrom": "Combative escalation or charging ahead without checking your footing.",
+      "reflectionPrompt": "What truth needs to be stated plainly today with calm firmness instead of heat?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Rushing ahead on sheer impulse before you are ready only trips you up. Ground your plan before making a move."
+      },
+      {
+        "position": 2,
+        "modern": "Stay alert and communicate openly with allies. Even if unexpected pressure surfaces late, calm preparedness keeps you steady."
+      },
+      {
+        "position": 3,
+        "modern": "Harsh confrontation creates friction, yet holding your integrity even when misunderstood—like walking alone in the rain—leaves you clear in the end."
+      },
+      {
+        "position": 4,
+        "modern": "Pushing forward while bruised and stubborn makes every step harder. Slow down, drop the ego, and listen to steady guidance."
+      },
+      {
+        "position": 5,
+        "modern": "Uproot lingering clutter with quiet, centered determination. Steady follow-through resolves the issue cleanly without drama."
+      },
+      {
+        "position": 6,
+        "modern": "Refusing to listen or ask for help eventually leaves you isolated. Keep communication open before small gaps widen."
+      }
+    ]
   },
   {
     "id": 44,
     "modernTitle": "Unexpected Encounter",
     "oneLiner": "An enticing disruption enters the picture; test boundaries before committing deeply.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Not every sudden spark needs a commitment. Pause, observe, and let things show their real weight.",
+    "modernSummary": "An unexpected encounter or tempting disruption enters your orbit with strong energy. Like wind sweeping freely beneath the sky, it brings fresh information—but binding yourself too quickly would pull you off center. Stay observant, keep firm boundaries, and let your deeper values guide what you invite in.",
+    "actionAdvice": {
+      "leanInto": "Calm observation, clear personal boundaries, and letting novelty prove itself over time.",
+      "stepBackFrom": "Impulsive commitments or mistaking intensity for lasting alignment.",
+      "reflectionPrompt": "What tempting distraction is asking for my yes before I have tested its real fit?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Anchor restless impulses early before they gather speed. A firm brake now keeps small distractions from steering your day."
+      },
+      {
+        "position": 2,
+        "modern": "You have caught hold of something useful—keep it contained and steady for now rather than broadcasting it prematurely."
+      },
+      {
+        "position": 3,
+        "modern": "Restlessness makes it tempting to force a move, even when you feel worn out. Pause and protect your footing; caution prevents bigger missteps."
+      },
+      {
+        "position": 4,
+        "modern": "Neglecting genuine connection leaves your hands empty when it counts. Tend to real trust instead of chasing fleeting novelty."
+      },
+      {
+        "position": 5,
+        "modern": "Quietly sheltering what is still maturing—without showing off—invites unexpected grace and steady alignment in its own time."
+      },
+      {
+        "position": 6,
+        "modern": "Meeting every encounter with sharp defensiveness leaves a bitter aftertaste. Stay firm without leading with your horns."
+      }
+    ]
   },
   {
     "id": 45,
     "modernTitle": "Gathering Together",
     "oneLiner": "Align people and resources around a shared center while guarding against unexpected noise.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Gather around a clear, shared center—and keep quiet safeguards in place for surprises.",
+    "modernSummary": "People and resources are ready to come together around a meaningful purpose. Like water pooling in a marsh above the earth, concentration brings real strength—yet large gatherings also stir unexpected currents. Anchor everyone in shared values, commit wholeheartedly to what matters, and prepare calmly for contingencies.",
+    "actionAdvice": {
+      "leanInto": "Shared purpose, wholehearted commitment, and thoughtful contingency planning.",
+      "stepBackFrom": "Assuming alignment will maintain itself without clear structure.",
+      "reflectionPrompt": "What shared center unites the people around me, and what safeguard needs attention?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Good intentions can still feel messy at first. Reach out clearly to your allies—a sincere call turns confusion into warm relief."
+      },
+      {
+        "position": 2,
+        "modern": "When trust is genuine, you do not need grand gestures. Follow the pull of sincere connection with simple, honest presence."
+      },
+      {
+        "position": 3,
+        "modern": "Trying to join in feels awkward right now, leaving you sighing on the sidelines. Step forward gently anyway; small discomfort fades."
+      },
+      {
+        "position": 4,
+        "modern": "You are in a strong position to bring people together well. Generous, well-placed coordination creates lasting goodwill."
+      },
+      {
+        "position": 5,
+        "modern": "Holding a central role carries real responsibility. If some still hesitate to trust, steady, patient integrity will win them over."
+      },
+      {
+        "position": 6,
+        "modern": "Feeling overwhelmed and letting emotions spill out is human—it clears the air so you can reconnect honestly without blame."
+      }
+    ]
   },
   {
     "id": 46,
     "modernTitle": "Steady Ascent",
     "oneLiner": "Patient step-by-step effort builds durable upward progress; keep climbing without skipping rungs.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Small, patient steps are building something durable. Keep climbing without skipping rungs.",
+    "modernSummary": "Like a young tree growing steadily out of the earth, real progress unfolds through quiet, consistent accumulation. You do not need dramatic leaps—seek wise counsel, stay free of anxiety, and step forward into warmer, brighter ground. Every small, conscientious effort adds lasting height to your foundation.",
+    "actionAdvice": {
+      "leanInto": "Methodical daily progress, learning from mentors, and steady craftsmanship.",
+      "stepBackFrom": "Impatient shortcuts or climbing blindly without checking your direction.",
+      "reflectionPrompt": "What small, steady step can I take today that compounds over the next month?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Your upward step is welcomed by those around you. Trust this supportive opening and begin with quiet confidence."
+      },
+      {
+        "position": 2,
+        "modern": "Simple, heartfelt sincerity matters far more than polished display. Bring honest effort and the door opens cleanly."
+      },
+      {
+        "position": 3,
+        "modern": "The path ahead feels unusually clear and unopposed. Move steadily forward while staying mindful of where you are headed."
+      },
+      {
+        "position": 4,
+        "modern": "Stepping into trusted responsibility brings quiet honor. Carry out your role with care and reverence."
+      },
+      {
+        "position": 5,
+        "modern": "Climb one stair at a time with steady composure. Methodical consistency turns ambition into lasting achievement."
+      },
+      {
+        "position": 6,
+        "modern": "Climbing on autopilot without pausing to look can drain your clarity. Keep your steadiness tireless, but check your direction."
+      }
+    ]
   },
   {
     "id": 47,
     "modernTitle": "Quiet Resilience",
     "oneLiner": "When words fall flat in a dry spell, let quiet endurance and calm poise speak.",
-    "energyTag": "Rest"
+    "energyTag": "Rest",
+    "curated": true,
+    "reassurance": "When words fall flat in a dry spell, quiet resilience and inner clarity still hold firm.",
+    "modernSummary": "Like a marsh drained dry, external support and easy answers feel scarce right now. Speeches and persuasion will not land—let calm endurance and steady integrity speak instead. Protect your core purpose, avoid forcing closed doors, and trust that patient inner poise carries you through until the water returns.",
+    "actionAdvice": {
+      "leanInto": "Quiet endurance, inner clarity, and tending to what remains within your control.",
+      "stepBackFrom": "Over-explaining yourself or pushing hard against immovable walls.",
+      "reflectionPrompt": "When external validation runs dry, what core purpose keeps me steady?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Feeling stuck in a dim, quiet stretch is uncomfortable, yet thrashing around only wears you down. Rest and wait out the fog."
+      },
+      {
+        "position": 2,
+        "modern": "Even amid surface comfort, something inside feels constrained. Hold onto quiet sincerity; helpful support is already on its way."
+      },
+      {
+        "position": 3,
+        "modern": "Pressing against hard rock and thorns only leaves you bruised. Step back from stubborn friction and check your inner footing."
+      },
+      {
+        "position": 4,
+        "modern": "Help arrives slowly because obstacles block the road. Though the delay feels frustrating, steady patience brings a good resolution."
+      },
+      {
+        "position": 5,
+        "modern": "Constrained on multiple sides, rushing makes things worse. Move unhurriedly, stay sincere, and gradual relief will open up."
+      },
+      {
+        "position": 6,
+        "modern": "You feel tangled in doubts, worried that any move brings regret. Acknowledge past missteps honestly—then step forward lightly."
+      }
+    ]
   },
   {
     "id": 48,
     "modernTitle": "The Shared Well",
     "oneLiner": "Maintain your deeper source of craft and values; tools change, depth endures.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Circumstances shift around you, but your deeper wellspring stays steady. Keep the source clean.",
+    "modernSummary": "Towns may move and tools may change, yet a good well remains a reliable source for everyone who draws from it. Tend to your foundational craft, values, and daily nourishment—and do not grow careless right before finishing the job. When your source is clear and open, it steadily sustains both you and your community.",
+    "actionAdvice": {
+      "leanInto": "Maintaining your core craft, repairing small leaks, and sharing nourishment openly.",
+      "stepBackFrom": "Neglecting fundamentals or rushing the final step and dropping the bucket.",
+      "reflectionPrompt": "What foundational skill or habit is my deeper wellspring, and does it need cleaning?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "A neglected well turns muddy and unusable. Refresh stale routines so your energy feels clean and worth drawing from again."
+      },
+      {
+        "position": 2,
+        "modern": "Good water is leaking away through small cracks. Patch the minor drains on your time and attention before expecting bigger results."
+      },
+      {
+        "position": 3,
+        "modern": "You have done the work to stay clear, even if others have not noticed yet. Keep your readiness intact for when the right moment arrives."
+      },
+      {
+        "position": 4,
+        "modern": "Take time to reinforce your inner lining and structure. Quiet maintenance now keeps everything steady and clean."
+      },
+      {
+        "position": 5,
+        "modern": "Cool, clear water is ready to be drawn freely. Your steady preparation now nourishes everyone who comes to share it."
+      },
+      {
+        "position": 6,
+        "modern": "Keep the well uncovered and accessible. Generous, open-hearted sharing completes the work and brings lasting trust."
+      }
+    ]
   },
   {
     "id": 49,
@@ -461,25 +1933,111 @@
       "reflectionPrompt": "What three concrete checks would make this change feel grounded rather than reactive?"
     },
     "lines": [
-      { "position": 1, "modern": "Not yet—hold tight and keep strengthening your base before initiating visible change." },
-      { "position": 2, "modern": "Preparation has matured. When the day is ready, stepping into change brings clear momentum." },
-      { "position": 3, "modern": "Moving rashly right now invites pushback. Think it through across three calm iterations before acting." },
-      { "position": 4, "modern": "Doubt clears as trust aligns. Commit cleanly to the new direction with grounded confidence." },
-      { "position": 5, "modern": "Your transformation is unmistakable and earned—lead calmly without needing to over-explain." },
-      { "position": 6, "modern": "Core shifts are complete; refine the remaining surface habits and resist tampering further." }
+      {
+        "position": 1,
+        "modern": "Not yet—hold tight and keep strengthening your base before initiating visible change."
+      },
+      {
+        "position": 2,
+        "modern": "Preparation has matured. When the day is ready, stepping into change brings clear momentum."
+      },
+      {
+        "position": 3,
+        "modern": "Moving rashly right now invites pushback. Think it through across three calm iterations before acting."
+      },
+      {
+        "position": 4,
+        "modern": "Doubt clears as trust aligns. Commit cleanly to the new direction with grounded confidence."
+      },
+      {
+        "position": 5,
+        "modern": "Your transformation is unmistakable and earned—lead calmly without needing to over-explain."
+      },
+      {
+        "position": 6,
+        "modern": "Core shifts are complete; refine the remaining surface habits and resist tampering further."
+      }
     ]
   },
   {
     "id": 50,
     "modernTitle": "Nourishing Vessel",
     "oneLiner": "Blend diverse ingredients patiently so fresh ideas mature into lasting value.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Different elements are blending into something nourishing. Hold your place steadily and let it simmer.",
+    "modernSummary": "The cauldron transforms raw, varied ingredients into lasting nourishment through steady heat and balance. Honor your true role, consolidate your purpose, and let ideas mature without rushing them off the stove. When structure, patience, and integrity work together, your efforts ripen into something refined and enduring.",
+    "actionAdvice": {
+      "leanInto": "Patient synthesis, clear positioning, and steady quality over rushed output.",
+      "stepBackFrom": "Taking on weight beyond your capacity or pulling things off the fire too soon.",
+      "reflectionPrompt": "What diverse pieces in my work or life are ready to be blended patiently into one clear whole?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Tipping out old residue clears space for a fresh start. Humble beginnings work well once you let go of stale habits."
+      },
+      {
+        "position": 2,
+        "modern": "There is real substance in what you are building. Stay focused on your craft—distractions and skeptics cannot touch solid work."
+      },
+      {
+        "position": 3,
+        "modern": "Progress feels temporarily awkward, as if the handles are misaligned. Be patient; cooling rain soon eases the friction and restores flow."
+      },
+      {
+        "position": 4,
+        "modern": "Carrying more weight than your frame can support risks spilling what matters. Delegate cleanly or lighten the load before things buckle."
+      },
+      {
+        "position": 5,
+        "modern": "Balanced steadiness and reliable structure make your work easy to trust. Stay firm, fair, and open to sound support."
+      },
+      {
+        "position": 6,
+        "modern": "Strength paired with quiet refinement—like jade handles on a sturdy vessel—brings lasting grace and wide benefit."
+      }
+    ]
   },
   {
     "id": 51,
     "modernTitle": "Steady After Shock",
     "oneLiner": "Sudden surprises rattle nerves, not your core; breathe, check facts, and keep poise.",
-    "energyTag": "Pivot"
+    "energyTag": "Pivot",
+    "curated": true,
+    "reassurance": "Sudden shocks can rattle the surface without breaking your center. Pause, breathe, and let steadiness return before you decide.",
+    "modernSummary": "Thunder arrives loudly—repeated jolts can startle everyone around you. Yet the classic image is of someone who feels the fear, examines their footing, and still keeps hold of what matters most. You do not need to pretend you aren't shaken. Acknowledge the surprise, check your own habits and blind spots, and return to calm, deliberate presence.",
+    "actionAdvice": {
+      "leanInto": "Grounding yourself through small, steady routines and honest self-reflection right after a surprise.",
+      "stepBackFrom": "Reacting out of panic, chasing what slipped away in the rush, or freezing in place.",
+      "reflectionPrompt": "What essential responsibility or value do I want to keep steady even while things feel loud?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "An initial jolt makes you watchful and tense, and that alertness serves you well. Once you check the facts, ease and warmth return."
+      },
+      {
+        "position": 2,
+        "modern": "When disruption hits close, step back to higher ground rather than clinging to small losses. What is truly yours will come back in time."
+      },
+      {
+        "position": 3,
+        "modern": "Feeling scattered amid sudden noise is natural. Let the wake-up call prompt clear, constructive action instead of lingering confusion."
+      },
+      {
+        "position": 4,
+        "modern": "Shock can tempt you to sink into heaviness and stall out. Notice where you are stuck in the mud and take one small step out."
+      },
+      {
+        "position": 5,
+        "modern": "Waves of disruption keep coming and going, demanding vigilance. Even in an unsettled stretch, you can protect your core work and keep going."
+      },
+      {
+        "position": 6,
+        "modern": "When anxiety makes you breathless and shaky, rushing forward only adds strain. Prepare quietly before trouble reaches your doorstep, even if others question your caution."
+      }
+    ]
   },
   {
     "id": 52,
@@ -495,84 +2053,510 @@
       "reflectionPrompt": "What single unfinished thought can I park on paper right now so my mind can rest?"
     },
     "lines": [
-      { "position": 1, "modern": "Pause at the very first impulse to spiral; stopping early keeps your footing effortless." },
-      { "position": 2, "modern": "Notice restlessness in your body without following every anxious thought it triggers." },
-      { "position": 3, "modern": "Forcing artificial calm creates inner tension. Soften your shoulders rather than clamping down." },
-      { "position": 4, "modern": "Steady your posture and quiet the upper-chest urgency; stillness feels natural here." },
-      { "position": 5, "modern": "Speak and think with measured restraint; fewer words reduce late-night self-doubt." },
-      { "position": 6, "modern": "Deep, unforced composure settles in—steady like a mountain resting in its own weight." }
+      {
+        "position": 1,
+        "modern": "Pause at the very first impulse to spiral; stopping early keeps your footing effortless."
+      },
+      {
+        "position": 2,
+        "modern": "Notice restlessness in your body without following every anxious thought it triggers."
+      },
+      {
+        "position": 3,
+        "modern": "Forcing artificial calm creates inner tension. Soften your shoulders rather than clamping down."
+      },
+      {
+        "position": 4,
+        "modern": "Steady your posture and quiet the upper-chest urgency; stillness feels natural here."
+      },
+      {
+        "position": 5,
+        "modern": "Speak and think with measured restraint; fewer words reduce late-night self-doubt."
+      },
+      {
+        "position": 6,
+        "modern": "Deep, unforced composure settles in—steady like a mountain resting in its own weight."
+      }
     ]
   },
   {
     "id": 53,
     "modernTitle": "Gradual Unfolding",
     "oneLiner": "Respect slow, organic milestones; rushing skips the roots that sustain growth.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Lasting growth rarely happens overnight. Trust the quiet, step-by-step rhythm that builds roots strong enough to hold.",
+    "modernSummary": "Gradual Progress traces wild geese moving steadily from shore to boulder, tree, hill, and open sky, alongside the patience of a thoughtful marriage. Like a tree taking root on a mountain, real character and trust grow through unhurried, consistent stages. Do not skip the middle steps—each small landing place prepares you for the next.",
+    "actionAdvice": {
+      "leanInto": "Respecting natural pacing, honoring commitments, and building steady competence step by step.",
+      "stepBackFrom": "Forcing rapid outcomes, skipping foundational steps, or comparing your timeline to someone else's.",
+      "reflectionPrompt": "Which stage of this process still needs quiet nourishment before I move higher?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "At the water's edge, you are just starting out and may feel exposed to criticism. Stay steady and sincere; early growing pains are not mistakes."
+      },
+      {
+        "position": 2,
+        "modern": "Reaching solid rock brings a welcome pause to rest, share nourishment, and enjoy ease. Let yourself savor this stable milestone."
+      },
+      {
+        "position": 3,
+        "modern": "Pushing out onto dry, exposed ground without support creates strain and disconnection. Pull back to protect what you have rather than overreaching."
+      },
+      {
+        "position": 4,
+        "modern": "Climbing into unfamiliar branches feels awkward at first, yet finding a flat, steady perch keeps you balanced and free of error."
+      },
+      {
+        "position": 5,
+        "modern": "From the high mound, progress may seem delayed for a long stretch. Keep faith in the quiet preparation—what is meant to mature will surface."
+      },
+      {
+        "position": 6,
+        "modern": "At the highest ridge, your steady path becomes an example of grace and clarity for others. Consistency has turned effort into quiet poise."
+      }
+    ]
   },
   {
     "id": 54,
     "modernTitle": "Secondary Position",
     "oneLiner": "Accept limits where you do not hold full leverage, and protect long-term clarity.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "You do not always hold the lead role, and that is okay. Knowing your real leverage protects your dignity and long-term peace.",
+    "modernSummary": "The Marrying Maiden reflects entering a situation from a secondary or constrained position—thunder stirring over a marsh. Pushing aggressively for control right now will only backfire. Instead, look ahead to the long-term outcome: recognize what is genuinely yours to shape, accept temporary limits with grace, and wait for cleaner alignment.",
+    "actionAdvice": {
+      "leanInto": "Clear boundaries, quiet dignity, and thinking through the long-term consequences before committing.",
+      "stepBackFrom": "Forcing a leading role where you lack authority, or entering mismatched agreements out of impatience.",
+      "reflectionPrompt": "Where am I trying to force full control in a setting where patience and boundaries serve me better?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Even in a supporting role with limited range, steady movement is still possible. Work humbly within your current reach."
+      },
+      {
+        "position": 2,
+        "modern": "Your view may be partial, yet you can still see what is true. Quietly holding your own integrity matters more than external recognition."
+      },
+      {
+        "position": 3,
+        "modern": "Rushing in from an uncertain footing only leaves you settling for less. Pause and reconsider your terms before stepping forward."
+      },
+      {
+        "position": 4,
+        "modern": "Waiting past the expected deadline feels uncomfortable, yet delaying protects your true fit. The right timing has not passed you by."
+      },
+      {
+        "position": 5,
+        "modern": "True worth does not depend on flashy status or outward display. Humility and inner fullness bring quiet respect, like a moon nearly full."
+      },
+      {
+        "position": 6,
+        "modern": "Empty gestures without real commitment leave everyone unsatisfied. Make sure your actions carry genuine substance, not just form."
+      }
+    ]
   },
   {
     "id": 55,
     "modernTitle": "Peak Fullness",
     "oneLiner": "Energy and visibility are at high tide; act clearly without fearing future ebb.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Things are full and bright right now. Act with clarity in the daylight instead of worrying about when the tide will turn.",
+    "modernSummary": "Abundance is the midday sun, with thunder and lightning bringing both energy and sharp discernment. When visibility and momentum peak, anxiety about future decline only dims your present clarity. Use this bright window to make clean decisions, gather capable allies, and illuminate what has been obscured—without shutting yourself inside your own success.",
+    "actionAdvice": {
+      "leanInto": "Decisive, transparent action while momentum and clarity are at their height.",
+      "stepBackFrom": "Worrying prematurely about decline, or letting pride and clutter block out others' perspectives.",
+      "reflectionPrompt": "What clear decision or honest conversation belongs in today's bright light?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Meeting an equal partner multiplies your clarity. Even if you are only paired for a season, working together brings mutual respect."
+      },
+      {
+        "position": 2,
+        "modern": "When thick screens of confusion hide the truth, pushing aggressively breeds suspicion. Lead with steady sincerity until the fog lifts."
+      },
+      {
+        "position": 3,
+        "modern": "Heavy distractions can make you feel temporarily sidelined or unable to act at full strength. Accept the limit without blaming yourself."
+      },
+      {
+        "position": 4,
+        "modern": "Even when surroundings feel clouded, connecting with a grounded peer restores perspective and opens a constructive way forward."
+      },
+      {
+        "position": 5,
+        "modern": "Welcoming bright, capable people around you turns abundance into shared celebration and lasting goodwill."
+      },
+      {
+        "position": 6,
+        "modern": "Building walls around a grand house only isolates you behind closed doors. Stay open to connection so fullness does not turn into loneliness."
+      }
+    ]
   },
   {
     "id": 56,
     "modernTitle": "Light Footing",
     "oneLiner": "In unfamiliar territory, travel light, stay observant, and avoid rigid entanglements.",
-    "energyTag": "Pivot"
+    "energyTag": "Pivot",
+    "curated": true,
+    "reassurance": "Being in unfamiliar territory calls for lightness, not perfection. Stay observant, travel simply, and keep your footing calm.",
+    "modernSummary": "The Wanderer shows fire moving across a mountain—bright, brief, and never staying in one place too long. When you are a guest, newcomer, or in transition, rigid attachments and petty disputes drain your energy. Carry only what is essential, treat people with steady respect, and handle issues carefully without letting them linger.",
+    "actionAdvice": {
+      "leanInto": "Adaptability, light baggage, courteous boundaries, and prompt resolution of small frictions.",
+      "stepBackFrom": "Getting bogged down in petty grievances, showing off, or acting too casually with trust.",
+      "reflectionPrompt": "What unnecessary baggage or rigid expectation can I set down while navigating this new terrain?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Fussing over trivial details in a new place shrinks your perspective and invites needless trouble. Keep your attention on what matters."
+      },
+      {
+        "position": 2,
+        "modern": "Securing a modest base, reliable resources, and trustworthy support gives you quiet stability on the road."
+      },
+      {
+        "position": 3,
+        "modern": "Losing your temper or acting rashly burns the very shelter and support you rely on. Guard your steadiness when away from home."
+      },
+      {
+        "position": 4,
+        "modern": "Having a place to stay and tools in hand does not automatically bring peace of mind. Notice your restlessness before making your next move."
+      },
+      {
+        "position": 5,
+        "modern": "Investing a small cost with skill and focus can still earn genuine recognition and a meaningful role."
+      },
+      {
+        "position": 6,
+        "modern": "Careless pride and forgetting humility can undo your own shelter, turning early laughter into regret. Keep your groundedness."
+      }
+    ]
   },
   {
     "id": 57,
     "modernTitle": "Gentle Persistence",
     "oneLiner": "Like steady wind, patient consistency reaches places blunt force cannot.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Gentle persistence reaches places blunt force cannot. Small, steady adjustments will carry you through.",
+    "modernSummary": "Wind following wind depicts quiet, continuous penetration—soft on the surface, yet able to shape everything over time. Rather than forcing a dramatic breakthrough, reiterate your intentions clearly, seek wise counsel, and stay consistent. When doubt makes you waver back and forth, steady your resolve and prepare thoughtfully before and after each change.",
+    "actionAdvice": {
+      "leanInto": "Patient repetition, clear communication, and thoughtful preparation around every transition.",
+      "stepBackFrom": "Indecisive vacillation, overthinking from the sidelines, or forcing compliance through pressure.",
+      "reflectionPrompt": "Where would calm, consistent follow-through work better than a sudden push?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Hesitating back and forth drains momentum. Borrow the clarity and resolve of someone decisive, and commit to a clear direction."
+      },
+      {
+        "position": 2,
+        "modern": "Hiding low and over-analyzing every detail feels awkward, yet sincere effort to understand what is happening still clears the air."
+      },
+      {
+        "position": 3,
+        "modern": "Forcing your way in through repeated, strained pushes leaves you weary and regretful. Let patience do what pressure cannot."
+      },
+      {
+        "position": 4,
+        "modern": "Regret fades when your quiet persistence bears practical fruit—nourishing yourself, your circle, and your larger purpose."
+      },
+      {
+        "position": 5,
+        "modern": "Even after an imperfect start, steady correction brings a strong finish. Announce changes clearly beforehand and review them carefully afterward."
+      },
+      {
+        "position": 6,
+        "modern": "Retreating so far into hesitation that you lose your power to decide leaves you exposed. Reclaim your agency before doubt takes over."
+      }
+    ]
   },
   {
     "id": 58,
     "modernTitle": "Open Exchange",
     "oneLiner": "Share ideas candidly with trusted peers; genuine dialogue lifts clarity.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Genuine joy grows where honesty and warmth meet. Share openly with trusted peers, and let real dialogue refresh you.",
+    "modernSummary": "Joy is two marshes nourishing each other—mutual exchange that keeps the water fresh. Real uplift comes from inward harmony, sincere connection, and learning alongside friends who sharpen and encourage you. Be careful not to chase fleeting flattery or trust those who quietly drain your boundaries; true openness is both warm and grounded.",
+    "actionAdvice": {
+      "leanInto": "Candid conversations, mutual encouragement, and shared learning with people you genuinely trust.",
+      "stepBackFrom": "Seeking shallow approval, people-pleasing, or ignoring quiet warning signs in a relationship.",
+      "reflectionPrompt": "Which conversation or shared practice brings me real nourishment rather than surface distraction?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Calm, inward harmony needs no loud display. When you are at peace with yourself, your ease naturally invites good things."
+      },
+      {
+        "position": 2,
+        "modern": "Joy rooted in sincerity leaves no room for regret. Speak and act from what is real, and trust deepens on its own."
+      },
+      {
+        "position": 3,
+        "modern": "Chasing outside validation or manufactured pleasure leaves you hollow. Step back from distractions that pull you off center."
+      },
+      {
+        "position": 4,
+        "modern": "Weighing what truly brings joy versus what quietly harms you takes reflection. Choosing healthy boundaries brings lasting relief."
+      },
+      {
+        "position": 5,
+        "modern": "Placing blind trust in someone who erodes your clarity puts you at risk. Keep warmth paired with clear discernment."
+      },
+      {
+        "position": 6,
+        "modern": "Drawing others in through charm or openness feels lively, yet check whether the exchange is grounded in real substance."
+      }
+    ]
   },
   {
     "id": 59,
     "modernTitle": "Dissolving Barriers",
     "oneLiner": "Loosen rigid defensiveness so stuck energy can circulate and reconnect.",
-    "energyTag": "Pivot"
+    "energyTag": "Pivot",
+    "curated": true,
+    "reassurance": "Frozen tension does not have to stay locked in place. Let rigidity soften so energy, trust, and clarity can move again.",
+    "modernSummary": "Dispersion shows wind blowing across water, breaking up ice and stagnant pools so life can circulate. When fear, ego, or factional walls keep everyone guarded, holding tight only deepens the freeze. Anchor yourself in shared purpose, release narrow self-protection, and let generosity dissolve old barriers into fresh solidarity.",
+    "actionAdvice": {
+      "leanInto": "Open-hearted communication, shared purpose, and releasing rigid self-defensiveness.",
+      "stepBackFrom": "Hoarding resources or credit, nursing old anxieties, or clinging to divisive group labels.",
+      "reflectionPrompt": "What frozen boundary or unspoken worry am I ready to let thaw and move?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Stepping in early with strong, steady support keeps small fractures from widening. Act promptly while goodwill is still intact."
+      },
+      {
+        "position": 2,
+        "modern": "Amid scattering change, move toward what genuinely grounds and steadies you. Finding solid footing clears away lingering regret."
+      },
+      {
+        "position": 3,
+        "modern": "Letting go of narrow self-interest frees you from defensive tension. When you stop guarding only yourself, clarity opens up."
+      },
+      {
+        "position": 4,
+        "modern": "Dissolving closed cliques creates space for a broader, unexpected unity. Stepping beyond small circles brings remarkable strength."
+      },
+      {
+        "position": 5,
+        "modern": "Communicating openly and sharing hoarded resources breaks through stagnation. Generosity in tense moments restores trust."
+      },
+      {
+        "position": 6,
+        "modern": "Stepping away from old hurts and anxious fears lets you breathe freely again. Release what no longer needs to be carried."
+      }
+    ]
   },
   {
     "id": 60,
     "modernTitle": "Measured Rhythm",
     "oneLiner": "Healthy limits protect your energy—keep structure sustainable rather than extreme.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Healthy limits are not cages—they protect your energy so you can stay steady over the long run.",
+    "modernSummary": "Limitation pictures water held within a lake: enough structure to contain and nourish, without overflowing or drying up. Sustainable rhythm depends on clear, humane boundaries. Rules that are too harsh cannot last, and no boundaries at all leave you drained. Aim for measured structure that feels natural, fair, and livable.",
+    "actionAdvice": {
+      "leanInto": "Clear, sustainable routines and fair boundaries that protect your focus and rest.",
+      "stepBackFrom": "All-or-nothing perfectionism, overly harsh self-denial, or ignoring limits altogether.",
+      "reflectionPrompt": "Where would a gentle, realistic boundary give me more energy instead of less?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Knowing when to stay put and hold your boundary protects you before the timing is right. Quiet restraint here is wise."
+      },
+      {
+        "position": 2,
+        "modern": "Staying locked behind closed doors once the moment to act has arrived works against you. Recognize when caution turns into missed opportunity."
+      },
+      {
+        "position": 3,
+        "modern": "Without steady limits, energy leaks away and leaves you sighing in frustration. Own the gap calmly and reset your rhythm."
+      },
+      {
+        "position": 4,
+        "modern": "When boundaries feel natural rather than forced, life flows with quiet ease. Sustainable habits carry you forward smoothly."
+      },
+      {
+        "position": 5,
+        "modern": "Measured limits practiced with warmth and goodwill inspire trust in others too. Balanced structure feels sweet, not restrictive."
+      },
+      {
+        "position": 6,
+        "modern": "Extreme, punishing austerity eventually breaks down—even with good intentions. Soften overly rigid rules so you can recover."
+      }
+    ]
   },
   {
     "id": 61,
     "modernTitle": "Inner Truth",
     "oneLiner": "Sincerity without performance bridges distance faster than polished persuasion.",
-    "energyTag": "Expand"
+    "energyTag": "Expand",
+    "curated": true,
+    "reassurance": "Quiet sincerity travels farther than polished persuasion. When your words and heart match, trust finds its way across.",
+    "modernSummary": "Inner Truth pairs wind over marsh—gentle presence softening even the most guarded hearts, symbolized by pigs and fish. Real influence comes from unforced honesty, careful judgment, and patience rather than dramatic performance. Ground yourself first, speak from genuine care, and avoid inflating promises beyond what your feet can hold.",
+    "actionAdvice": {
+      "leanInto": "Unforced honesty, attentive listening, and keeping your inner intent aligned with your actions.",
+      "stepBackFrom": "Performative exaggeration, restless mood swings, or trying too hard to convince others.",
+      "reflectionPrompt": "Where can I replace polished performance with simple, grounded sincerity today?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Finding steadiness within yourself brings quiet peace. Looking restlessly elsewhere for reassurance only unsettles your balance."
+      },
+      {
+        "position": 2,
+        "modern": "Like a crane calling in quiet shade and being answered from afar, genuine sincerity resonates naturally without needing a stage."
+      },
+      {
+        "position": 3,
+        "modern": "Tied too tightly to another's reactions, you swing between drumming and stopping, tears and song. Return to your own center."
+      },
+      {
+        "position": 4,
+        "modern": "Like a moon nearly full, let go of old attachments or rivalries so your loyalty stays clear, humble, and free of error."
+      },
+      {
+        "position": 5,
+        "modern": "Deep, consistent sincerity binds people together in mutual care. Quiet reliability creates a bond stronger than any contract."
+      },
+      {
+        "position": 6,
+        "modern": "Empty boasting—like a rooster trying to fly to heaven—breaks down when reality tests it. Keep your promises anchored in truth."
+      }
+    ]
   },
   {
     "id": 62,
     "modernTitle": "Small Precision",
     "oneLiner": "Stay modest and detail-minded right now; small conscientious adjustments beat grand leaps.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Small, conscientious steps beat grand leaps right now. Stay modest, watch the details, and keep your feet near the ground.",
+    "modernSummary": "Small Excess shows thunder over a mountain and a bird flying low—fit for small, careful matters, not sweeping gambles. In an unsettled stretch, leaning slightly toward humility, care, and thrift keeps you safe. Do not overreach or chase high-altitude drama; attentive adjustments close to the ground carry real protection.",
+    "actionAdvice": {
+      "leanInto": "Modesty, careful preparation, practical thrift, and handling small details with extra care.",
+      "stepBackFrom": "Grandiose bets, stubbornly pushing upward, or neglecting basic precautions.",
+      "reflectionPrompt": "What small, grounded detail deserves my careful attention instead of a big leap right now?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Taking off too high too soon leaves a young bird exposed. Stay close to solid ground rather than rushing upward."
+      },
+      {
+        "position": 2,
+        "modern": "Respecting proper roles and staying within your lane—without trying to bypass authority—keeps things smooth and error-free."
+      },
+      {
+        "position": 3,
+        "modern": "Overconfidence without basic safeguards leaves room for sudden friction. Double-check your defenses before relaxing."
+      },
+      {
+        "position": 4,
+        "modern": "Meeting the moment calmly without overstepping keeps you safe. Avoid pushing forward blindly; stay flexible rather than rigid."
+      },
+      {
+        "position": 5,
+        "modern": "Dense clouds gather without rain—conditions are not quite ripe for big results yet. Focus on precise, modest effort where you are."
+      },
+      {
+        "position": 6,
+        "modern": "Flying far past your proper measure invites self-made trouble. Know when to descend and respect your real limits."
+      }
+    ]
   },
   {
     "id": 63,
     "modernTitle": "After Completion",
     "oneLiner": "Everything is in place; guard against autopilot complacency so stability holds.",
-    "energyTag": "Hold"
+    "energyTag": "Hold",
+    "curated": true,
+    "reassurance": "Everything is in place, yet stability is never automatic. Stay gently attentive so early success lasts.",
+    "modernSummary": "After Completion places water over fire—each element in its right spot, working in harmony. The work has come together well, which is precisely when autopilot complacency sneaks in. Think ahead about what could wear down over time, tend to small leaks before they spread, and value quiet sincerity over showy excess.",
+    "actionAdvice": {
+      "leanInto": "Preventive maintenance, humble vigilance, and keeping small promises after a milestone.",
+      "stepBackFrom": "Coasting on past success, ignoring minor cracks, or mistaking outward display for real care.",
+      "reflectionPrompt": "Now that things are working, what quiet habit or safeguard will keep them healthy long-term?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Slowing the wheel slightly right as you finish crossing keeps momentum under control. A touch of caution prevents slips."
+      },
+      {
+        "position": 2,
+        "modern": "If a small protection or credential goes missing, do not panic or chase it. Stay steady; what is yours returns in time."
+      },
+      {
+        "position": 3,
+        "modern": "Even major achievements take sustained, patient effort. Choose reliable, principled partners rather than shortcuts."
+      },
+      {
+        "position": 4,
+        "modern": "Keep spare patches ready and check the hull throughout the day. Quiet preparation is what keeps a smooth voyage safe."
+      },
+      {
+        "position": 5,
+        "modern": "A lavish display matters far less than genuine, humble sincerity. Real care—even in simple form—receives the deepest blessing."
+      },
+      {
+        "position": 6,
+        "modern": "Growing careless right at the far bank can leave you submerged in overconfidence. Stay awake even after the hard part feels done."
+      }
+    ]
   },
   {
     "id": 64,
     "modernTitle": "Before Crossing",
     "oneLiner": "The transition is nearly ready, not finished; examine each step cleanly before stepping across.",
-    "energyTag": "Pivot"
+    "energyTag": "Pivot",
+    "curated": true,
+    "reassurance": "The crossing is almost ready, not finished yet. Slow down near the bank, sort things cleanly, and take the final step with care.",
+    "modernSummary": "Before Completion closes the cycle with fire above water—potential is alive, though elements are not yet settled into place. Like a young fox nearly across the stream, rushing the last few yards only wets your tail. Carefully distinguish what belongs where, steady your pace, and carry clarity all the way through the final stretch.",
+    "actionAdvice": {
+      "leanInto": "Careful sorting, patient pacing near the finish line, and steady confidence backed by discipline.",
+      "stepBackFrom": "Rushing the final step, blurring priorities, or celebrating too early before the work is anchored.",
+      "reflectionPrompt": "What final detail needs to be sorted clearly before I consider this transition complete?"
+    },
+    "lines": [
+      {
+        "position": 1,
+        "modern": "Stepping in before checking the current wets your tail right at the start. Pause and gauge the depth before committing."
+      },
+      {
+        "position": 2,
+        "modern": "Holding back the wheel with quiet discipline brings steadiness. Restraint now prepares a cleaner crossing ahead."
+      },
+      {
+        "position": 3,
+        "modern": "Forcing forward before conditions are ready drains you, yet gathering steady resolve to cross deliberately still opens the way."
+      },
+      {
+        "position": 4,
+        "modern": "Committed, sustained effort clears away old hesitation. Keep at the core work patiently, and lasting recognition will follow."
+      },
+      {
+        "position": 5,
+        "modern": "Steady integrity shines outward with quiet warmth. When sincerity and clarity align, the path ahead opens naturally."
+      },
+      {
+        "position": 6,
+        "modern": "Enjoying confidence and camaraderie is healthy, so long as you do not lose yourself in celebration before the crossing is secure."
+      }
+    ]
   }
 ]

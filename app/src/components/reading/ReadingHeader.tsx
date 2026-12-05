@@ -39,7 +39,11 @@ export function ReadingHeader({ hexagram, lines, question }: ReadingHeaderProps)
           </div>
         </div>
 
-        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-card border border-cinnabar type-zh text-base font-semibold leading-none text-cinnabar">
+        <span
+          className={`inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-card border border-cinnabar type-zh font-semibold leading-none text-cinnabar ${
+            base.chineseName.length > 1 ? 'min-w-8 px-2 text-sm' : 'w-8 text-base'
+          }`}
+        >
           {base.chineseName}
         </span>
       </div>

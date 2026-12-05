@@ -14,7 +14,7 @@ import type {
   Trigram,
 } from '../../src/types';
 
-const CURATED_IDS = [1, 2, 3, 5, 8, 11, 17, 24, 29, 39, 49, 52];
+const CURATED_IDS = Array.from({ length: 64 }, (_, i) => i + 1);
 const BANNED_FATALISTIC = /\b(bad luck|disaster|doomed|cursed|curse|misfortune)\b/i;
 
 function wordCount(text: string): number {

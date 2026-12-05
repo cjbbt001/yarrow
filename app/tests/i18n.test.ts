@@ -8,7 +8,7 @@ import {
 import scenariosData from '../src/data/scenarios.json';
 import todayData from '../src/data/today.json';
 
-const CURATED_IDS = [1, 2, 3, 5, 8, 11, 17, 24, 29, 39, 49, 52];
+const CURATED_IDS = Array.from({ length: 64 }, (_, i) => i + 1);
 
 describe('Bilingual Chinese (zh) translations', () => {
   it('covers all 64 hexagrams and complete curated fields for the 12 core hexagrams', () => {

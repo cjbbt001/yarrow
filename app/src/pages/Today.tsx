@@ -74,7 +74,7 @@ export function TodayPage() {
           </div>
         </Card>
 
-        {nextDue && (
+        {nextDue ? (
           <Link to={`/journal/${nextDue.id}`} className="block">
             <Card
               surface="paper"
@@ -94,6 +94,10 @@ export function TodayPage() {
               </span>
             </Card>
           </Link>
+        ) : (
+          <Card surface="paper" className="px-4 py-3.5">
+            <p className="text-xs leading-relaxed text-ink-3">{t.today.noEchoNote}</p>
+          </Card>
         )}
       </div>
 

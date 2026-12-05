@@ -1,4 +1,7 @@
 export interface UiCopy {
+  common: {
+    disclaimer: string;
+  };
   nav: {
     today: string;
     journal: string;
@@ -28,6 +31,7 @@ export interface UiCopy {
     echoDue: string;
     checkInReady: string;
     reflectCta: string;
+    noEchoNote: string;
     askOracle: string;
     footerNote: string;
   };
@@ -128,6 +132,9 @@ export interface UiCopy {
     outcomePlaceholder: string;
     saveCheckIn: string;
     savedLocally: string;
+    emptyTitle: string;
+    emptyDesc: string;
+    emptyCta: string;
   };
   library: {
     referenceLabel: string;
@@ -164,6 +171,8 @@ export interface UiCopy {
     blueprintSection: string;
     blueprintTitle: string;
     blueprintPreviewText: string;
+    emptyTitle: string;
+    emptyDesc: string;
   };
   onboarding: {
     skip: string;
@@ -224,6 +233,10 @@ export interface UiCopy {
 
 export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
   en: {
+    common: {
+      disclaimer:
+        'Yarrow is for self-reflection and does not constitute medical, legal, financial, or psychological advice.',
+    },
     nav: {
       today: 'Today',
       journal: 'Journal',
@@ -253,6 +266,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       echoDue: 'Echo Due',
       checkInReady: 'Check-in ready',
       reflectCta: 'Reflect →',
+      noEchoNote: 'No Echo check-ins due today. Casts scheduled for 7 or 30 days will surface here.',
       askOracle: 'Ask the Oracle',
       footerNote: 'Deterministic casting · Private on this device',
     },
@@ -355,6 +369,9 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       outcomePlaceholder: 'Capture what surprised you or stayed steady...',
       saveCheckIn: 'Save Check-in',
       savedLocally: 'Saved locally',
+      emptyTitle: 'Your mirror starts blank',
+      emptyDesc: 'Readings you save—and Echo check-ins you schedule for 7 or 30 days—appear here.',
+      emptyCta: 'Start Your First Cast',
     },
     library: {
       referenceLabel: 'Reference',
@@ -397,6 +414,9 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       blueprintTitle: 'Full Blueprint Report',
       blueprintPreviewText:
         'Your Day Master thrives through intentional pacing in high-pressure seasons: clarify boundaries early and let durable allies carry long-horizon weight.',
+      emptyTitle: 'Enter your birth date above',
+      emptyDesc:
+        'All calculations run locally on your device to map your Four Pillars (BaZi) Day Master and Zi Wei Life Palace.',
     },
     onboarding: {
       skip: 'Skip',
@@ -479,6 +499,9 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
   },
 
   zh: {
+    common: {
+      disclaimer: 'Yarrow 用于自我反思，不构成医疗、法律、财务或心理专业建议。',
+    },
     nav: {
       today: '今日',
       journal: '手记',
@@ -508,6 +531,7 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       echoDue: 'Echo 到期',
       checkInReady: '可回访记录',
       reflectCta: '去复盘 →',
+      noEchoNote: '今日暂无到期的 Echo 回访。保存卦象并设定 7 天或 30 天提醒后，会在这里出现。',
       askOracle: '遇事起一卦',
       footerNote: '确定性算法起卦 · 仅保存于本地设备',
     },
@@ -610,6 +634,9 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       outcomePlaceholder: '写下超出预期的部分，或保持稳定的部分...',
       saveCheckIn: '保存回访记录',
       savedLocally: '已保存至本地',
+      emptyTitle: '手记尚为空白',
+      emptyDesc: '你保存的每一次起卦，以及设定的 7 天或 30 天 Echo 回访，都会静静留在这里。',
+      emptyCta: '开始第一次起卦',
     },
     library: {
       referenceLabel: '典籍索引',
@@ -652,6 +679,8 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       blueprintTitle: '完整本命蓝图报告',
       blueprintPreviewText:
         '你的日主在节奏偏紧的年份尤其需要主动留白：尽早对齐边界，把长周期的重担交给可靠的同盟一起承担。',
+      emptyTitle: '填写出生日期以生成本地命盘',
+      emptyDesc: '所有历法与排盘计算均在本机完成，用于查看八字日主五行与紫微命宫主星。',
     },
     onboarding: {
       skip: '跳过',

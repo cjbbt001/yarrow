@@ -17,8 +17,8 @@ export function ChartPage() {
   const birthProfile = useAppStore((s) => s.birthProfile);
   const setBirthProfile = useAppStore((s) => s.setBirthProfile);
 
-  const [date, setDate] = useState(birthProfile?.date ?? '1996-08-15');
-  const [time, setTime] = useState(birthProfile?.time ?? '10:30');
+  const [date, setDate] = useState(birthProfile?.date ?? '');
+  const [time, setTime] = useState(birthProfile?.time ?? '');
   const [unknownTime, setUnknownTime] = useState(
     birthProfile ? !birthProfile.time : false,
   );
@@ -26,32 +26,24 @@ export function ChartPage() {
     birthProfile?.gender ?? 'female',
   );
 
-  const activeProfile = useMemo(
-    () =>
-      birthProfile ?? {
-        date,
-        time: unknownTime ? undefined : time,
-        gender,
-      },
-    [birthProfile, date, gender, time, unknownTime],
-  );
-
   const bazi = useMemo(() => {
+    if (!birthProfile) return null;
     try {
-      return localizeBazi(computeBazi(activeProfile), locale);
+      return localizeBazi(computeBazi(birthProfile), locale);
     } catch {
       return null;
     }
-  }, [activeProfile, locale]);
+  }, [birthProfile, locale]);
 
   const ziwei = useMemo(() => {
+    if (!birthProfile) return null;
     try {
-      const raw = computeZiWei(activeProfile);
+      const raw = computeZiWei(birthProfile);
       return raw ? localizeZiWei(raw, locale) : null;
     } catch {
       return null;
     }
-  }, [activeProfile, locale]);
+  }, [birthProfile, locale]);
 
   const handleApply = (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,11 +102,13 @@ export function ChartPage() {
                 onChange={(e) => {
                   const checked = e.target.checked;
                   setUnknownTime(checked);
-                  setBirthProfile({
-                    date,
-                    time: checked ? undefined : time,
-                    gender,
-                  });
+                  if (birthProfile && date) {
+                    setBirthProfile({
+                      date,
+                      time: checked || !time ? undefined : time,
+                      gender,
+                    });
+                  }
                 }}
                 className="h-4 w-4 accent-ink"
               />
@@ -128,11 +122,13 @@ export function ChartPage() {
                   type="button"
                   onClick={() => {
                     setGender(g);
-                    setBirthProfile({
-                      date,
-                      time: unknownTime ? undefined : time,
-                      gender: g,
-                    });
+                    if (birthProfile && date) {
+                      setBirthProfile({
+                        date,
+                        time: unknownTime || !time ? undefined : time,
+                        gender: g,
+                      });
+                    }
                   }}
                   className={`border px-2.5 py-1 type-label rounded-card ${
                     gender === g
@@ -146,11 +142,18 @@ export function ChartPage() {
             </div>
           </div>
 
-          <Button type="submit" variant="primary" size="md" className="w-full">
+          <Button type="submit" variant="primary" size="md" className="w-full" disabled={!date}>
             {t.chart.calculateBtn}
           </Button>
         </form>
       </Card>
+
+      {!birthProfile && (
+        <Card surface="paper" className="space-y-1.5 p-5">
+          <h2 className="type-h2 text-ink">{t.chart.emptyTitle}</h2>
+          <p className="type-body text-ink-2">{t.chart.emptyDesc}</p>
+        </Card>
+      )}
 
       {bazi && (
         <section className="space-y-3 border-t border-line pt-5">
@@ -237,15 +240,17 @@ export function ChartPage() {
         </section>
       )}
 
-      <section className="space-y-3 border-t border-line pt-5">
-        <span className="type-label text-ink-2">{t.chart.blueprintSection}</span>
-        <Gate feature="blueprint">
-          <div className="space-y-2">
-            <p className="type-label text-cinnabar">{t.chart.blueprintTitle}</p>
-            <p className="type-body text-ink">{t.chart.blueprintPreviewText}</p>
-          </div>
-        </Gate>
-      </section>
+      {birthProfile && (
+        <section className="space-y-3 border-t border-line pt-5">
+          <span className="type-label text-ink-2">{t.chart.blueprintSection}</span>
+          <Gate feature="blueprint">
+            <div className="space-y-2">
+              <p className="type-label text-cinnabar">{t.chart.blueprintTitle}</p>
+              <p className="type-body text-ink">{t.chart.blueprintPreviewText}</p>
+            </div>
+          </Gate>
+        </section>
+      )}
     </div>
   );
 }

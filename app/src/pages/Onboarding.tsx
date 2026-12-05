@@ -186,6 +186,8 @@ export function OnboardingPage() {
                 <span>{t.onboarding.unknownTime}</span>
               </label>
             </Card>
+
+            <p className="text-[11px] leading-relaxed text-ink-3">{t.common.disclaimer}</p>
           </motion.div>
         )}
       </AnimatePresence>

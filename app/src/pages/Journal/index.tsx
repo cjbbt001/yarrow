@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { HexagramGlyph } from '../../components/hexagram';
-import { Card, Gate, Tag } from '../../components/ui';
+import { Button, Card, Gate, Tag } from '../../components/ui';
 import { getHexagramById } from '../../engine';
 import { localizeEnergyTag, useT } from '../../i18n';
 import { resolveEchoStatus, useAppStore } from '../../store/useAppStore';
@@ -68,59 +68,80 @@ export function JournalPage() {
         </Card>
       )}
 
-      <div className="space-y-3">
-        {journal.map((record) => {
-          const primary = getHexagramById(record.primaryHexagramId);
-          const relating = record.relatingHexagramId
-            ? getHexagramById(record.relatingHexagramId)
-            : undefined;
-          const echoStatus = resolveEchoStatus(record.echo);
+      {journal.length === 0 ? (
+        <Card surface="paper-2" className="flex flex-col items-center gap-4 py-8 text-center">
+          <HexagramGlyph
+            lines={[]}
+            size="md"
+            animated={false}
+            showEmptyGuides
+            showChangingDot={false}
+          />
+          <div className="max-w-[260px] space-y-1.5">
+            <h2 className="type-h2 text-ink">{t.journal.emptyTitle}</h2>
+            <p className="text-xs leading-relaxed text-ink-2">{t.journal.emptyDesc}</p>
+          </div>
+          <Link to="/cast" className="w-full pt-1">
+            <Button variant="primary" size="lg">
+              {t.journal.emptyCta}
+            </Button>
+          </Link>
+        </Card>
+      ) : (
+        <div className="space-y-3">
+          {journal.map((record) => {
+            const primary = getHexagramById(record.primaryHexagramId);
+            const relating = record.relatingHexagramId
+              ? getHexagramById(record.relatingHexagramId)
+              : undefined;
+            const echoStatus = resolveEchoStatus(record.echo);
 
-          return (
-            <Link key={record.id} to={`/journal/${record.id}`} className="block">
-              <Card
-                surface="paper"
-                className="flex items-center justify-between gap-4 p-4 transition-colors hover:border-ink"
-              >
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="type-label text-ink-3">
-                      {formatShortDate(record.createdAt, locale)}
-                    </span>
-                    {echoStatus === 'due' && <Tag tone="cinnabar">{t.journal.echoDue}</Tag>}
-                    {echoStatus === 'pending' && <Tag>{t.journal.echoScheduled}</Tag>}
-                    {echoStatus === 'done' && <Tag tone="ink">{t.journal.echoLogged}</Tag>}
+            return (
+              <Link key={record.id} to={`/journal/${record.id}`} className="block">
+                <Card
+                  surface="paper"
+                  className="flex items-center justify-between gap-4 p-4 transition-colors hover:border-ink"
+                >
+                  <div className="min-w-0 flex-1 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="type-label text-ink-3">
+                        {formatShortDate(record.createdAt, locale)}
+                      </span>
+                      {echoStatus === 'due' && <Tag tone="cinnabar">{t.journal.echoDue}</Tag>}
+                      {echoStatus === 'pending' && <Tag>{t.journal.echoScheduled}</Tag>}
+                      {echoStatus === 'done' && <Tag tone="ink">{t.journal.echoLogged}</Tag>}
+                    </div>
+
+                    <p className="line-clamp-2 text-sm font-medium leading-snug text-ink">
+                      {record.question}
+                    </p>
+
+                    {primary && (
+                      <p className="text-xs text-ink-2">
+                        {primary.base.id} {locale === 'zh' ? primary.base.chineseName : primary.base.pinyin}
+                        {relating
+                          ? ` → ${relating.base.id} ${
+                              locale === 'zh' ? relating.base.chineseName : relating.base.pinyin
+                            }`
+                          : ` · ${t.journal.staticTag}`}
+                      </p>
+                    )}
                   </div>
 
-                  <p className="line-clamp-2 text-sm font-medium leading-snug text-ink">
-                    {record.question}
-                  </p>
-
-                  {primary && (
-                    <p className="text-xs text-ink-2">
-                      {primary.base.id} {locale === 'zh' ? primary.base.chineseName : primary.base.pinyin}
-                      {relating
-                        ? ` → ${relating.base.id} ${
-                            locale === 'zh' ? relating.base.chineseName : relating.base.pinyin
-                          }`
-                        : ` · ${t.journal.staticTag}`}
-                    </p>
-                  )}
-                </div>
-
-                <div className="shrink-0">
-                  <HexagramGlyph
-                    lines={record.lines.map((l) => l.value)}
-                    size="sm"
-                    animated={false}
-                    showChangingDot={false}
-                  />
-                </div>
-              </Card>
-            </Link>
-          );
-        })}
-      </div>
+                  <div className="shrink-0">
+                    <HexagramGlyph
+                      lines={record.lines.map((l) => l.value)}
+                      size="sm"
+                      animated={false}
+                      showChangingDot={false}
+                    />
+                  </div>
+                </Card>
+              </Link>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

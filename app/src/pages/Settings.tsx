@@ -154,6 +154,10 @@ export function SettingsPage() {
           {t.settings.resetData}
         </button>
       </section>
+
+      <p className="border-t border-line pt-5 text-[11px] leading-relaxed text-ink-3">
+        {t.common.disclaimer}
+      </p>
     </div>
   );
 }

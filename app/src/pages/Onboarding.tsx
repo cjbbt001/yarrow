@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import { track } from '../analytics';
 import { Button, Card } from '../components/ui';
 import { useT } from '../i18n';
 import { useAppStore, useEffectiveReducedMotion, useLocale } from '../store/useAppStore';
@@ -34,6 +35,7 @@ export function OnboardingPage() {
       focusTopic: topic,
       onboarded: true,
     });
+    track('onboarding_complete', { topic, hasBirthProfile: saveBirth && Boolean(birthDate) });
     navigate('/today');
   };
 

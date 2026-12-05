@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { track } from '../../analytics';
 import { buildHexagram } from '../../engine';
 import { useAppStore } from '../../store/useAppStore';
 import type { DivinationRecord, LineCast, Scenario } from '../../types';
@@ -29,6 +30,7 @@ export function CastPage() {
     scenarioId?: string;
   }) => {
     startCast(payload);
+    track('cast_start', { method: castMethod, hasCategory: Boolean(payload.category) });
     setStep('ritual');
   };
 
@@ -52,6 +54,11 @@ export function CastPage() {
         relatingHexagramId: built.relatingId,
       };
       putTempReading(record);
+      track('cast_complete', {
+        method: castMethod,
+        primaryHexagramId: built.primaryId,
+        changingCount: built.changingLines.length,
+      });
       setCompletedRecord(record);
       setStep('reveal');
     },

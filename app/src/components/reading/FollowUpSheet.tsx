@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getAIProvider, type AIContext, type AIMessage } from '../../ai';
+import { track } from '../../analytics';
 import { getFollowUpScript } from '../../engine';
 import { localizeFollowUp, useT } from '../../i18n';
 import { useEffectiveReducedMotion } from '../../store/useAppStore';
@@ -139,6 +140,7 @@ export function FollowUpSheet({
 
     const nextMessages = [...messages, userMsg];
     setMessages(nextMessages);
+    track('followup_send', { hexagramId, turn: userTurns + 1 });
 
     const historyForApi: AIMessage[] = nextMessages.map((m) => ({
       role: m.role,

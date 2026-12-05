@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { track } from '../analytics';
 import {
   ActionAnchors,
   EasternRoots,
@@ -28,6 +29,11 @@ export function ReadingPage() {
   const [echoSheetOpen, setEchoSheetOpen] = useState(false);
   const [savedNotice, setSavedNotice] = useState(false);
 
+  useEffect(() => {
+    if (!record) return;
+    track('reading_view', { hexagramId: record.primaryHexagramId });
+  }, [record?.id]);
+
   if (!record) {
     return (
       <div className="space-y-4 py-8">
@@ -53,6 +59,7 @@ export function ReadingPage() {
 
   const handleSave = (echoDays?: 7 | 30) => {
     saveToJournal(record, echoDays);
+    track('journal_save', { echoDays: echoDays ?? 0 });
     setEchoSheetOpen(false);
     setSavedNotice(true);
   };

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { track } from '../../analytics';
 import {
   ActionAnchors,
   EasternRoots,
@@ -57,6 +58,7 @@ export function JournalDetailPage() {
     e.preventDefault();
     if (!decision.trim() && !outcome.trim()) return;
     saveEchoReflection(record.id, decision, outcome);
+    track('echo_complete', { hexagramId: record.primaryHexagramId });
     setSavedBanner(true);
   };
 

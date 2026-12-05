@@ -1,8 +1,8 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Card, Tag } from '../components/ui';
 import { getDailyGanzhi } from '../engine';
-import { localizeDaily, localizeJournalRecord, useT } from '../i18n';
+import { localizeDaily, useT } from '../i18n';
 import { getDueEchoRecords, useAppStore } from '../store/useAppStore';
 
 function CelestialMedallion() {
@@ -26,19 +26,14 @@ function CelestialMedallion() {
 export function TodayPage() {
   const { t, locale } = useT();
   const journal = useAppStore((s) => s.journal);
-  const seedJournalIfNeeded = useAppStore((s) => s.seedJournalIfNeeded);
-
-  useEffect(() => {
-    seedJournalIfNeeded();
-  }, [seedJournalIfNeeded]);
 
   const daily = useMemo(
     () => localizeDaily(getDailyGanzhi(new Date()), locale),
     [locale],
   );
   const dueEchoes = useMemo(() => getDueEchoRecords(journal), [journal]);
-  const nextDue = dueEchoes[0] ? localizeJournalRecord(dueEchoes[0], locale) : undefined;
-  const recentEntry = journal[0] ? localizeJournalRecord(journal[0], locale) : undefined;
+  const nextDue = dueEchoes[0];
+  const recentEntry = journal[0];
 
   return (
     <div className="flex min-h-[calc(100dvh-11rem)] flex-col justify-between gap-5">

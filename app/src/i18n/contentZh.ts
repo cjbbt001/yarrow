@@ -251,23 +251,6 @@ export const FOLLOWUPS_ZH: Record<
 export const GENERIC_CUSTOM_REPLY_ZH =
   '先把未来 72 小时放轻一点看：分清楚今天真正掌握在你手里的事（你的专注力、准备度与坦诚）和急不来的外部时机。';
 
-export const SEED_JOURNAL_ZH: Record<
-  string,
-  { question: string; decision?: string; outcome?: string }
-> = {
-  'seed-echo-due': {
-    question: '我该现在争取内部转岗，还是等 Q2 绩效评估后再说？',
-  },
-  'seed-echo-pending': {
-    question: '终面结束后一直没有回音，我该不该再发邮件催问一次？',
-  },
-  'seed-echo-done': {
-    question: '项目上线失败加上严重倦怠之后，怎么重新找回稳定的专注力？',
-    decision: '取消了两个支线承诺，坚持两周早晨前两小时不看社交软件与消息。',
-    outcome: '精力慢慢恢复了；后来用一半的工作量做出一个更从容稳健的 v2 版本。',
-  },
-};
-
 export const HEXAGRAMS_ZH: Record<number, HexagramZhEntry> = {
   1: {
     modernTitle: '纯粹的创造驱动力',

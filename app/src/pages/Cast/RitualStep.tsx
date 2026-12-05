@@ -6,15 +6,14 @@ import {
 } from '../../components/cast';
 import { HexagramGlyph } from '../../components/hexagram';
 import { BronzeCoinsStage, InkWashCanvas } from '../../components/webgl';
-import { castLine, coinsForValue, describeYao } from '../../engine';
+import { castLine, describeYao } from '../../engine';
 import { localizeYaoLabel, useT } from '../../i18n';
 import { useAppStore, useEffectiveReducedMotion } from '../../store/useAppStore';
-import type { LineCast, YaoValue } from '../../types';
+import type { LineCast } from '../../types';
 
 export interface RitualStepProps {
   question: string;
   lines: LineCast[];
-  seededValues?: YaoValue[];
   onLineCast: (line: LineCast) => void;
   onComplete: (allLines: LineCast[]) => void;
   onStartOver: () => void;
@@ -25,7 +24,6 @@ const HOLD_THRESHOLD_MS = 600;
 export function RitualStep({
   question,
   lines,
-  seededValues,
   onLineCast,
   onComplete,
   onStartOver,
@@ -130,13 +128,7 @@ export function RitualStep({
       return;
     }
 
-    const lineIndex = linesRef.current.length;
-    const nextCast: LineCast = seededValues?.[lineIndex]
-      ? {
-          value: seededValues[lineIndex],
-          coins: isYarrow ? undefined : coinsForValue(seededValues[lineIndex]),
-        }
-      : castLine(isYarrow ? 'yarrow' : 'coins');
+    const nextCast: LineCast = castLine(isYarrow ? 'yarrow' : 'coins');
 
     setPhase('animating');
     setPropState('pouring');

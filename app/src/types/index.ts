@@ -51,7 +51,6 @@ export interface Scenario {
   category: 'study_ai' | 'career' | 'relationship' | 'inner_calm';
   label: string;
   question: string;
-  demoCast?: YaoValue[];
 }
 
 export interface FollowUpScript {
@@ -75,7 +74,6 @@ export interface DivinationRecord {
     decision?: string;
     outcome?: string;
   };
-  isDemoSeed?: boolean;
 }
 
 export type Locale = 'en' | 'zh';
@@ -83,8 +81,6 @@ export type Locale = 'en' | 'zh';
 export interface Settings {
   locale: Locale;
   castMethod: CastMethod;
-  demoMode: boolean;
-  simulateSubscribed: boolean;
   reducedMotion: 'system' | 'on' | 'off';
   onboarded: boolean;
   focusTopic?: Scenario['category'];

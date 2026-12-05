@@ -8,22 +8,16 @@ import {
 } from '../../components/reading';
 import { Button, Card, Tag } from '../../components/ui';
 import { getHexagramById } from '../../engine';
-import { localizeHexagram, localizeJournalRecord, useT } from '../../i18n';
+import { localizeHexagram, useT } from '../../i18n';
 import { resolveEchoStatus, useAppStore } from '../../store/useAppStore';
 
 export function JournalDetailPage() {
   const { id } = useParams();
   const { t, locale } = useT();
   const journal = useAppStore((s) => s.journal);
-  const seedJournalIfNeeded = useAppStore((s) => s.seedJournalIfNeeded);
   const saveEchoReflection = useAppStore((s) => s.saveEchoReflection);
 
-  useEffect(() => {
-    seedJournalIfNeeded();
-  }, [seedJournalIfNeeded]);
-
-  const rawRecord = journal.find((r) => r.id === id);
-  const record = rawRecord ? localizeJournalRecord(rawRecord, locale) : undefined;
+  const record = journal.find((r) => r.id === id);
   const [decision, setDecision] = useState(record?.echo?.decision ?? '');
   const [outcome, setOutcome] = useState(record?.echo?.outcome ?? '');
   const [savedBanner, setSavedBanner] = useState(false);

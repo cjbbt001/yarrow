@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Button, Card, Tag } from '../../components/ui';
+import { Button, Card } from '../../components/ui';
 import { getScenarios } from '../../engine';
 import { localizeScenario, useT } from '../../i18n';
 import { useAppStore } from '../../store/useAppStore';
@@ -10,7 +10,6 @@ export interface AskStepProps {
     question: string;
     category?: Scenario['category'];
     scenarioId?: string;
-    seededValues?: Scenario['demoCast'];
   }) => void;
   onResume?: () => void;
 }
@@ -42,16 +41,10 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
     const trimmed = question.trim();
     if (!trimmed && !allowEmpty) return;
 
-    const useDemo =
-      settings.demoMode &&
-      selectedScenario?.demoCast &&
-      trimmed === selectedScenario.question;
-
     onBegin({
       question: trimmed || t.cast.defaultOpenQuestion,
       category: selectedScenario?.category,
       scenarioId: selectedScenario?.id,
-      seededValues: useDemo ? selectedScenario?.demoCast : undefined,
     });
   };
 
@@ -88,7 +81,6 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
           <span className="type-label text-ink-2">
             {settings.castMethod === 'yarrow' ? t.cast.methodYarrow : t.cast.methodCoins}
           </span>
-          {settings.demoMode && <Tag tone="cinnabar">{t.cast.demoMode}</Tag>}
         </div>
         <h1 className="type-display">{t.cast.askHeading}</h1>
         <p className="type-body text-ink-2">{t.cast.askSubtitle}</p>
@@ -130,15 +122,11 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
       <section className="space-y-3 border-t border-line pt-5">
         <div className="flex items-baseline justify-between">
           <h2 className="type-label text-ink-2">{t.cast.orPickMoment}</h2>
-          {settings.demoMode && (
-            <span className="text-[11px] text-ink-3">{t.cast.demoHint}</span>
-          )}
         </div>
 
         <div className="flex flex-wrap gap-2">
           {scenarios.map((sc) => {
             const isSelected = selectedScenario?.id === sc.id;
-            const isDemo = settings.demoMode && Boolean(sc.demoCast);
             return (
               <button
                 key={sc.id}
@@ -151,17 +139,6 @@ export function AskStep({ onBegin, onResume }: AskStepProps) {
                 }`}
               >
                 <span>{sc.label}</span>
-                {isDemo && (
-                  <span
-                    className={`rounded-pill px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-[0.06em] ${
-                      isSelected
-                        ? 'bg-cinnabar text-paper'
-                        : 'border border-cinnabar/40 text-cinnabar'
-                    }`}
-                  >
-                    {t.cast.demoTag}
-                  </span>
-                )}
               </button>
             );
           })}

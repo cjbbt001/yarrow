@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react';
 import { useT } from '../../i18n';
-import { useAppStore } from '../../store/useAppStore';
 import { Button } from './Button';
 import { Tag } from './Tag';
 
@@ -18,10 +17,9 @@ export function Paywall({
   className = '',
 }: PaywallProps) {
   const { t } = useT();
-  const simulateSubscribed = useAppStore((s) => s.settings.simulateSubscribed);
   const [previewUnlocked, setPreviewUnlocked] = useState(false);
 
-  const isUnlocked = simulateSubscribed || previewUnlocked;
+  const isUnlocked = previewUnlocked;
 
   if (isUnlocked) {
     return <div className={className}>{children}</div>;

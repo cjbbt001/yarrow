@@ -4,7 +4,6 @@ import { CastPage } from './pages/Cast';
 import { ChartPage } from './pages/Chart';
 import { JournalPage } from './pages/Journal';
 import { JournalDetailPage } from './pages/Journal/Detail';
-import { LabPage } from './pages/Lab';
 import { LibraryPage } from './pages/Library';
 import { LibraryDetailPage } from './pages/Library/Detail';
 import { OnboardingPage } from './pages/Onboarding';
@@ -36,7 +35,6 @@ export function App() {
           <Route path="/onboarding" element={<OnboardingPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/showcase" element={<ShowcasePage />} />
-          <Route path="/lab" element={<LabPage />} />
           <Route path="*" element={<Navigate to="/today" replace />} />
         </Routes>
       </AppShell>

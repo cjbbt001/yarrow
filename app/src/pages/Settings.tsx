@@ -120,36 +120,6 @@ export function SettingsPage() {
       </section>
 
       <section className="space-y-3 border-t border-line pt-5">
-        <h2 className="type-label text-ink-2">{t.settings.reviewLabel}</h2>
-
-        <label className="flex cursor-pointer items-center justify-between border border-line bg-paper-2 px-4 py-3 rounded-card">
-          <div>
-            <div className="text-sm font-medium text-ink">{t.settings.demoModeTitle}</div>
-            <div className="text-xs text-ink-2">{t.settings.demoModeDesc}</div>
-          </div>
-          <input
-            type="checkbox"
-            checked={settings.demoMode}
-            onChange={(e) => updateSettings({ demoMode: e.target.checked })}
-            className="h-4 w-4 accent-ink"
-          />
-        </label>
-
-        <label className="flex cursor-pointer items-center justify-between border border-line bg-paper-2 px-4 py-3 rounded-card">
-          <div>
-            <div className="text-sm font-medium text-ink">{t.settings.simSubTitle}</div>
-            <div className="text-xs text-ink-2">{t.settings.simSubDesc}</div>
-          </div>
-          <input
-            type="checkbox"
-            checked={settings.simulateSubscribed}
-            onChange={(e) => updateSettings({ simulateSubscribed: e.target.checked })}
-            className="h-4 w-4 accent-ink"
-          />
-        </label>
-      </section>
-
-      <section className="space-y-3 border-t border-line pt-5">
         <h2 className="type-label text-ink-2">{t.settings.reducedMotionLabel}</h2>
         <div className="grid grid-cols-3 gap-2">
           {motionModes.map((mode) => {
@@ -174,11 +144,6 @@ export function SettingsPage() {
         <Link to="/onboarding" className="block">
           <Button variant="secondary" size="md" className="w-full">
             {t.settings.replayOnboarding}
-          </Button>
-        </Link>
-        <Link to="/lab" className="block">
-          <Button variant="ghost" size="md" className="w-full border border-line">
-            {t.settings.openLab}
           </Button>
         </Link>
         <button

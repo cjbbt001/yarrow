@@ -1,9 +1,9 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { HexagramGlyph } from '../../components/hexagram';
 import { Card, Paywall, Tag } from '../../components/ui';
 import { getHexagramById } from '../../engine';
-import { localizeEnergyTag, localizeJournalRecord, useT } from '../../i18n';
+import { localizeEnergyTag, useT } from '../../i18n';
 import { resolveEchoStatus, useAppStore } from '../../store/useAppStore';
 
 function formatShortDate(iso: string, locale: 'en' | 'zh'): string {
@@ -16,11 +16,6 @@ function formatShortDate(iso: string, locale: 'en' | 'zh'): string {
 export function JournalPage() {
   const { t, locale } = useT();
   const journal = useAppStore((s) => s.journal);
-  const seedJournalIfNeeded = useAppStore((s) => s.seedJournalIfNeeded);
-
-  useEffect(() => {
-    seedJournalIfNeeded();
-  }, [seedJournalIfNeeded]);
 
   const cycleSummary = useMemo(() => {
     const cutoff = Date.now() - 30 * 86_400_000;
@@ -74,8 +69,7 @@ export function JournalPage() {
       )}
 
       <div className="space-y-3">
-        {journal.map((rawRecord) => {
-          const record = localizeJournalRecord(rawRecord, locale);
+        {journal.map((record) => {
           const primary = getHexagramById(record.primaryHexagramId);
           const relating = record.relatingHexagramId
             ? getHexagramById(record.relatingHexagramId)

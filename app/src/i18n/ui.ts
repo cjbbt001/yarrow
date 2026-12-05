@@ -15,7 +15,6 @@ export interface UiCopy {
     hexagram: string;
     chart: string;
     settings: string;
-    lab: string;
     brand: string;
     goBack: string;
   };
@@ -41,15 +40,12 @@ export interface UiCopy {
     discard: string;
     methodCoins: string;
     methodYarrow: string;
-    demoMode: string;
     askHeading: string;
     askSubtitle: string;
     placeholder: string;
     enterRitual: string;
     castWithoutQuestion: string;
     orPickMoment: string;
-    demoHint: string;
-    demoTag: string;
     lineOf6: string;
     startOver: string;
     shortHint: string;
@@ -220,17 +216,11 @@ export interface UiCopy {
     manualLabel: string;
     manualDetail: string;
     comingSoon: string;
-    reviewLabel: string;
-    demoModeTitle: string;
-    demoModeDesc: string;
-    simSubTitle: string;
-    simSubDesc: string;
     reducedMotionLabel: string;
     motionSystem: string;
     motionOn: string;
     motionOff: string;
     replayOnboarding: string;
-    openLab: string;
     resetData: string;
   };
   showcase: {
@@ -264,7 +254,6 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       hexagram: 'Hexagram',
       chart: 'Chart',
       settings: 'Settings',
-      lab: 'Design Specimen',
       brand: 'Yarrow',
       goBack: 'Go back',
     },
@@ -290,15 +279,12 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       discard: 'Discard',
       methodCoins: 'Method · Three Coins',
       methodYarrow: 'Method · Yarrow Stalks',
-      demoMode: 'Demo Mode',
       askHeading: 'Frame Your Question',
       askSubtitle: 'Phrase what is actually on your mind—about timing, friction, or where to place your energy.',
       placeholder: 'Ask an open question — about change, choice, direction',
       enterRitual: 'Enter the Ritual',
       castWithoutQuestion: 'Cast without a question',
       orPickMoment: 'Or Pick a Moment',
-      demoHint: 'Demo scenarios yield curated readings',
-      demoTag: 'Demo',
       lineOf6: 'Line',
       startOver: 'Start over',
       shortHint: 'Hold to shake (at least 600ms)',
@@ -495,17 +481,11 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       manualLabel: 'Manual Entry',
       manualDetail: 'Enter physical coin or stalk lines',
       comingSoon: 'Coming soon',
-      reviewLabel: 'Review & Simulation',
-      demoModeTitle: 'Demo Mode',
-      demoModeDesc: 'Seeded scenarios yield curated script hexagrams',
-      simSubTitle: 'Simulate Plus Subscription',
-      simSubDesc: 'Unlock all paywalled readings, follow-ups & reports',
       reducedMotionLabel: 'Reduced Motion',
       motionSystem: 'System',
       motionOn: 'On',
       motionOff: 'Off',
       replayOnboarding: 'Replay Onboarding',
-      openLab: 'Open Design Specimen (/lab)',
       resetData: 'Reset Local Data',
     },
     showcase: {
@@ -543,7 +523,6 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       hexagram: '卦象详情',
       chart: '命盘',
       settings: '设置',
-      lab: '设计样张',
       brand: 'Yarrow',
       goBack: '返回',
     },
@@ -569,15 +548,12 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       discard: '放弃',
       methodCoins: '铜钱摇卦（默认）',
       methodYarrow: '大衍筮法（蓍草）',
-      demoMode: 'Demo 模式',
       askHeading: '定念提问',
       askSubtitle: '写下真正困扰你的具体抉择、卡点或方向，不用追求宏大。',
       placeholder: '输入一个开放式问题——关于变化、取舍或节奏',
       enterRitual: '进入起卦仪式',
       castWithoutQuestion: '不写问题，静心直接起卦',
       orPickMoment: '或选择常见困扰场景',
-      demoHint: 'Demo 模式下带标胶囊走固定剧本卦',
-      demoTag: '剧本',
       lineOf6: '第',
       startOver: '重新开始',
       shortHint: '请长按至少 600ms 摇动',
@@ -774,17 +750,11 @@ export const UI_COPY: Record<'en' | 'zh', UiCopy> = {
       manualLabel: '手动输入爻象',
       manualDetail: '录入线下实物起卦结果',
       comingSoon: '敬请期待',
-      reviewLabel: '评审与体验开关',
-      demoModeTitle: 'Demo 模式',
-      demoModeDesc: '点击剧本胶囊时输出精写对照卦象',
-      simSubTitle: '模拟已订阅（Plus）',
-      simSubDesc: '一键解锁全站付费墙解读、追问与复盘报告',
       reducedMotionLabel: '减弱动效',
       motionSystem: '跟随系统',
       motionOn: '开启',
       motionOff: '关闭',
       replayOnboarding: '重看引导页',
-      openLab: '打开设计样张（/lab）',
       resetData: '重置全部本地数据',
     },
     showcase: {

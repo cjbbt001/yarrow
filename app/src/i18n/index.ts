@@ -1,7 +1,6 @@
 import type { BaziBlueprint, DailyGanzhi, FullHexagram, ZiWeiBlueprint } from '../engine';
 import { useLocale } from '../store/useAppStore';
 import type {
-  DivinationRecord,
   EnergyTag,
   FollowUpScript,
   Scenario,
@@ -14,7 +13,6 @@ import {
   GENERIC_CUSTOM_REPLY_ZH,
   HEXAGRAMS_ZH,
   SCENARIOS_ZH,
-  SEED_JOURNAL_ZH,
   STEMS_ZH,
   TRIGRAM_IMAGE_ZH,
   YAO_LABEL_ZH,
@@ -140,25 +138,5 @@ export function localizeZiWei(ziwei: ZiWeiBlueprint, locale: 'en' | 'zh'): ZiWei
   return {
     ...ziwei,
     archetypeNote: `你的命宫主星为「${stars}」（${ziwei.fiveElementsClass}），倾向于自己建立清晰秩序与叙事节奏，而非被动套用外部时间表。`,
-  };
-}
-
-export function localizeJournalRecord(
-  record: DivinationRecord,
-  locale: 'en' | 'zh',
-): DivinationRecord {
-  if (locale !== 'zh') return record;
-  const seedZh = SEED_JOURNAL_ZH[record.id];
-  if (!seedZh) return record;
-  return {
-    ...record,
-    question: seedZh.question,
-    echo: record.echo
-      ? {
-          ...record.echo,
-          decision: record.echo.decision ?? seedZh.decision,
-          outcome: record.echo.outcome ?? seedZh.outcome,
-        }
-      : undefined,
   };
 }

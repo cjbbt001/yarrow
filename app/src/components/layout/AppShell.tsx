@@ -62,7 +62,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     if (pathname.startsWith('/library/')) return { title: t.header.hexagram, showBack: true };
     if (pathname.startsWith('/chart')) return { title: t.header.chart, showBack: false };
     if (pathname.startsWith('/settings')) return { title: t.header.settings, showBack: true };
-    if (pathname.startsWith('/lab')) return { title: t.header.lab, showBack: false };
     return { title: t.header.brand, showBack: false };
   };
 

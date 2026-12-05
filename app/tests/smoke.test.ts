@@ -10,9 +10,9 @@ describe('App store scaffold', () => {
   });
 
   it('updates and resets settings cleanly', () => {
-    useAppStore.getState().updateSettings({ castMethod: 'yarrow', simulateSubscribed: true });
+    useAppStore.getState().updateSettings({ castMethod: 'yarrow', locale: 'zh' });
     expect(useAppStore.getState().settings.castMethod).toBe('yarrow');
-    expect(useAppStore.getState().settings.simulateSubscribed).toBe(true);
+    expect(useAppStore.getState().settings.locale).toBe('zh');
 
     useAppStore.getState().resetAll();
     expect(useAppStore.getState().settings).toEqual(DEFAULT_SETTINGS);

@@ -27,7 +27,6 @@ export function CastPage() {
     question: string;
     category?: Scenario['category'];
     scenarioId?: string;
-    seededValues?: Scenario['demoCast'];
   }) => {
     startCast(payload);
     setStep('ritual');
@@ -86,7 +85,6 @@ export function CastPage() {
       <RitualStep
         question={activeCast.question}
         lines={activeCast.lines}
-        seededValues={activeCast.seededValues}
         onLineCast={handleLineCast}
         onComplete={handleComplete}
         onStartOver={handleStartOver}

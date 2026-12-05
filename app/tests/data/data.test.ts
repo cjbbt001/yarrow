@@ -4,11 +4,9 @@ import modernData from '../../src/data/hexagrams.modern.json';
 import trigramsData from '../../src/data/trigrams.json';
 import scenariosData from '../../src/data/scenarios.json';
 import followupsData from '../../src/data/followups.json';
-import journalSeedData from '../../src/data/journal.seed.json';
 import todayData from '../../src/data/today.json';
 import { BINARY_TO_KING_WEN, buildHexagram, seededCast } from '../../src/engine';
 import type {
-  DivinationRecord,
   FollowUpScript,
   HexagramBase,
   HexagramModern,
@@ -87,36 +85,38 @@ describe('Data layer integrity (T2 + T5)', () => {
     }
   });
 
-  it('verifies all 3 Demo scenario casts match expected hexagrams', () => {
+  it('verifies seeded casts match expected hexagrams and scenario templates are valid', () => {
     const scenarios = scenariosData as Scenario[];
     expect(scenarios.length).toBeGreaterThanOrEqual(6);
+    for (const sc of scenarios) {
+      expect(sc.id).toBeTruthy();
+      expect(sc.label).toBeTruthy();
+      expect(sc.question).toBeTruthy();
+    }
 
-    const byId = new Map(scenarios.map((s) => [s.id, s]));
-    const a = buildHexagram(seededCast(byId.get('grad-ai-freeze')!.demoCast!));
+    const a = buildHexagram(seededCast([9, 8, 8, 8, 7, 8]));
     expect(a.primaryId).toBe(3);
     expect(a.changingLines).toEqual([1]);
     expect(a.relatingId).toBe(8);
 
-    const b = buildHexagram(seededCast(byId.get('leave-job')!.demoCast!));
+    const b = buildHexagram(seededCast([7, 8, 9, 7, 7, 8]));
     expect(b.primaryId).toBe(49);
     expect(b.changingLines).toEqual([3]);
     expect(b.relatingId).toBe(17);
 
-    const c = buildHexagram(seededCast(byId.get('overthinking-night')!.demoCast!));
+    const c = buildHexagram(seededCast([8, 8, 7, 8, 8, 7]));
     expect(c.primaryId).toBe(52);
     expect(c.changingLines).toEqual([]);
     expect(c.relatingId).toBeUndefined();
   });
 
-  it('has valid followups, 3 journal seeds, and all 10 heavenly stems', () => {
+  it('has valid followups and all 10 heavenly stems', () => {
     const followups = followupsData as FollowUpScript[];
     expect(followups.map((f) => f.hexagramId)).toEqual([3, 49, 52, 'generic']);
     for (const f of followups) {
       expect(f.turns).toHaveLength(3);
     }
 
-    const seeds = journalSeedData as DivinationRecord[];
-    expect(seeds).toHaveLength(3);
     expect(Object.keys(todayData.stems)).toHaveLength(10);
     expect(Object.keys(todayData.branches)).toHaveLength(12);
   });

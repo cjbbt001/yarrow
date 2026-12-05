@@ -1,21 +1,17 @@
 import { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import journalSeed from '../data/journal.seed.json';
 import type {
   BirthProfile,
   DivinationRecord,
   LineCast,
   Scenario,
   Settings,
-  YaoValue,
 } from '../types';
 
 export const DEFAULT_SETTINGS: Settings = {
   locale: 'en',
   castMethod: 'coins',
-  demoMode: true,
-  simulateSubscribed: false,
   reducedMotion: 'system',
   onboarded: false,
 };
@@ -25,7 +21,6 @@ export interface ActiveCastSession {
   category?: Scenario['category'];
   scenarioId?: string;
   lines: LineCast[];
-  seededValues?: YaoValue[];
 }
 
 export function resolveEchoStatus(
@@ -46,40 +41,15 @@ export function getDueEchoRecords(
   return journal.filter((r) => resolveEchoStatus(r.echo, nowMs) === 'due');
 }
 
-function hydrateSeedRecords(nowMs = Date.now()): DivinationRecord[] {
-  const day = 86_400_000;
-  const replaceTokens = (val: string) =>
-    val
-      .replace('__DAYS_AGO_32__', new Date(nowMs - 32 * day).toISOString())
-      .replace('__DAYS_AGO_25__', new Date(nowMs - 25 * day).toISOString())
-      .replace('__DAYS_AGO_9__', new Date(nowMs - 9 * day).toISOString())
-      .replace('__DAYS_AGO_3__', new Date(nowMs - 3 * day).toISOString())
-      .replace('__DAYS_AGO_2__', new Date(nowMs - 2 * day).toISOString())
-      .replace('__DAYS_AHEAD_4__', new Date(nowMs + 4 * day).toISOString());
-
-  return (journalSeed as DivinationRecord[]).map((item) => ({
-    ...item,
-    createdAt: replaceTokens(item.createdAt),
-    echo: item.echo
-      ? {
-          ...item.echo,
-          remindAt: replaceTokens(item.echo.remindAt),
-        }
-      : undefined,
-  }));
-}
-
 export interface AppState {
   settings: Settings;
   journal: DivinationRecord[];
-  journalSeeded: boolean;
   birthProfile: BirthProfile | null;
   activeCast: ActiveCastSession | null;
   tempReadings: Record<string, DivinationRecord>;
   updateSettings: (partial: Partial<Settings>) => void;
   addRecord: (record: DivinationRecord) => void;
   updateRecord: (id: string, partial: Partial<DivinationRecord>) => void;
-  seedJournalIfNeeded: () => void;
   saveToJournal: (record: DivinationRecord, echoDays?: 7 | 30) => void;
   saveEchoReflection: (id: string, decision: string, outcome: string) => void;
   setBirthProfile: (profile: BirthProfile | null) => void;
@@ -92,10 +62,9 @@ export interface AppState {
 
 export const useAppStore = create<AppState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       settings: { ...DEFAULT_SETTINGS },
       journal: [],
-      journalSeeded: false,
       birthProfile: null,
       activeCast: null,
       tempReadings: {},
@@ -115,16 +84,6 @@ export const useAppStore = create<AppState>()(
           journal: state.journal.map((r) => (r.id === id ? { ...r, ...partial } : r)),
         })),
 
-      seedJournalIfNeeded: () => {
-        const { journalSeeded, journal } = get();
-        if (journalSeeded) return;
-        const seeded = hydrateSeedRecords();
-        set({
-          journalSeeded: true,
-          journal: journal.length > 0 ? journal : seeded,
-        });
-      },
-
       saveToJournal: (record, echoDays) =>
         set((state) => {
           const existing = state.journal.find((r) => r.id === record.id);
@@ -141,7 +100,6 @@ export const useAppStore = create<AppState>()(
           };
 
           return {
-            journalSeeded: true,
             journal: [saved, ...state.journal.filter((r) => r.id !== saved.id)],
             tempReadings: {
               ...state.tempReadings,
@@ -204,7 +162,6 @@ export const useAppStore = create<AppState>()(
         set({
           settings: { ...DEFAULT_SETTINGS },
           journal: [],
-          journalSeeded: false,
           birthProfile: null,
           activeCast: null,
           tempReadings: {},

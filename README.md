@@ -30,22 +30,15 @@ An Oriental magazine-editorial design system built on warm rice paper (`#FAF9F5`
 ## Directory Structure
 
 ```text
-├── docs/
-│   ├── 01-competitor-research.md     # Competitor & open-source library research
-│   ├── 02-product-direction.md       # Product positioning & core value
-│   ├── 03-ia-and-user-flow.md        # Information architecture (5 tabs) & core flows
-│   ├── 04-prd-and-data-schema.md     # Tech stack, PRD & data schema
-│   ├── 05-design-spec.md             # v2/v3 design spec library (Anthropic warm paper × Oriental materials × 3D/Shader)
-│   ├── 06-ai-iteration-log.md        # AI collaboration roles & iteration case log
-│   ├── 07-dev-plan-and-task-cards.md # v1/v2 archive & v3 productization launch roadmap
-│   ├── 08-execution-guide.md         # Execution progress & handoff log
-│   └── 09-v3-productization-plan.md  # v3 productization detailed execution plan
 ├── app/                              # Vite + React + TS + PWA web app source & Netlify Functions
-├── design/                           # Visual references & multi-device QA screenshots (incl. v3 P0–P5 visual baselines)
-├── submission/                       # Final submission notes & 2-minute screen-recording script
+├── design/                           # Figma design system & core product screenshots referenced in README
+├── submission/
+│   ├── Yarrow-产品说明.md            # Product brief (Markdown)
+│   └── Yarrow-产品说明.pdf           # Product brief (A4 PDF)
 ├── netlify.toml                      # Netlify build, caching strategy & Serverless Functions config
 ├── .env.example                      # AI proxy & anonymous analytics env var examples
-└── README.md
+├── README.md
+└── README.zh-CN.md
 ```
 
 ## Run Locally

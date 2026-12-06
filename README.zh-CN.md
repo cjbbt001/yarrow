@@ -30,22 +30,15 @@ English version: [README.md](README.md)
 ## 目录结构
 
 ```text
-├── docs/
-│   ├── 01-competitor-research.md     # 竞品与开源库调研
-│   ├── 02-product-direction.md       # 产品定位与核心价值
-│   ├── 03-ia-and-user-flow.md        # 信息架构（5 Tab）与核心流程
-│   ├── 04-prd-and-data-schema.md     # 技术栈、PRD 与数据结构
-│   ├── 05-design-spec.md             # v2/v3 设计规范库（Anthropic 暖纸 × 东方材质 × 3D/Shader）
-│   ├── 06-ai-iteration-log.md        # AI 协作分工与迭代案例记录
-│   ├── 07-dev-plan-and-task-cards.md # v1/v2 归档与 v3 产品化上线路线图
-│   ├── 08-execution-guide.md         # 执行进度与交接记录
-│   └── 09-v3-productization-plan.md  # v3 产品化详细执行方案
 ├── app/                              # Vite + React + TS + PWA Web 应用源码与 Netlify Functions
-├── design/                           # 视觉参考与多端 QA 截图（含 v3 P0–P5 视觉基线）
-├── submission/                       # 最终提交说明与 2 分钟录屏脚本
+├── design/                           # Figma 设计系统与 README 引用的核心产品截图
+├── submission/
+│   ├── Yarrow-产品说明.md            # 产品说明（Markdown）
+│   └── Yarrow-产品说明.pdf           # 产品说明（A4 PDF）
 ├── netlify.toml                      # Netlify 构建、缓存策略与 Serverless Functions 配置
 ├── .env.example                      # AI 代理与匿名统计环境变量示例
-└── README.md
+├── README.md
+└── README.zh-CN.md
 ```
 
 ## 本地运行

@@ -32,9 +32,8 @@ An Oriental magazine-editorial design system built on warm rice paper (`#FAF9F5`
 ```text
 ├── app/                              # Vite + React + TS + PWA web app source & Netlify Functions
 ├── design/                           # Figma design system & core product screenshots referenced in README
-├── submission/
-│   ├── Yarrow-产品说明.md            # Product brief (Markdown)
-│   └── Yarrow-产品说明.pdf           # Product brief (A4 PDF)
+├── docs/
+│   └── Yarrow-产品说明.md            # Product brief (Markdown)
 ├── netlify.toml                      # Netlify build, caching strategy & Serverless Functions config
 ├── .env.example                      # AI proxy & anonymous analytics env var examples
 ├── README.md

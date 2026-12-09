@@ -2,7 +2,7 @@
 
 # Yarrow
 
-> A modern I Ching divination & decision-review PWA web app for overseas users aged 20–45 (Mobile-first + Desktop Showcase).  
+> A modern I Ching divination & decision-review PWA web app (Mobile-first + Desktop Showcase).  
 > **GitHub**: https://github.com/cjbbt001/yarrow  
 > **Live deployment (Netlify)**: `https://yarrow-iching.netlify.app/` (automatic builds and PR Deploy Previews enabled on GitHub `cjbbt001/yarrow`).
 

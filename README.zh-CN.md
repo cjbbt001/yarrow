@@ -2,7 +2,7 @@ English version: [README.md](README.md)
 
 # Yarrow
 
-> 一款面向海外 20–45 岁群体的现代易经占卜与决策复盘 PWA Web 应用（Mobile-first + Desktop Showcase）。  
+> 一款现代易经占卜与决策复盘 PWA Web 应用（Mobile-first + Desktop Showcase）。  
 > **GitHub**：https://github.com/cjbbt001/yarrow  
 > **线上部署（Netlify）**：`https://yarrow-iching.netlify.app/`（GitHub `cjbbt001/yarrow` 自动构建与 PR Deploy Previews 已开启）。
 
@@ -32,9 +32,8 @@ English version: [README.md](README.md)
 ```text
 ├── app/                              # Vite + React + TS + PWA Web 应用源码与 Netlify Functions
 ├── design/                           # Figma 设计系统与 README 引用的核心产品截图
-├── submission/
-│   ├── Yarrow-产品说明.md            # 产品说明（Markdown）
-│   └── Yarrow-产品说明.pdf           # 产品说明（A4 PDF）
+├── docs/
+│   └── Yarrow-产品说明.md            # 产品说明（Markdown）
 ├── netlify.toml                      # Netlify 构建、缓存策略与 Serverless Functions 配置
 ├── .env.example                      # AI 代理与匿名统计环境变量示例
 ├── README.md

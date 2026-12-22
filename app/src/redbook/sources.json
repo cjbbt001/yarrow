@@ -1,0 +1,8 @@
+{
+  "title": "《周易》卦爻辞、象辞整理数据",
+  "source": "spikinglabs/wengua · data/iching.json",
+  "repository": "https://github.com/spikinglabs/wengua",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "提取中文原文，整理数据结构、爻序和排版。整理后的原文数据按同一许可共享。"
+}

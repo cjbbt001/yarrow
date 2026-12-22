@@ -65,9 +65,10 @@ export const BINARY_TO_KING_WEN: Record<string, number> = {
   '010101': 64,
 };
 
-export const KING_WEN_TO_BINARY: Record<number, string> = Object.fromEntries(
-  Object.entries(BINARY_TO_KING_WEN).map(([bin, id]) => [id, bin]),
-);
+export const KING_WEN_TO_BINARY: Record<number, string> = {};
+for (const [bits, id] of Object.entries(BINARY_TO_KING_WEN)) {
+  KING_WEN_TO_BINARY[id] = bits;
+}
 
 export function binaryToKingWen(binary: string): number {
   const id = BINARY_TO_KING_WEN[binary];
